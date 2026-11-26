@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+title: "Connectedness at pronic heights: Lean 4 statements and verification reports"
+type: software
+authors:
+  - family-names: "Espigulé"
+    given-names: "Bernat"
+    affiliation: "Universitat de Girona"
+    orcid: "https://orcid.org/0000-0002-8036-7851"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - integer polynomials
+  - bounded height
+  - connectedness
+preferred-citation:
+  type: unpublished
+  title: "The closure of the nonreal roots of bounded-height polynomials is connected exactly at pronic heights"
+  authors:
+    - family-names: "Espigulé"
+      given-names: "Bernat"
+      affiliation: "Universitat de Girona"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.14517"
+  notes: "arXiv:2611.14517"

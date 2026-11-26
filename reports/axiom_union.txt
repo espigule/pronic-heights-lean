@@ -1,0 +1,10 @@
+project modules imported: 1193 (with declarations: 1192)
+safe project declarations checked: 81262 (of which theorems: 55324)
+code-generator auxiliaries (unsafe, not used by any safe declaration): 1484312 [(_cstage, 1484196),
+ (_lambda, 5),
+ (_spec, 54),
+ (_unsafe_rec, 57)]
+constants in the dependency closure (project + Mathlib + core): 126145
+unknown, unsafe or partial constants in the closure: 0
+axioms reached: [Classical.choice, Quot.sound, propext]
+AXIOM AUDIT PASSED

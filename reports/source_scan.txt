@@ -1,0 +1,24 @@
+Lean files scanned: 1196
+
+Forbidden constructs (occurrences, files):
+  sorry                            0     0
+  admit                            0     0
+  axiom declaration                0     0
+  native_decide                    0     0
+  ofReduceBool                     0     0
+  implemented_by                   0     0
+  @[extern]                        0     0
+  unsafe                           0     0
+  partial def                      0     0
+  opaque                           0     0
+  run_cmd                          0     0
+  #eval                            0     0
+  debug.skipKernelTC               0     0
+  custom elab/macro/syntax         0     0
+
+Notable constructs (occurrences, files):
+  decide +kernel               11242   504
+  decide (all)                 22930   603
+  maxHeartbeats 0                652   652
+
+SOURCE SCAN PASSED
