@@ -53,8 +53,8 @@ point of `(1/q, 1)` is a double zero):
 | `realPoints_of` | **Theorem D** for `𝒟_h` and `𝒜_h`: for `h ≥ 5` both are the interval `[1/q, 1)` if `h = q(q-1)`, and otherwise both have infinitely many components |
 
 `PronicContinuation` is proved in `../formal`, with Lean 4.19 and several hundred files of exact
-certificates. There, `Review/PronicHeights.lean` proves the main theorems without hypotheses. The real
-double zeros at the heights 1, 3 and 4 are not formalized.
+certificates. There, `Review/PronicHeights.lean` proves Theorems A to D without hypotheses. Theorem E, on
+the real double zeros at the heights 1, 3, 4 and 7, is not formalized.
 
 ## Verification
 

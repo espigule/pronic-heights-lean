@@ -1,4 +1,4 @@
-# Theorem A, and the main theorems without hypotheses
+# Theorem A with its certificates, and Theorems A to D without hypotheses
 
 A Lake project for **Lean 4.19.0 and Mathlib commit `c44e0c8`**.
 
@@ -34,7 +34,7 @@ compiles only the new files and four small modules of Mathlib, in about five min
 
 - **The 1,191 modules:** twice completely, on 1 October 2026 (Linux, x86-64) and on 21 October 2026 (macOS,
   arm64). `Review/ShortVersion.lean`: on 22 October 2026.
-- **The main theorems without hypotheses:** on 25 December 2026, `lake build --wfail PronicHeights` on top of the
+- **Theorems A to D without hypotheses:** on 25 December 2026, `lake build --wfail PronicHeights` on top of the
   compiled files of 21–22 October. No errors, no warnings. Lean reports for each of the nine theorems of
   `Review/PronicHeights.lean`: `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - Before that build, Lake confirmed that the compiled files of October belong to the sources in this directory

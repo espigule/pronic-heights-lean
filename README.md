@@ -32,7 +32,7 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 | **Theorem B** (infinitely many components on both sides of a pronic height) | proved |
 | **Theorem C** (the three heights next to a square) | proved |
 | **Theorem D** for h ≥ 5 (the real double zeros, and the real points of 𝒞_h) | proved |
-| The real double zeros at the heights 1, 3 and 4 | not formalized |
+| **Theorem E** (the real double zeros next to the smallest one, at the heights 1, 3, 4 and 7), and with it Corollary 1.2 at the heights 1, 3 and 4 and Corollary 1.3 | not formalized |
 | Proposition 2.3 (the real points of 𝒵_h, the annulus in the interior of 𝒞_h, connectedness of 𝒵_h ∖ {0}) and Proposition 2.4 (density of the interior) | proved |
 | Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights) | proved |
 
@@ -45,7 +45,7 @@ results that the paper quotes from the literature in Section 2.
 | directory | contents | Lean | to compile |
 |---|---|---|---|
 | `modern/` | the disconnected heights; the main results for h ≥ 5, with Proposition 3.2 as the only input for the pronic ones | 4.37.1, Mathlib v4.37.1 | 85 files, a few minutes |
-| `formal/` | Theorem A with its certificates; Proposition 3.2; the main theorems without hypotheses | 4.19.0, Mathlib `c44e0c8` | 1,213 files, about eight hours of processor time |
+| `formal/` | Theorem A with its certificates; Proposition 3.2; Theorems A to D without hypotheses | 4.19.0, Mathlib `c44e0c8` | 1,213 files, about eight hours of processor time |
 
 **To read the formalization, start in `modern/`.** The file `Pronic/Statements.lean` has the
 definitions and the statements, and `Pronic/MainResults.lean` proves the main results. What
@@ -55,7 +55,7 @@ q(q − 1), q ≥ 3, every point of (1/q, 1) is a double zero of an admissible s
 
 `formal/` proves this statement, by several hundred files of exact certificates, together
 with the rest of Theorem A. It contains the same 19 files `Pronic/*.lean` as `modern/`, and
-the file `formal/Review/PronicHeights.lean` joins the two parts and proves the main theorems:
+the file `formal/Review/PronicHeights.lean` joins the two parts and proves Theorems A to D:
 
 ```lean
 theorem theorem_A : Spec.TheoremA
@@ -114,7 +114,7 @@ workflow `formal.yml`, which is started by hand and takes about three hours.
 | `modern/`: kernel replay | `leanchecker` accepts every module | `modern/reports/leanchecker.txt` |
 | `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
 | `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
-| `formal/`: the main theorems without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
+| `formal/`: Theorems A to D without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
 | `formal/`: the same, from the sources alone | [complete build on GitHub's machines](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326), 25 December 2026: no errors and no warnings; the axiom audit passes | `reports/pronic_heights_2026-12-25.md` |
 
 ## Contents
@@ -123,9 +123,9 @@ workflow `formal.yml`, which is started by hand and takes about three hours.
 |---|---|
 | `modern/` | a Lake project with its own `README.md` |
 | `formal/` | a Lake project with its own `README.md`; the complete sources of Theorem A |
-| `formal/Review/PronicHeights.lean` | the main theorems without hypotheses |
+| `formal/Review/PronicHeights.lean` | Theorems A to D without hypotheses |
 | `formal/Review/ShortVersion.lean`, `formal/Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
-| `reports/` | the checks of the development of Theorem A, October 2026, and of the main theorems without hypotheses, 25 December 2026 |
+| `reports/` | the checks of the development of Theorem A, October 2026, and of Theorems A to D without hypotheses, 25 December 2026 |
 | `docs/` | the picture above |
 | `checks/` | three exact Python programs for Section 6 of the paper; Lean proves the same facts in `modern/` without them |
 
