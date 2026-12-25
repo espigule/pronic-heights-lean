@@ -1,0 +1,1249 @@
+The changes that adapt 66 files of formal/ArithmeticTopology (Lean 4.19.0, Mathlib c44e0c8) to Lean 4.37.1 and
+Mathlib v4.37.1. The lines "#print axioms" at the end of the original files are left out and not shown.
+66 files, 27 of them unchanged; about 330 changed lines.
+
+--- formal/ArithmeticTopology/ActualAttractor.lean
++++ modern/ArithmeticTopology/ActualAttractor.lean
+@@ -44,3 +44,3 @@
+     Summable (fun k : ℕ => (digit h (a k) : ℂ) * z ^ k) :=
+-  Summable.of_norm_bounded _
++  Summable.of_norm_bounded (g := _)
+     ((summable_geometric_of_lt_one (norm_nonneg z) hz).mul_left (h : ℝ))
+@@ -109,3 +109,3 @@
+     dist (piece h z i.castSucc x) (piece h z i.succ y) = ‖z * (x-y) - 2‖ := by
+-  simp only [piece, digit, Fin.coe_castSucc, Fin.val_succ, Int.cast_sub, Int.cast_mul,
++  simp only [piece, digit, Fin.val_castSucc, Fin.val_succ, Int.cast_sub, Int.cast_mul,
+     Int.cast_ofNat, Int.cast_natCast, Nat.cast_add, Nat.cast_one, Int.cast_add, Int.cast_one, dist_eq_norm]
+@@ -128,4 +128,4 @@
+         Relation.ReflTransGen (fun a b : attractor h z => dist a b < δ + τ) x y := by
+-  letI : CompactSpace (attractor h z) := isCompact_iff_compactSpace.mp (attractor_isCompact hz)
+-  letI : Nonempty (attractor h z) := (attractor_nonempty h z).to_subtype
++  let : CompactSpace (attractor h z) := isCompact_iff_compactSpace.mp (attractor_isCompact hz)
++  let : Nonempty (attractor h z) := (attractor_nonempty h z).to_subtype
+   have hcontract : ∀ i (x y : attractor h z),
+@@ -236,4 +236,4 @@
+     IsConnected (attractor h z) := by
+-  letI : CompactSpace (attractor h z) := isCompact_iff_compactSpace.mp (attractor_isCompact hz)
+-  letI : Nonempty (attractor h z) := (attractor_nonempty h z).to_subtype
++  let : CompactSpace (attractor h z) := isCompact_iff_compactSpace.mp (attractor_isCompact hz)
++  let : Nonempty (attractor h z) := (attractor_nonempty h z).to_subtype
+   apply isConnected_iff_connectedSpace.mpr
+--- formal/ArithmeticTopology/AdjacentPolynomialBridge.lean
++++ modern/ArithmeticTopology/AdjacentPolynomialBridge.lean
+@@ -43,3 +43,3 @@
+         intro n hn
+-        rw [rightDigits,if_pos (mem_range.mp hn)]
++        rw [rightDigits,ite_eq_left (mem_range.mp hn)]
+         by_cases he : n=m
+@@ -54,3 +54,3 @@
+     have hn' := mem_range.mp hn
+-    rw [rightDigits,if_neg (by omega),if_pos (by omega),Nat.add_sub_cancel]
++    rw [rightDigits,ite_eq_right (by omega),ite_eq_left (by omega),Nat.add_sub_cancel]
+     push_cast
+--- formal/ArithmeticTopology/AlternatingCrossing.lean
++++ modern/ArithmeticTopology/AlternatingCrossing.lean
+@@ -36,26 +36,26 @@
+   let Lbig := L ∪ (Vb ∪ (Vd ∪ (Hd ∪ Vr)))
+-  have ha0 : (a,D) ∈ Va := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have ha1 : (a,D+2) ∈ Va := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hc0 : (c,D) ∈ Vc := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hc1 : (c,D+2) ∈ Vc := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHa0 : (A-1,D+2) ∈ Ha := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHa1 : (a,D+2) ∈ Ha := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHc0 : (c,D+2) ∈ Hc := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHc1 : (B+1,D+2) ∈ Hc := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hb0 : (b,D) ∈ Vb := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hb1 : (b,D+3) ∈ Vb := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hd0 : (d,D) ∈ Vd := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hd1 : (d,D+1) ∈ Vd := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHd0 : (d,D+1) ∈ Hd := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hHd1 : (B+1,D+1) ∈ Hd := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hr0 : (B+1,C-1) ∈ Vr := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hr1 : (B+1,D+1) ∈ Vr := by constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
+-  have hVa : IsConnected Va := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hVc : IsConnected Vc := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hHa : IsConnected Ha := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hHc : IsConnected Hc := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hVb : IsConnected Vb := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hVd : IsConnected Vd := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hHd : IsConnected Hd := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
+-  have hVr : IsConnected Vr := rectangle_connected (by constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith))
++  have ha0 : (a,D) ∈ Va := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have ha1 : (a,D+2) ∈ Va := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hc0 : (c,D) ∈ Vc := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hc1 : (c,D+2) ∈ Vc := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHa0 : (A-1,D+2) ∈ Ha := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHa1 : (a,D+2) ∈ Ha := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHc0 : (c,D+2) ∈ Hc := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHc1 : (B+1,D+2) ∈ Hc := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hb0 : (b,D) ∈ Vb := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hb1 : (b,D+3) ∈ Vb := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hd0 : (d,D) ∈ Vd := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hd1 : (d,D+1) ∈ Vd := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHd0 : (d,D+1) ∈ Hd := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hHd1 : (B+1,D+1) ∈ Hd := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hr0 : (B+1,C-1) ∈ Vr := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hr1 : (B+1,D+1) ∈ Vr := by constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
++  have hVa : IsConnected Va := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hVc : IsConnected Vc := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hHa : IsConnected Ha := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hHc : IsConnected Hc := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hVb : IsConnected Vb := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hVd : IsConnected Vd := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hHd : IsConnected Hd := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
++  have hVr : IsConnected Vr := rectangle_connected (by constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith))
+   have hKbig : IsConnected Kbig := by
+@@ -81,6 +81,6 @@
+       rcases hh with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
++      constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+     all_goals
+       rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
++      constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+   have hLbigR : Lbig ⊆ Icc (A-1,C-1) (B+1,D+3) := by
+@@ -90,6 +90,6 @@
+       rcases hh with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
++      constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+     all_goals
+       rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      constructor <;> constructor <;> (simp only [Prod.fst, Prod.snd] at *; linarith)
++      constructor <;> constructor <;> ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+   have hleft : ∃ z ∈ Kbig, z.1 = A-1 :=
+@@ -108,6 +108,6 @@
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      exact Or.inr (Or.inl ⟨by (simp only [Prod.fst, Prod.snd] at *; linarith),h2⟩)
++      exact Or.inr (Or.inl ⟨by ((try simp only [Prod.fst, Prod.snd] at *); linarith),h2⟩)
+     all_goals
+       rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      exact Or.inr (Or.inr ⟨by (simp only [Prod.fst, Prod.snd] at *; linarith),by (simp only [Prod.fst, Prod.snd] at *; linarith)⟩)
++      exact Or.inr (Or.inr ⟨by ((try simp only [Prod.fst, Prod.snd] at *); linarith),by ((try simp only [Prod.fst, Prod.snd] at *); linarith)⟩)
+   have hvertical (e : ℝ) (heK : (e,D) ∈ K) (heb : e ≠ b) (hed : e < d)
+@@ -117,6 +117,6 @@
+     · have hyD := (hLR hzL).2.2
+-      have heq : z=(e,D) := Prod.ext (by (simp only [Prod.fst, Prod.snd] at *; linarith)) (by (simp only [Prod.fst, Prod.snd] at *; linarith))
++      have heq : z=(e,D) := Prod.ext (by ((try simp only [Prod.fst, Prod.snd] at *); linarith)) (by ((try simp only [Prod.fst, Prod.snd] at *); linarith))
+       simpa only [heq] using heK
+-    · exact (heb (by (simp only [Prod.fst, Prod.snd] at *; linarith [hb.1]))).elim
+-    · (simp only [Prod.fst, Prod.snd] at *; linarith [hd.1])
++    · exact (heb (by ((try simp only [Prod.fst, Prod.snd] at *); linarith [hb.1]))).elim
++    · ((try simp only [Prod.fst, Prod.snd] at *); linarith [hd.1])
+   have hhigh (hy : z.2=D+2) (hx : z.1 ≠ b) : False := by
+@@ -124,5 +124,5 @@
+     · have hh := (hLR hzL).2.2
+-      (simp only [Prod.fst, Prod.snd] at *; linarith)
++      ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+     · exact hx hb.1
+-    · (simp only [Prod.fst, Prod.snd] at *; linarith [hd.2])
++    · ((try simp only [Prod.fst, Prod.snd] at *); linarith [hd.2])
+   have hzK' : z ∈ K := by
+@@ -133,5 +133,5 @@
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      exact (hhigh (by (simp only [Prod.fst, Prod.snd] at *; linarith)) (by intro he; (simp only [Prod.fst, Prod.snd] at *; linarith))).elim
++      exact (hhigh (by ((try simp only [Prod.fst, Prod.snd] at *); linarith)) (by intro he; ((try simp only [Prod.fst, Prod.snd] at *); linarith))).elim
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      exact (hhigh (by (simp only [Prod.fst, Prod.snd] at *; linarith)) (by intro he; (simp only [Prod.fst, Prod.snd] at *; linarith))).elim
++      exact (hhigh (by ((try simp only [Prod.fst, Prod.snd] at *); linarith)) (by intro he; ((try simp only [Prod.fst, Prod.snd] at *); linarith))).elim
+   have hzL' : z ∈ L := by
+@@ -142,11 +142,11 @@
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      have heq : z=(b,D) := Prod.ext (by (simp only [Prod.fst, Prod.snd] at *; linarith)) (by (simp only [Prod.fst, Prod.snd] at *; linarith))
++      have heq : z=(b,D) := Prod.ext (by ((try simp only [Prod.fst, Prod.snd] at *); linarith)) (by ((try simp only [Prod.fst, Prod.snd] at *); linarith))
+       simpa only [heq] using hbL
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      have heq : z=(d,D) := Prod.ext (by (simp only [Prod.fst, Prod.snd] at *; linarith)) (by (simp only [Prod.fst, Prod.snd] at *; linarith))
++      have heq : z=(d,D) := Prod.ext (by ((try simp only [Prod.fst, Prod.snd] at *); linarith)) (by ((try simp only [Prod.fst, Prod.snd] at *); linarith))
+       simpa only [heq] using hdL
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      (simp only [Prod.fst, Prod.snd] at *; linarith)
++      ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+     · rcases hz with ⟨⟨h1,h2⟩,⟨h3,h4⟩⟩
+-      (simp only [Prod.fst, Prod.snd] at *; linarith)
++      ((try simp only [Prod.fst, Prod.snd] at *); linarith)
+   exact ⟨z,hzK',hzL'⟩
+--- formal/ArithmeticTopology/AnalyticRescaling.lean
++++ modern/ArithmeticTopology/AnalyticRescaling.lean
+@@ -79,3 +79,2 @@
+   field_simp [hr0]
+-  ring
+ 
+@@ -97,3 +96,3 @@
+   obtain ⟨ν,g,hg,hg0,hfactor⟩ :=
+-    (ha c hcU).exists_eventuallyEq_pow_smul_nonzero_iff.mpr hnot
++    (ha c hcU).exists_eventuallyEq_pow_smul_ne_zero_iff.mpr hnot
+   simp only [smul_eq_mul] at hfactor
+@@ -110,4 +109,9 @@
+     have hp := ((hasDerivAt_id c).sub_const c).mul hgder
+-    have hp' : HasDerivAt (fun z => (z-c)*g z) (g c) c := by simpa using hp
+-    have heq : f =ᶠ[𝓝 c] (fun z => (z-c)*g z) := by simpa using hfactor
++    have hp' : HasDerivAt (fun z => (z-c)*g z) (g c) c := by
++      have he : 1*g c+(id c-c)*deriv g c = g c := by simp
++      rw [← he]
++      exact hp
++    have heq : f =ᶠ[𝓝 c] (fun z => (z-c)*g z) := by
++      filter_upwards [hfactor] with z hz
++      simpa using hz
+     have hfd := hp'.congr_of_eventuallyEq heq
+--- formal/ArithmeticTopology/AntennaRetraction.lean
++++ modern/ArithmeticTopology/AntennaRetraction.lean
+@@ -34,3 +34,3 @@
+     intro z hz
+-    exact if_pos hz
++    exact ite_eq_left hz
+   have hp : ContinuousOn (retract h a) P := by
+@@ -44,3 +44,3 @@
+       have heq : z.re = a := le_antisymm he hz.2
+-      simpa only [retract,if_pos hzc] using (real_eq z hz.1).trans (by simp [heq])
++      simpa only [retract,ite_eq_left hzc] using (real_eq z hz.1).trans (by simp [heq])
+     · simp [retract,hzc,hz0]
+@@ -55,6 +55,5 @@
+       have heq : z.re = -a := by linarith [hz.2]
+-      simpa only [retract,if_pos hzc,Complex.ofReal_neg] using (real_eq z hz.1).trans (by simp [heq])
++      simpa only [retract,ite_eq_left hzc,Complex.ofReal_neg] using (real_eq z hz.1).trans (by simp [heq])
+     · simp [retract,hzc,not_le_of_gt hz0]
+-  have hcont := ContinuousOn.union_isClosed (hC.union hP) hN
+-    (ContinuousOn.union_isClosed hC hP hc hp) hn
++  have hcont := (hc.union_of_isClosed hp hC hP).union_of_isClosed hn (hC.union hP) hN
+   apply hcont.mono
+@@ -105,3 +104,3 @@
+     refine ⟨z,⟨GeometricInputs.core_subset_rootClosure h hz.1,hz.2⟩,?_⟩
+-    exact if_pos hz
++    exact ite_eq_left hz
+ 
+--- formal/ArithmeticTopology/Classification.lean
++++ modern/ArithmeticTopology/Classification.lean
+@@ -36,3 +36,3 @@
+   have hlead : 1 ≤ ‖(p.map f).leadingCoeff‖₊ := by
+-    rw [Polynomial.leadingCoeff_map' hinj]
++    rw [Polynomial.leadingCoeff_map_of_injective hinj]
+     change (1 : ℝ) ≤ ‖(p.leadingCoeff : ℂ)‖
+@@ -48,4 +48,4 @@
+     unfold Polynomial.cauchyBound
+-    apply add_le_add_right
+-    exact (div_le_self (zero_le _) hlead).trans (Finset.sup_le fun k _ => hcoeff k)
++    apply add_le_add_left
++    exact (div_le_self zero_le hlead).trans (Finset.sup_le fun k _ => hcoeff k)
+   have hbnd := (hroot.norm_lt_cauchyBound hmap).trans_le hbound
+@@ -186,3 +186,3 @@
+       change 1 ≤ ‖outwardFold w‖
+-      rw [outwardFold, if_neg hn, norm_inv, Complex.norm_conj,
++      rw [outwardFold, ite_eq_right hn, norm_inv, Complex.norm_conj,
+         one_le_inv₀ (norm_pos_iff.mpr hw0)]
+@@ -191,3 +191,3 @@
+     refine ⟨z, hz.1, ?_⟩
+-    exact if_pos (show 1 ≤ ‖z‖ from hz.2)
++    exact ite_eq_left (show 1 ≤ ‖z‖ from hz.2)
+ 
+--- formal/ArithmeticTopology/ConjugatePairBound.lean
++++ modern/ArithmeticTopology/ConjugatePairBound.lean
+@@ -183,3 +183,6 @@
+     have hr := (reciprocal_root_iff p hz0).mpr hz
+-    simpa [P, Polynomial.aeval_def, Polynomial.eval₂_map] using hr
++    rw [Polynomial.aeval_def, Polynomial.eval₂_map]
++    have he : (algebraMap ℝ ℂ).comp (Int.castRingHom ℝ) = Int.castRingHom ℂ := RingHom.ext_int _ _
++    rw [he]
++    exact hr
+   have hconst : P.coeff 0 = (p.leadingCoeff : ℝ) := by
+--- formal/ArithmeticTopology/ConsecutiveTranslates.lean
++++ modern/ArithmeticTopology/ConsecutiveTranslates.lean
+@@ -23,3 +23,3 @@
+   induction m using Nat.strong_induction_on with
+-  | h m ih =>
++  | ind m ih =>
+     by_cases hm1 : m = 1
+--- formal/ArithmeticTopology/Continuation.lean
++++ modern/ArithmeticTopology/Continuation.lean
+@@ -229,3 +229,4 @@
+   have hdsum : (∑' n : ℕ, d n * (n+1:ℝ) * (x⁻¹)^n) = 0 := by
+-    have hscale := tsum_mul_right (f := fun n : ℕ => d n * (n+1:ℝ) * (x⁻¹)^n) (a := x⁻¹)
++    have hscale : (∑' n : ℕ, d n * (n+1:ℝ) * (x⁻¹)^n * x⁻¹) =
++        (∑' n : ℕ, d n * (n+1:ℝ) * (x⁻¹)^n) * x⁻¹ := tsum_mul_right
+     have hzero : (∑' n : ℕ, d n * (n+1:ℝ) * (x⁻¹)^n) * x⁻¹ = 0 := by
+@@ -240,3 +241,4 @@
+   have hderiv := (hasDerivAt_digit_series hr0 hr1 hd).const_sub 1
+-  simpa only [digitFunction, hdsum, neg_zero] using hderiv
++  rw [hdsum, neg_zero] at hderiv
++  exact hderiv
+ 
+@@ -386,3 +388,4 @@
+   · have hcomplex := (hasDerivAt_complex_digit_series hcnorm hd).const_sub 1
+-    simpa only [complexDigitFunction, hDC, neg_zero] using hcomplex
++    rw [hDC, neg_zero] at hcomplex
++    exact hcomplex
+ 
+--- formal/ArithmeticTopology/CylinderPrefix.lean
++++ modern/ArithmeticTopology/CylinderPrefix.lean
+@@ -13,3 +13,3 @@
+     ext b
+-    simp only [cylinder,SamePrefix,mem_setOf_eq,mem_iInter,Finset.mem_range]
++    simp only [cylinder,SamePrefix,mem_ofPred_eq,mem_iInter,Finset.mem_range]
+     exact forall_congr' fun n => forall_congr' fun _ => eq_comm
+@@ -25,3 +25,3 @@
+     ext b
+-    simp only [cylinder,SamePrefix,mem_setOf_eq,mem_iInter,Finset.mem_range]
++    simp only [cylinder,SamePrefix,mem_ofPred_eq,mem_iInter,Finset.mem_range]
+     exact forall_congr' fun n => forall_congr' fun _ => eq_comm
+--- formal/ArithmeticTopology/CylinderRootUnion.lean
++++ modern/ArithmeticTopology/CylinderRootUnion.lean
+@@ -17,4 +17,4 @@
+     IsCompact (rootUnion C K) := by
+-  letI : CompactSpace C := isCompact_iff_compactSpace.mp hC
+-  letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
++  let : CompactSpace C := isCompact_iff_compactSpace.mp hC
++  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+   let g : C × K → ℂ := fun p => F h p.1 p.2
+@@ -25,4 +25,4 @@
+       (f := fun p : C × K => ((p.1 : Address h),(p.2 : ℂ)))
+-      (((continuous_subtype_val.comp (continuous_fst : Continuous (fun p : C × K => p.1))).continuousAt).prodMk
+-        ((continuous_subtype_val.comp (continuous_snd : Continuous (fun p : C × K => p.2))).continuousAt))
++      (((continuous_subtypeVal.comp (continuous_fst : Continuous (fun p : C × K => p.1))).continuousAt).prodMk
++        ((continuous_subtypeVal.comp (continuous_snd : Continuous (fun p : C × K => p.2))).continuousAt))
+   have he : rootUnion C K = (fun p : C × K => (p.2 : ℂ)) '' (g ⁻¹' {0}) := by
+@@ -36,3 +36,3 @@
+   exact (isClosed_singleton.preimage hg).isCompact.image
+-    (continuous_subtype_val.comp continuous_snd)
++    (continuous_subtypeVal.comp continuous_snd)
+ 
+--- formal/ArithmeticTopology/DoubleZeroPersistence.lean
++++ modern/ArithmeticTopology/DoubleZeroPersistence.lean
+@@ -29,3 +29,3 @@
+     r ∈ activeParameters h ↔ 0 < r ∧ r < 1 ∧ (r : ℂ) ∈ coreClosure (h : ℤ) := by
+-  simp only [activeParameters,mem_setOf_eq,coreClosure_inv_iff]
++  simp only [activeParameters,mem_ofPred_eq,coreClosure_inv_iff]
+ 
+@@ -48,4 +48,5 @@
+     let U : Set ℂ := {z | 0 < ‖z‖ ∧ ‖z‖ < 1}
+-    have hU : IsOpen U :=
+-      (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
++    have hU1 : IsOpen {z : ℂ | 0 < ‖z‖} := isOpen_lt continuous_const continuous_norm
++    have hU2 : IsOpen {z : ℂ | ‖z‖ < 1} := isOpen_lt continuous_norm continuous_const
++    have hU : IsOpen U := hU1.inter hU2
+     have hlocal : c ∈ closure (nonrealRootSet (h : ℤ) ∩ U) :=
+--- formal/ArithmeticTopology/GeometricInputs.lean
++++ modern/ArithmeticTopology/GeometricInputs.lean
+@@ -43,3 +43,3 @@
+   push_cast
+-  rw [← Complex.exp_nat_mul]
++  rw [← Complex.exp_natCast_mul]
+   have hden : (q.den : ℂ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+@@ -49,3 +49,2 @@
+     field_simp
+-    ring
+   rw [heq]
+@@ -121,8 +120,8 @@
+     z ∈ coreClosure h := by
+-  letI : ConnectedSpace Circle := circle_connectedSpace
+-  letI : Nontrivial Circle := circle_nontrivial
++  let : ConnectedSpace Circle := circle_connectedSpace
++  let : Nontrivial Circle := circle_nontrivial
+   have hclosed : IsClosed {c : Circle | (c : ℂ) ∈ coreClosure h} :=
+-    isClosed_closure.preimage continuous_subtype_val
++    isClosed_closure.preimage continuous_subtypeVal
+   have hd : Dense ((Set.univ : Set Circle) \ {1, negativeUnit}) :=
+-    dense_univ.diff_finite (Set.toFinite _)
++    dense_univ.sdiff_finite (Set.toFinite _)
+   have hsub : (Set.univ : Set Circle) \ {1, negativeUnit} ⊆ {c : Circle | (c : ℂ) ∈ coreClosure h} := by
+@@ -140,5 +139,5 @@
+ theorem unit_circle_isConnected : IsConnected {z : ℂ | ‖z‖ = 1} := by
+-  letI : ConnectedSpace Circle := circle_connectedSpace
++  let : ConnectedSpace Circle := circle_connectedSpace
+   have hc : IsConnected (Set.range ((↑) : Circle → ℂ)) :=
+-    isConnected_range (α := Circle) (show Continuous ((↑) : Circle → ℂ) from continuous_subtype_val)
++    isConnected_range (α := Circle) (show Continuous ((↑) : Circle → ℂ) from continuous_subtypeVal)
+   have heq : Set.range ((↑) : Circle → ℂ) = {z : ℂ | ‖z‖ = 1} := by
+--- formal/ArithmeticTopology/InvariantOrbits.lean
++++ modern/ArithmeticTopology/InvariantOrbits.lean
+@@ -1,3 +1,3 @@
+ import Mathlib.Logic.Function.Iterate
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+--- formal/ArithmeticTopology/IteratedDisks.lean
++++ modern/ArithmeticTopology/IteratedDisks.lean
+@@ -69,3 +69,3 @@
+   have hn := (piece_norm_bound h z i y).trans
+-    (add_le_add_left (mul_le_mul_of_nonneg_left hyn (norm_nonneg z)) (h : ℝ))
++    (add_le_add_right (mul_le_mul_of_nonneg_left hyn (norm_nonneg z)) (h : ℝ))
+   simpa using hn.trans hinv
+@@ -174,3 +174,3 @@
+     refine ⟨piece h z i.castSucc x,⟨x,hx,rfl⟩,y,hy,?_⟩
+-    simp only [piece, digit, Fin.coe_castSucc, Fin.val_succ, Int.cast_sub, Int.cast_mul,
++    simp only [piece, digit, Fin.val_castSucc, Fin.val_succ, Int.cast_sub, Int.cast_mul,
+       Int.cast_ofNat, Int.cast_natCast, Nat.cast_add, Nat.cast_one, Int.cast_add, Int.cast_one]
+@@ -183,7 +183,7 @@
+     | succ i ih => exact ih.tail (ha i)
+-  have hsym : Symmetric rel := by
++  have hsym : Std.Symm rel := ⟨by
+     intro i j hij
+-    simpa only [rel, inter_comm] using hij
++    simpa only [rel, inter_comm] using hij⟩
+   exact IsConnected.iUnion_of_reflTransGen hc (fun i j =>
+-    (Relation.ReflTransGen.symmetric hsym (hpath i)).trans (hpath j))
++    ((Relation.ReflTransGen.stdSymm (r := rel)).symm _ _ (hpath i)).trans (hpath j))
+ 
+--- formal/ArithmeticTopology/LimitPolynomialRoots.lean
++++ modern/ArithmeticTopology/LimitPolynomialRoots.lean
+@@ -13,3 +13,3 @@
+       (r^n : ℝ)*Complex.exp (((n : ℂ)*(θ : ℂ))*Complex.I) := by
+-  rw [mul_pow,← Complex.ofReal_pow,← Complex.exp_nat_mul]
++  rw [mul_pow,← Complex.ofReal_pow,← Complex.exp_natCast_mul]
+   congr 2
+@@ -125,2 +125,3 @@
+       field_simp
++      norm_num
+   · refine ⟨-1,Or.inr rfl,w,hwi,?_⟩
+@@ -159,3 +160,3 @@
+       simpa only [Complex.sub_im] using
+-        (Complex.abs_im_le_norm (w-z)).trans (show ‖w-z‖ ≤ r from hw)
++        (Complex.abs_im_le_norm (w-z)).trans (show ‖w-z‖ ≤ r from mem_closedBall_iff_norm.mp hw)
+     intro hwi
+--- formal/ArithmeticTopology/MonicApproximation.lean
++++ modern/ArithmeticTopology/MonicApproximation.lean
+@@ -173,3 +173,4 @@
+       intro w
+-      simpa only [eval_map] using hzero (mem_univ w)
++      rw [eval_map]
++      exact hzero (mem_univ w)
+     · exact hn
+--- formal/ArithmeticTopology/MonicBoundary.lean
++++ modern/ArithmeticTopology/MonicBoundary.lean
+@@ -66,8 +66,8 @@
+     {z : ℂ} (hz : ‖z‖ = 1) : z ∈ monicCoreClosure h := by
+-  letI : ConnectedSpace Circle := circle_connectedSpace
+-  letI : Nontrivial Circle := circle_nontrivial
++  let : ConnectedSpace Circle := circle_connectedSpace
++  let : Nontrivial Circle := circle_nontrivial
+   have hclosed : IsClosed {c : Circle | (c : ℂ) ∈ monicCoreClosure h} :=
+-    isClosed_closure.preimage continuous_subtype_val
++    isClosed_closure.preimage continuous_subtypeVal
+   have hd : Dense ((Set.univ : Set Circle) \ {1, negativeUnit}) :=
+-    dense_univ.diff_finite (Set.toFinite _)
++    dense_univ.sdiff_finite (Set.toFinite _)
+   have hsub : (Set.univ : Set Circle) \ {1, negativeUnit} ⊆
+--- formal/ArithmeticTopology/MonicRootSeries.lean
++++ modern/ArithmeticTopology/MonicRootSeries.lean
+@@ -44,3 +44,3 @@
+     simpa only [pow_succ] using (hs.mul_right ‖z‖).mul_left (h : ℝ)
+-  apply Summable.of_norm_bounded (fun n : ℕ => (h : ℝ) * ‖z‖^(n+1)) hm
++  apply Summable.of_norm_bounded (g := fun n : ℕ => (h : ℝ) * ‖z‖^(n+1)) hm
+   intro n
+@@ -61,4 +61,4 @@
+       (continuous_of_discreteTopology : Continuous (fun a : ℤ => (a : ℂ))).comp
+-        (continuous_subtype_val.comp ((continuous_apply n).comp continuous_fst))
+-    exact hc.mul ((continuous_subtype_val.comp continuous_snd).pow _)
++        (continuous_subtypeVal.comp ((continuous_apply n).comp continuous_fst))
++    exact hc.mul ((continuous_subtypeVal.comp continuous_snd).pow _)
+   · intro n x
+@@ -107,3 +107,3 @@
+       (∀ n, |d n| ≤ h) ∧ RootSeries.integerDigitFunction d z = 0} := by
+-  letI : CompactSpace (closedBall (0 : ℂ) r) :=
++  let : CompactSpace (closedBall (0 : ℂ) r) :=
+     isCompact_iff_compactSpace.mp (isCompact_closedBall 0 r)
+@@ -112,3 +112,3 @@
+     (isClosed_eq (diskSeries_continuous hh hr0 hr1) continuous_const).isCompact
+-  have hi := hc.image (continuous_subtype_val.comp continuous_snd)
++  have hi := hc.image (continuous_subtypeVal.comp continuous_snd)
+   have heq : (fun x : DigitSpace h × closedBall (0 : ℂ) r => x.2.val) ''
+--- formal/ArithmeticTopology/ParameterConnectedness.lean
++++ modern/ArithmeticTopology/ParameterConnectedness.lean
+@@ -13,9 +13,13 @@
+ theorem diskRoots_connected {h : ℕ} (hh : 1 ≤ h) : IsConnected (diskRoots h) := by
+-  apply CompactDiskConnected.connected_of_prefix_root_obstruction
+-    (diskRoots_isCompact h) (fun _ hz => hz.2.2)
+-    (unit_circle_subset_diskRoots hh)
+-    (fun _ hz => diskRoots_iff_address_zero hh hz)
+-  intro K hK hprefix
++  refine CompactDiskConnected.connected_of_prefix_root_obstruction
++    (h := h) (S := diskRoots h) (diskRoots_isCompact h) ?_ ?_ ?_ ?_
++  · intro z hz; exact hz.2.2
++  · exact unit_circle_subset_diskRoots hh
++  · intro z hz; exact diskRoots_iff_address_zero hh hz
++  intro K hK hprefix a ha
+   obtain ⟨N,hN⟩ := hprefix
+-  exact AdjacentPolynomialBridge.no_roots_of_uniform_prefix hK N hN
++  have hiff : ∀ b : Address h, b ∈ hasRootIn h K ↔ ∃ z ∈ K, F h b z = 0 := fun _ => Iff.rfl
++  refine AdjacentPolynomialBridge.no_roots_of_uniform_prefix hK N (fun b c hbc => ?_) a
++    ((hiff a).mp ha)
++  exact ((hiff b).symm.trans (hN b c hbc)).trans (hiff c)
+ 
+--- formal/ArithmeticTopology/ParameterLocalConnectedness.lean
++++ modern/ArithmeticTopology/ParameterLocalConnectedness.lean
+@@ -19,3 +19,3 @@
+   refine ⟨Subtype.val ⁻¹' V,?_,?_,?_⟩
+-  · rw [←map_nhds_subtype_val z] at hV
++  · rw [←map_nhds_subtypeVal z] at hV
+     exact hV
+--- formal/ArithmeticTopology/ParameterPersistence.lean
++++ modern/ArithmeticTopology/ParameterPersistence.lean
+@@ -295,3 +295,3 @@
+       Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+-      Complex.I_im, Complex.natCast_re, Complex.natCast_im] <;> field_simp; ring
++      Complex.I_im, Complex.re_ofNat, Complex.im_ofNat] <;> field_simp <;> ring
+ 
+@@ -309,3 +309,3 @@
+       Complex.I_re, Complex.I_im, Complex.sub_re, Complex.intCast_re,
+-      Complex.intCast_im, Complex.natCast_re, Complex.natCast_im]
++      Complex.intCast_im, Complex.re_ofNat, Complex.im_ofNat]
+     field_simp
+@@ -315,3 +315,3 @@
+       Complex.I_re, Complex.I_im, Complex.sub_im, Complex.intCast_re,
+-      Complex.intCast_im, Complex.natCast_re, Complex.natCast_im]
++      Complex.intCast_im, Complex.re_ofNat, Complex.im_ofNat]
+     field_simp
+--- formal/ArithmeticTopology/PerturbationScaling.lean
++++ modern/ArithmeticTopology/PerturbationScaling.lean
+@@ -57,3 +57,3 @@
+         have hnorm : ‖1+w‖ ≤ 1+‖w‖ := by simpa using norm_add_le (1 : ℂ) w
+-        exact add_le_add_right (mul_le_mul ih hnorm (norm_nonneg _)
++        exact add_le_add_left (mul_le_mul ih hnorm (norm_nonneg _)
+           (le_trans (norm_nonneg _) ih)) _
+@@ -70,3 +70,3 @@
+       _ = Real.exp ((n : ℝ)*|a| *‖w‖) := by
+-        rw [← Real.exp_nat_mul]
++        rw [← Real.exp_natCast_mul]
+         congr 1
+--- formal/ArithmeticTopology/PlanarCrossing.lean
++++ modern/ArithmeticTopology/PlanarCrossing.lean
+@@ -59,3 +59,3 @@
+     exact continuous_const.max (continuous_const.min
+-      (((continuous_apply i).comp continuous_subtype_val).sub
++      (((continuous_apply i).comp continuous_subtypeVal).sub
+        ((continuous_apply i).comp hF)))
+@@ -75,3 +75,3 @@
+     Continuous (coordinateParameter i) :=
+-  ((continuous_apply i).comp continuous_subtype_val).subtype_mk _
++  ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _
+ 
+@@ -98,4 +98,6 @@
+     by_cases hi : i = 0
+-    · simpa [F, hi] using (hp.fst.comp hs).sub (hq.fst.comp ht)
+-    · simpa [F, hi] using (hq.snd.comp ht).sub (hp.snd.comp hs)
++    · simp only [F, hi, ite_true]
++      exact (hp.fst.comp hs).sub (hq.fst.comp ht)
++    · simp only [F, hi, ite_false]
++      exact (hq.snd.comp ht).sub (hp.snd.comp hs)
+   have hlo : ∀ x i, x.1 i = 0 → F x i ≤ 0 := by
+--- formal/ArithmeticTopology/PlanarNeighborhoods.lean
++++ modern/ArithmeticTopology/PlanarNeighborhoods.lean
+@@ -2,3 +2,3 @@
+ import Mathlib.Topology.MetricSpace.Thickening
+-import Mathlib.Data.Real.Basic
++import Mathlib.Basic.Real.Basic
+ 
+@@ -18,5 +18,6 @@
+     LipschitzWith 1 (rectangleClamp a b c d) := by
+-  simpa [rectangleClamp] using
+-    ((LipschitzWith.prod_fst.const_min b).const_max a).prodMk
+-      ((LipschitzWith.prod_snd.const_min d).const_max c)
++  have h := ((LipschitzWith.prod_fst (α := ℝ) (β := ℝ)).const_min b |>.const_max a).prodMk
++      ((LipschitzWith.prod_snd (α := ℝ) (β := ℝ)).const_min d |>.const_max c)
++  rw [max_self] at h
++  exact h
+ 
+--- formal/ArithmeticTopology/QuotientLocalConnectedness.lean
++++ modern/ArithmeticTopology/QuotientLocalConnectedness.lean
+@@ -61,6 +61,6 @@
+     (f : X→Y) (hf : ContinuousOn f S) : LocallyConnectedSpace (f '' S) := by
+-  letI : CompactSpace S := isCompact_iff_compactSpace.mp hS
+-  letI : LocallyConnectedSpace S := hLC
++  let : CompactSpace S := isCompact_iff_compactSpace.mp hS
++  let : LocallyConnectedSpace S := hLC
+   let g : S→f '' S := fun x => ⟨f x,mem_image_of_mem f x.property⟩
+-  have hg : Continuous g := (continuousOn_iff_continuous_restrict.mp hf).subtype_mk _
++  have hg : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hf).subtype_mk _
+   apply of_compact_surjective hg
+@@ -75,7 +75,7 @@
+     LocallyConnectedSpace ↥(S∪T) := by
+-  letI : CompactSpace S := isCompact_iff_compactSpace.mp hS
+-  letI : CompactSpace T := isCompact_iff_compactSpace.mp hT
+-  letI : LocallyConnectedSpace S := hLS
+-  letI : LocallyConnectedSpace T := hLT
+-  letI : LocallyConnectedSpace (S⊕T) := sum_locallyConnected
++  let : CompactSpace S := isCompact_iff_compactSpace.mp hS
++  let : CompactSpace T := isCompact_iff_compactSpace.mp hT
++  let : LocallyConnectedSpace S := hLS
++  let : LocallyConnectedSpace T := hLT
++  let : LocallyConnectedSpace (S⊕T) := sum_locallyConnected
+   let g : (S⊕T)→↥(S∪T) := Sum.elim (fun x => ⟨x,Or.inl x.property⟩)
+@@ -83,3 +83,3 @@
+   have hg : Continuous g :=
+-    (continuous_subtype_val.subtype_mk _).sumElim (continuous_subtype_val.subtype_mk _)
++    (continuous_subtypeVal.subtype_mk _).sumElim (continuous_subtypeVal.subtype_mk _)
+   apply of_compact_surjective hg
+--- formal/ArithmeticTopology/RealAccumulation.lean
++++ modern/ArithmeticTopology/RealAccumulation.lean
+@@ -2,3 +2,4 @@
+ import ArithmeticTopology.Continuation
+-import Mathlib.Algebra.GeomSum
++import Mathlib.Algebra.Ring.GeomSum
++import Mathlib.Algebra.Order.Ring.GeomSum
+ 
+@@ -80,3 +81,3 @@
+     Summable (fun n : ℕ => (d n : ℂ)*powerSecant n z) :=
+-  Summable.of_norm_bounded _ (weighted_majorant_summable (norm_nonneg z) hz (h : ℝ))
++  Summable.of_norm_bounded (g := _) (weighted_majorant_summable (norm_nonneg z) hz (h : ℝ))
+     (secant_term_bound hh hd le_rfl)
+@@ -94,4 +95,4 @@
+       (continuous_of_discreteTopology : Continuous (fun a : ℤ => (a : ℂ))).comp
+-        (continuous_subtype_val.comp ((continuous_apply n).comp continuous_fst))
+-    exact hd.mul ((powerSecant_continuous n).comp (continuous_subtype_val.comp continuous_snd))
++        (continuous_subtypeVal.comp ((continuous_apply n).comp continuous_fst))
++    exact hd.mul ((powerSecant_continuous n).comp (continuous_subtypeVal.comp continuous_snd))
+   · intro n x
+@@ -137,3 +138,3 @@
+       RootSeries.integerDigitFunction d z = 0 ∧ secantSeries d z = 0} := by
+-  letI : CompactSpace (closedBall (0 : ℂ) r) :=
++  let : CompactSpace (closedBall (0 : ℂ) r) :=
+     isCompact_iff_compactSpace.mp (isCompact_closedBall 0 r)
+@@ -143,3 +144,3 @@
+       (isClosed_eq (secantSeries_joint_continuous hh hr0 hr1) continuous_const)).isCompact
+-  have hi := hc.image (continuous_subtype_val.comp continuous_snd)
++  have hi := hc.image (continuous_subtypeVal.comp continuous_snd)
+   have heq : (fun x : DigitSpace h × closedBall (0 : ℂ) r => x.2.val) ''
+@@ -175,3 +176,4 @@
+     (by simpa using hr : ‖(r : ℂ)‖ < 1) hdR).const_sub 1
+-  simpa only [RootSeries.integerDigitFunction, Complex.ofReal_intCast, hsum, neg_zero] using hdiff
++  simp only [Complex.ofReal_intCast, hsum, neg_zero] at hdiff
++  exact hdiff
+ 
+--- formal/ArithmeticTopology/RealSlice.lean
++++ modern/ArithmeticTopology/RealSlice.lean
+@@ -150,3 +150,3 @@
+       · subst k; simpa using (show (1 : ℤ) ≤ h by exact_mod_cast hh)
+-      · simp [Polynomial.coeff_X, Ne.symm hk]
++      · simp [Polynomial.coeff_X, hk]
+     · rcases lt_trichotomy 1 |x| with hx | hx | hx
+--- formal/ArithmeticTopology/ReciprocalRoots.lean
++++ modern/ArithmeticTopology/ReciprocalRoots.lean
+@@ -83,3 +83,3 @@
+       p.eval₂ (Int.castRingHom ℂ) z := by
+-  letI : Invertible z := invertibleOfNonzero hz
++  let : Invertible z := invertibleOfNonzero hz
+   simpa only [invOf_eq_inv] using
+@@ -91,3 +91,3 @@
+       p.eval₂ (Int.castRingHom ℂ) z = 0 := by
+-  letI : Invertible z := invertibleOfNonzero hz
++  let : Invertible z := invertibleOfNonzero hz
+   simpa only [invOf_eq_inv] using
+--- formal/ArithmeticTopology/RootSeries.lean
++++ modern/ArithmeticTopology/RootSeries.lean
+@@ -4,3 +4,3 @@
+ import Mathlib.Analysis.Analytic.IsolatedZeros
+-import Mathlib.Analysis.NormedSpace.FunctionSeries
++import Mathlib.Analysis.Normed.Group.FunctionSeries
+ 
+@@ -27,3 +27,3 @@
+   by_contra h
+-  push_neg at h
++  push Not at h
+   have hclosed : ∀ z ∈ closure (ball c r), g z ≠ 0 := by
+@@ -83,3 +83,3 @@
+     (truncation d N).coeff 0 = 1 := by
+-  simp [truncation, finset_sum_coeff, coeff_monomial]
++  simp [truncation, finsetSum_coeff, coeff_monomial]
+ 
+@@ -87,4 +87,10 @@
+     (truncation d N).coeff (k+1) = if k < N then -(d k) else 0 := by
+-  simp [truncation, finset_sum_coeff, coeff_monomial, Nat.add_right_cancel_iff, coeff_one]
+-  split_ifs <;> simp_all
++  have h1 : ∀ n, (monomial (n+1) (d n)).coeff (k+1) = if n = k then d k else 0 := fun n => by
++    by_cases h : n = k
++    · subst h; simp
++    · rw [ite_eq_right h]; exact coeff_monomial_of_ne _ (by omega)
++  rw [truncation, coeff_sub, coeff_one, ite_eq_right (Nat.succ_ne_zero k), zero_sub, finsetSum_coeff,
++    Finset.sum_congr rfl fun n _ => h1 n, Finset.sum_ite_eq']
++  simp only [Finset.mem_range]
++  split_ifs <;> simp
+ 
+@@ -110,3 +116,3 @@
+       1 - ∑ n ∈ range N, (d n : ℂ) * z^(n+1) := by
+-  simp [truncation, eval₂_finset_sum, eval₂_sub]
++  simp [truncation, eval₂_finsetSum, eval₂_sub]
+ 
+@@ -122,4 +128,8 @@
+   have ht := (Continuation.hasDerivAt_complex_digit_series hnorm hdR).const_sub 1
+-  simpa only [integerDigitFunction, Complex.ofReal_intCast] using
+-    ht.differentiableAt.differentiableWithinAt
++  have hfun : integerDigitFunction d =
++      fun y : ℂ => 1 - ∑' n : ℕ, (((d n : ℝ) : ℝ) : ℂ) * y ^ (n + 1) := by
++    funext y
++    simp only [integerDigitFunction, Complex.ofReal_intCast]
++  rw [hfun]
++  exact ht.differentiableAt.differentiableWithinAt
+ 
+--- formal/ArithmeticTopology/SeparatedRootPredicate.lean
++++ modern/ArithmeticTopology/SeparatedRootPredicate.lean
+@@ -58,3 +58,3 @@
+     (hunit : ∀ z ∈ K, ‖z‖ < 1) : IsClosed (hasRootIn h K) := by
+-  letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
++  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+   let g : Address h × K → ℂ := fun p => F h p.1 p.2
+@@ -66,3 +66,3 @@
+       (continuous_fst.continuousAt.prodMk
+-        ((continuous_subtype_val.comp continuous_snd).continuousAt))
++        ((continuous_subtypeVal.comp continuous_snd).continuousAt))
+   have he : hasRootIn h K = Prod.fst '' (g ⁻¹' {0}) := by
+--- formal/ArithmeticTopology/ShortChains.lean
++++ modern/ArithmeticTopology/ShortChains.lean
+@@ -28,4 +28,7 @@
+ /-- Reversing a chain preserves its step bound. -/
+-theorem chainLE_symm {ε : ℝ} {x y : S} (h : ChainLE ε x y) : ChainLE ε y x :=
+-  Relation.ReflTransGen.symmetric (fun _ _ hab => by simpa [dist_comm] using hab) h
++theorem chainLE_symm {ε : ℝ} {x y : S} (h : ChainLE ε x y) : ChainLE ε y x := by
++  unfold ChainLE at h ⊢
++  induction h with
++  | refl => exact .refl
++  | tail _ hab ih => exact .head (by rwa [dist_comm]) ih
+ 
+@@ -33,4 +36,7 @@
+ theorem chainLE_mono {ε η : ℝ} (he : ε ≤ η) {x y : S} (h : ChainLE ε x y) :
+-    ChainLE η x y :=
+-  Relation.ReflTransGen.mono (fun _ _ hab => hab.trans he) h
++    ChainLE η x y := by
++  unfold ChainLE at h ⊢
++  induction h with
++  | refl => exact .refl
++  | tail _ hab ih => exact ih.tail (hab.trans he)
+ 
+@@ -39,5 +45,7 @@
+     (hf : ∀ x y, dist (f x) (f y) ≤ r * dist x y) {x y : S} (h : ChainLE ε x y) :
+-    ChainLE (r * ε) (f x) (f y) :=
+-  Relation.ReflTransGen.lift f (fun a b hab =>
+-    (hf a b).trans (mul_le_mul_of_nonneg_left hab hr)) h
++    ChainLE (r * ε) (f x) (f y) := by
++  unfold ChainLE at h ⊢
++  induction h with
++  | refl => exact .refl
++  | tail _ hab ih => exact ih.tail ((hf _ _).trans (mul_le_mul_of_nonneg_left hab hr))
+ 
+@@ -111,4 +119,7 @@
+   have hmax : max δ (D * r ^ m) < δ + τ := max_lt (by linarith) hm
+-  exact Relation.ReflTransGen.mono (fun _ _ hab => hab.trans_lt hmax)
+-    (finite_depth_chains F hr0 hr1.le hδ hdiam hcontract hcover hbridge m x y)
++  have hchain := finite_depth_chains F hr0 hr1.le hδ hdiam hcontract hcover hbridge m x y
++  unfold ChainLE at hchain
++  induction hchain with
++  | refl => exact .refl
++  | tail _ hab ih => exact ih.tail (hab.trans_lt hmax)
+ 
+--- formal/ArithmeticTopology/StripInvariance.lean
++++ modern/ArithmeticTopology/StripInvariance.lean
+@@ -64,3 +64,2 @@
+       field_simp
+-      ring
+     rwa [hid] at hm
+@@ -132,3 +131,2 @@
+       field_simp
+-      ring
+     rwa [hid] at hm
+--- formal/ArithmeticTopology/SupportFace.lean
++++ modern/ArithmeticTopology/SupportFace.lean
+@@ -23,3 +23,3 @@
+     Summable (fun k : ℕ => (digit h (a k) : ℂ)*z^k) := by
+-  apply Summable.of_norm_bounded _
++  apply Summable.of_norm_bounded (g := _)
+     ((summable_geometric_of_lt_one (norm_nonneg z) hz).mul_left (h : ℝ))
+@@ -159,3 +159,3 @@
+   have hclosed : IsClosed {a : Address h | IsUpperAddress z a} := by
+-    simp only [IsUpperAddress, Set.setOf_forall]
++    simp only [IsUpperAddress, Set.ofPred_forall]
+     apply isClosed_iInter
+--- formal/ArithmeticTopology/UniformPrefix.lean
++++ modern/ArithmeticTopology/UniformPrefix.lean
+@@ -16,3 +16,3 @@
+     ext b
+-    simp only [cylinder,SamePrefix,mem_setOf_eq,mem_iInter,Finset.mem_range]
++    simp only [cylinder,SamePrefix,mem_ofPred_eq,mem_iInter,Finset.mem_range]
+     exact forall_congr' fun n => forall_congr' fun _ => eq_comm
+--- formal/ArithmeticTopology/Vendor/Harfe/apply_cubical_sperner.lean
++++ modern/ArithmeticTopology/Vendor/Harfe/apply_cubical_sperner.lean
+@@ -61,5 +61,5 @@
+     rw [he] at h4
+-    simp only [Finset.not_mem_empty] at h4
+-  }
+-  have hne : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr he
++    simp only [Finset.notMem_empty] at h4
++  }
++  have hne : s.Nonempty := Finset.ne_empty_iff_nonempty.mp he
+   obtain ⟨m, hm⟩ := Finset.min_of_nonempty hne
+@@ -142,3 +142,3 @@
+     unfold unit_cube
+-    simp only [Set.mem_setOf_eq]
++    simp only [Set.mem_ofPred_eq]
+     rw [Pi.le_def, Pi.le_def, ←forall_and]
+@@ -199,7 +199,7 @@
+   apply And.intro
+-  repeat {
+-    rw [sub_le_iff_le_add', div_add_div_same]
++  all_goals
++    rw [sub_le_iff_le_add', ← add_div]
+     have ppos2 : 0 < (p : ℝ) := Nat.cast_pos'.mpr ppos
+-    rwa [div_le_div_iff_of_pos_right ppos2, ←Nat.cast_add_one, Nat.cast_le]
+-  }
++    rw [div_le_div_iff_of_pos_right ppos2, ←Nat.cast_add_one, Nat.cast_le]
++    omega
+ }
+@@ -256,3 +256,3 @@
+   have hc2 k : Continuous (g k) := by {
+-    exact (continuous_apply k).comp continuous_subtype_val
++    exact (continuous_apply k).comp continuous_subtypeVal
+   }
+@@ -271,3 +271,3 @@
+       apply tendsto_of_tendsto_of_dist h2.2
+-      have h7 := tendsto_one_div_add_atTop_nhds_zero_nat
++      have h7 := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+       apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h7 _
+--- formal/ArithmeticTopology/Vendor/Harfe/cubical_sperner.lean
++++ modern/ArithmeticTopology/Vendor/Harfe/cubical_sperner.lean
+@@ -26,3 +26,3 @@
+     intro h1 c hc
+-    rwa [← Set.mem_range, h1.2, Set.mem_setOf_eq]
++    rwa [← Set.mem_range, h1.2, Set.mem_ofPred_eq]
+   }
+@@ -31,3 +31,3 @@
+     apply And.intro hs
+-    letI := (Set.finite_range (fun i => SC.RL (I i))).fintype
++    let := (Set.finite_range (fun i => SC.RL (I i))).fintype
+     refine Set.toFinset_inj.mp ?_
+@@ -40,3 +40,3 @@
+     }
+-    let f1 := fun (j : ℕ ) ↦ SC.RL (I (Fin.ofNat' _ j))
++    let f1 := fun (j : ℕ ) ↦ SC.RL (I (Fin.ofNat _ j))
+     apply Finset.card_le_card_of_surjOn f1
+@@ -47,3 +47,3 @@
+     use i
+-    simp only [Set.coe_toFinset, Set.mem_setOf_eq]
++    simp only [Set.coe_toFinset, Set.mem_ofPred_eq]
+     apply And.intro (Fin.is_le i)
+@@ -51,3 +51,3 @@
+     rw [← hi]
+-    simp only [Fin.ofNat'_eq_cast, Fin.cast_val_eq_self]
++    simp only [Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
+   }
+@@ -58,3 +58,3 @@
+     ∀ i1 i2, SC.RL (I i1) = SC.RL (I i2) → i1 = i2 := by {
+-  let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat' _ (SC.RL (I j))
++  let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat _ (SC.RL (I j))
+   suffices h1 : Function.Injective f1 by {
+@@ -66,4 +66,3 @@
+   have h2 := hcs.2
+-  apply Function.Surjective.injective_of_fintype
+-  rfl
++  apply Finite.injective_iff_surjective.mpr
+   rw [complete_simplex_iff _ _ hcs.1] at hcs
+@@ -97,2 +96,3 @@
+     apply insert_index_ne
++    exact hn1
+     exact hs
+@@ -125,3 +125,3 @@
+     rw [← Set.mem_range, hcs.2]
+-    simp only [Set.mem_setOf_eq, le_refl]
++    simp only [Set.mem_ofPred_eq, le_refl]
+   }
+@@ -315,3 +315,3 @@
+     rw [← Set.mem_range, hcbf.2.2]
+-    simp only [Set.mem_setOf_eq, hn2]
++    simp only [Set.mem_ofPred_eq, hn2]
+   }
+@@ -344,5 +344,3 @@
+     obtain ⟨i, hi⟩ := h4 n1 (Nat.le_refl n1)
+-    have h5 := ((SC.rl_proper (I i)).2 j2).2 (by
+-      apply Fin.ext
+-      simpa using hj3 i)
++    have h5 := ((SC.rl_proper (I i)).2 j2).2 (hj3 i)
+     rw [hi] at h5
+@@ -413,3 +411,3 @@
+       have p3 := h3 a (h6 a p1)
+-      simp only [Set.mem_setOf_eq] at p3
++      simp only [Set.mem_ofPred_eq] at p3
+       cases p3
+@@ -425,3 +423,3 @@
+       unfold r2
+-      simp only [p1, and_false, false_and, Finset.filter_False, Finset.card_empty, Nat.not_odd_zero]
++      simp only [p1, and_false, false_and, Finset.filter_false, Finset.card_empty, Nat.not_odd_zero]
+     }
+@@ -494,3 +492,3 @@
+   | 0 => Fin.last SC.p
+-  | Nat.succ _ => if i.1 + 1 = SC.n then Fin.last SC.p else v (Fin.ofNat' _ i.1)
++  | Nat.succ _ => if i.1 + 1 = SC.n then Fin.last SC.p else v (Fin.ofNat _ i.1)
+ 
+@@ -506,3 +504,3 @@
+ lemma child_map_applied [NeZero SC.n] {hn1 : n1 + 1 = SC.n} (v : Fin n1 → Fin (SC.p + 1))
+-    : ∀ (i : Fin n1), child_map SC v (Fin.ofNat' _ i.1) = v i := by {
++    : ∀ (i : Fin n1), child_map SC v (Fin.ofNat _ i.1) = v i := by {
+   intro i
+@@ -520,5 +518,5 @@
+   have h3 := Fin.val_cast_of_lt h2
+-  rw [Fin.ofNat'_eq_cast, h3]
++  rw [Fin.ofNat_eq_cast, h3]
+   have h6 : i.1 + 1 ≠ SC.n := Nat.ne_of_lt h5
+-  simp only [h6, ↓reduceIte, Fin.ofNat'_eq_cast, Fin.cast_val_eq_self]
++  simp only [h6, ↓reduceIte, Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
+ }
+@@ -534,3 +532,4 @@
+   rw [← child_map_applied SC v2]
+-  rwa [h1]
++  rw [h1]
++  exact hn1
+   exact hn1
+@@ -545,3 +544,3 @@
+   }
+-  let v2 : Fin n1 → Fin (SC.p +1) := fun i ↦ w (Fin.ofNat' _ i.1)
++  let v2 : Fin n1 → Fin (SC.p +1) := fun i ↦ w (Fin.ofNat _ i.1)
+   use v2
+@@ -576,3 +575,3 @@
+     congr
+-    simp only [Fin.ofNat'_eq_cast]
++    simp only [Fin.ofNat_eq_cast]
+     rw [Fin.val_cast_of_lt]
+@@ -601,3 +600,2 @@
+     {
+-      have h3 := (h2.2 (Fin.ofNat' _ n1)).2
+       have h4 : n1 < SC.n := by {
+@@ -606,15 +604,12 @@
+       }
+-      simp only [Fin.ofNat'_eq_cast] at h3
+-      rw [Fin.val_cast_of_lt h4] at h3
++      have h3 := (h2.2 ⟨n1, h4⟩).2
+       apply h3
+-      have he := child_map_last SC v (n1 : Fin SC.n) (by
+-        rw [Fin.val_cast_of_lt h4]
+-        exact hn1)
+-      apply Fin.ext
+-      simpa using congrArg Fin.val he
++      have he := child_map_last SC v ⟨n1, h4⟩ hn1
++      rw [he]
++      rfl
+     }
+     intro i
+-    have h3 := h2.2 (Fin.ofNat' _ i.1)
++    have h3 := h2.2 (Fin.ofNat _ i.1)
+     rw [child_map_applied] at h3
+-    have h4 : (Fin.ofNat' SC.n i.1).1 = i.1 := by {
++    have h4 : (Fin.ofNat SC.n i.1).1 = i.1 := by {
+       apply Fin.val_cast_of_lt
+@@ -665,3 +660,3 @@
+     simp only [← h0]
+-    simp only [Set.mem_range, nonpos_iff_eq_zero, Set.setOf_eq_eq_singleton, Set.mem_singleton_iff]
++    simp only [Set.mem_range, nonpos_iff_eq_zero, Set.ofPred_eq_eq_singleton, Set.mem_singleton_iff]
+     have h3 : ∀ c, SC.RL (a c) = 0 := by {
+@@ -689,5 +684,3 @@
+     intro a2 h2
+-    ext i
+-    apply funext
+-    intro j
++    funext i j
+     exact False.elim ( hf j )
+@@ -732,3 +725,3 @@
+         exact hs
+-        use (Fin.ofNat' _ k)
++        use (Fin.ofNat _ k)
+         intro i
+@@ -760,3 +753,3 @@
+           intro h4 j
+-          have h6 k : (f2 I k (Fin.ofNat' _ j.1)) = (I k j) := by {
++          have h6 k : (f2 I k (Fin.ofNat _ j.1)) = (I k j) := by {
+             unfold f2
+@@ -766,4 +759,5 @@
+           }
+-          rw [← h6, ← h6, ←h6, ← h6]
+-          exact h4 (Fin.ofNat' _ j.1)
++          have h7 := h4 (Fin.ofNat _ j.1)
++          simp only [h6] at h7
++          exact h7
+         }
+@@ -790,6 +784,6 @@
+             }
+-            let j2 : Fin SC2.n := (Fin.ofNat' _ j.1)
+-            have h8 : j = (Fin.ofNat' _ j2.1) := by {
++            let j2 : Fin SC2.n := (Fin.ofNat _ j.1)
++            have h8 : j = (Fin.ofNat _ j2.1) := by {
+               unfold j2
+-              simp only [Fin.ofNat'_eq_cast,]
++              simp only [Fin.ofNat_eq_cast,]
+               rw [Fin.val_cast_of_lt]
+@@ -811,7 +805,11 @@
+     }
++    have hmem : ∀ I : Fin (SC2.n + 1) → SC2.G,
++        I ∈ ({I | complete_simplex SC2 SC2.n I} : Finset (Fin (SC2.n + 1) → SC2.G)) ↔
++          complete_simplex SC2 SC2.n I := fun I => by simp
+     apply Finset.card_nbij f2
+     {
+-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+       intro I h3
+-      rwa [hcomp]
++      have h3' : complete_simplex SC2 SC2.n I := (hmem I).mp h3
++      have h4 := (hcomp I).mpr h3'
++      simpa using h4
+     }
+@@ -819,3 +817,3 @@
+       intro I1 h41 I2 h42 h5
+-      ext i
++      funext i
+       apply hf1inj
+@@ -826,3 +824,3 @@
+       intro J
+-      simp only [Set.mem_setOf_eq, Set.mem_image]
++      simp only [Set.mem_ofPred_eq, Set.mem_image]
+       intro h3
+@@ -832,3 +830,3 @@
+           use I
+-          ext i
++          funext i
+           exact h5 i
+@@ -842,4 +840,5 @@
+       use I
+-      simp only [h4, and_true]
+-      rwa [← hcomp, h4]
++      refine ⟨?_, h4⟩
++      have h5 : complete_simplex SC2 SC2.n I := (hcomp I).mp (by rw [h4]; exact h3)
++      exact (hmem I).mpr h5
+     }
+--- formal/ArithmeticTopology/Vendor/Harfe/cubical_sperner_prep.lean
++++ modern/ArithmeticTopology/Vendor/Harfe/cubical_sperner_prep.lean
+@@ -10,2 +10,3 @@
+ import Mathlib.SetTheory.Cardinal.Finite
++import Mathlib.Tactic
+ 
+@@ -31,3 +32,3 @@
+ 
+-def G (SC : SpernerCube) := Fin SC.n → Fin (SC.p+1)
++abbrev G (SC : SpernerCube) := Fin SC.n → Fin (SC.p+1)
+ 
+@@ -45,3 +46,3 @@
+ def simplex (m:ℕ ) (I : Fin (m+1)→ SC.G) := Function.Injective I
+-    ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat' _ i) j).1 ≤ (I (Fin.ofNat' _ (i+1)) j).1
++    ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat _ i) j).1 ≤ (I (Fin.ofNat _ (i+1)) j).1
+     ∧ (I (Fin.last m) j).1 ≤ (I 0 j).1 + 1
+@@ -73,3 +74,3 @@
+   unfold case_D at h1
+-  push_neg at h1
++  push Not at h1
+   obtain ⟨j , ⟨ q, h2 ⟩⟩ := h1
+@@ -111,3 +112,3 @@
+   {
+-    simp only [Fin.ofNat'_eq_cast, Fin.coe_eq_castSucc]
++    simp only [Fin.ofNat_eq_cast, Fin.coe_eq_castSucc]
+   }
+@@ -116,3 +117,3 @@
+     ext
+-    rw [h4, Fin.ofNat'_eq_cast]
++    rw [h4, Fin.ofNat_eq_cast]
+     symm
+@@ -218,5 +219,5 @@
+   {
+-    use (Fin.ofNat' _ a.1)
+-    have h2 : a.1 = (Fin.ofNat' (n1 + 1) a.1) := by {
+-      rw [Fin.ofNat'_eq_cast, Fin.val_cast_of_lt]
++    use (Fin.ofNat _ a.1)
++    have h2 : a.1 = (Fin.ofNat (n1 + 1) a.1) := by {
++      rw [Fin.ofNat_eq_cast, Fin.val_cast_of_lt]
+       rw [hn1]
+@@ -239,3 +240,3 @@
+     }
+-    let a1f := Fin.ofNat' (n1 + 1) a1
++    let a1f := Fin.ofNat (n1 + 1) a1
+     use a1f
+@@ -250,3 +251,3 @@
+       unfold a1f
+-      simp only [Fin.ofNat'_eq_cast, Fin.val_natCast, Nat.mod_succ_eq_iff_lt, Nat.succ_eq_add_one]
++      simp only [Fin.ofNat_eq_cast, Fin.val_natCast, Nat.mod_succ_eq_iff_lt, Nat.succ_eq_add_one]
+       exact h4
+@@ -255,3 +256,3 @@
+       simp only [not_lt]
+-      simp only [h6, Fin.ofNat'_eq_cast]
++      simp only [h6, Fin.ofNat_eq_cast]
+       apply Nat.le_of_lt_add_one
+@@ -325,3 +326,3 @@
+       {
+-        simp only [Fin.ofNat'_eq_cast]
++        simp only [Fin.ofNat_eq_cast]
+         apply Fin.natCast_mono hi2
+@@ -502,3 +503,3 @@
+   {
+-    ext i
++    funext i
+     exact (h2 (@insert_index SC n1 hn1 j i)).2 i rfl
+@@ -585,3 +586,3 @@
+   apply And.intro ( parent_injective SC I hs J 0 h1 h4)
+-  have h5 j2 : j2 < n1 + 1 →  J (Fin.ofNat' _ (j2+1)) = I (Fin.ofNat' _ j2) := by {
++  have h5 j2 : j2 < n1 + 1 →  J (Fin.ofNat _ (j2+1)) = I (Fin.ofNat _ j2) := by {
+     rw [h1]
+@@ -589,3 +590,3 @@
+     congr! with h7
+-    simp only [Fin.ofNat'_eq_cast, Fin.val_zero, not_lt_zero', ↓reduceIte]
++    simp only [Fin.ofNat_eq_cast, Fin.val_zero, not_lt_zero, ↓reduceIte]
+     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt h7]
+@@ -601,3 +602,3 @@
+     {
+-      simp only [Fin.ofNat'_eq_cast, Fin.val_fin_le]
++      simp only [Fin.ofNat_eq_cast, Fin.val_fin_le]
+       exact (h3 k1).1
+@@ -607,3 +608,3 @@
+     apply monotone_1_of_simplex SC I hs
+-    simp only [Fin.ofNat'_eq_cast]
++    simp only [Fin.ofNat_eq_cast]
+     apply Fin.natCast_mono
+@@ -615,7 +616,9 @@
+     have h6 := h5 n1 (lt_add_one n1)
+-    convert (h3 k1).2
+-    convert h6
+-    rw [hn1]
+-    simp only [Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
+-    simp only [Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
++    have e1 : Fin.ofNat (SC.n + 1) (n1 + 1) = Fin.last SC.n := by
++      ext; simp [Fin.ofNat, hn1]
++    have e2 : Fin.ofNat (n1 + 1) n1 = Fin.last n1 := by
++      ext; simp [Fin.ofNat]
++    rw [e1, e2] at h6
++    rw [h6]
++    exact (h3 k1).2
+   }
+@@ -641,3 +644,3 @@
+   }
+-  have h5 j2 : j2 < SC.n → J (Fin.ofNat' _ j2) = I (Fin.ofNat' _ j2) := by {
++  have h5 j2 : j2 < SC.n → J (Fin.ofNat _ j2) = I (Fin.ofNat _ j2) := by {
+     intro h6
+@@ -646,4 +649,4 @@
+     congr!
+-    have h7 : (Fin.ofNat' (n1+1) j2).1 < (Fin.last SC.n).1 := by {
+-      simp only [Fin.ofNat'_eq_cast, Fin.val_last]
++    have h7 : (Fin.ofNat (n1+1) j2).1 < (Fin.last SC.n).1 := by {
++      simp only [Fin.ofNat_eq_cast, Fin.val_last]
+       rw [Fin.val_cast_of_lt]
+@@ -653,3 +656,3 @@
+     simp only [h7,↓reduceIte]
+-    simp only [Fin.ofNat'_eq_cast]
++    simp only [Fin.ofNat_eq_cast]
+     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt]
+@@ -667,3 +670,3 @@
+       apply monotone_1_of_simplex SC I hs
+-      simp only [Fin.ofNat'_eq_cast]
++      simp only [Fin.ofNat_eq_cast]
+       apply Fin.natCast_mono
+@@ -677,5 +680,5 @@
+     }
+-    have h13 : Fin.ofNat' _ j1 = Fin.last n1 := by {
++    have h13 : Fin.ofNat _ j1 = Fin.last n1 := by {
+       suffices h15 : j1 = n1 by {
+-        simp only [h15, Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
++        simp only [h15, Fin.ofNat_eq_cast, Fin.natCast_eq_last]
+       }
+@@ -684,5 +687,5 @@
+     }
+-    have h14 : Fin.ofNat' _ (j1+1) = j := by {
++    have h14 : Fin.ofNat _ (j1+1) = j := by {
+       rw [hj]
+-      simp only [h16, Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
++      simp only [h16, Fin.ofNat_eq_cast, Fin.natCast_eq_last]
+     }
+@@ -694,3 +697,3 @@
+       have h6 := h5 0 (Nat.zero_lt_of_lt hj1)
+-      simp only [Fin.ofNat'_eq_cast] at h6
++      simp only [Fin.ofNat_eq_cast] at h6
+       exact h6
+@@ -725,3 +728,3 @@
+   {
+-    simp only [Fin.ofNat'_eq_cast, Fin.val_fin_le]
++    simp only [Fin.ofNat_eq_cast, Fin.val_fin_le]
+     rw [h1] at h5
+@@ -760,3 +763,3 @@
+     }
+-    have h11 : ∃ i3, (Fin.ofNat' _ i2) = @insert_index SC n1 hn1 j i3 := by {
++    have h11 : ∃ i3, (Fin.ofNat _ i2) = @insert_index SC n1 hn1 j i3 := by {
+       apply almost_surjective_of_insert_index
+@@ -765,3 +768,3 @@
+       rw [← h12]
+-      simp only [Fin.ofNat'_eq_cast]
++      simp only [Fin.ofNat_eq_cast]
+       rw [Fin.val_cast_of_lt]
+@@ -769,3 +772,3 @@
+     }
+-    have h12 : ∃ i3, (Fin.ofNat' _ (i2+1)) = @insert_index SC n1 hn1 j i3 := by {
++    have h12 : ∃ i3, (Fin.ofNat _ (i2+1)) = @insert_index SC n1 hn1 j i3 := by {
+       apply almost_surjective_of_insert_index
+@@ -774,3 +777,3 @@
+       rw [← h12]
+-      simp only [Fin.ofNat'_eq_cast]
++      simp only [Fin.ofNat_eq_cast]
+       rw [Fin.val_cast_of_lt]
+@@ -778,3 +781,3 @@
+     }
+-    simp only [Fin.ofNat'_eq_cast] at h11 h12
++    simp only [Fin.ofNat_eq_cast] at h11 h12
+     obtain ⟨i3, hi3⟩ := h11
+@@ -824,3 +827,3 @@
+ 
+-def coord_change_count (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
++noncomputable def coord_change_count (v1 v2 : SC.G) := Finset.card {i | v1 i ≠ v2 i}
+ 
+@@ -879,3 +882,3 @@
+ 
+-def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
++noncomputable def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
+     := ⟨ coord_change_count SC (I 0) (I i), by {
+@@ -908,3 +911,3 @@
+     unfold ccc_fun coord_change_count
+-    rw [Fin.mk.inj_iff]
++    rw [Fin.ext_iff]
+     have h3 : SC.n = Fintype.card (Fin SC.n) := by {exact Eq.symm (Fintype.card_fin SC.n)}
+@@ -1050,3 +1053,3 @@
+     unfold ccc_fun coord_change_count
+-    simp only [ne_eq, not_true_eq_false, Finset.filter_False, Finset.card_empty, Fin.zero_eta]
++    simp only [ne_eq, not_true_eq_false, Finset.filter_false, Finset.card_empty, Fin.zero_eta]
+   }
+@@ -1098,3 +1101,3 @@
+   intro h2
+-  ext j2
++  funext j2
+   by_cases h3 : j2 = j
+@@ -1337,3 +1340,5 @@
+     rw [←hJ2.1, ←hj2]
++    exact hn1
+     rw [←hJ1.1, ←hj2]
++    exact hn1
+   }
+@@ -1519,3 +1524,3 @@
+     unfold delete_vertex insert_index
+-    simp only [Fin.val_last, Fin.val_zero, not_lt_zero', ↓reduceIte]
++    simp only [Fin.val_last, Fin.val_zero, not_lt_zero, ↓reduceIte]
+     congr!
+@@ -1539,3 +1544,3 @@
+     unfold delete_vertex insert_index
+-    simp only [Fin.val_last, Fin.val_zero, not_lt_zero', ↓reduceIte]
++    simp only [Fin.val_last, Fin.val_zero, not_lt_zero, ↓reduceIte]
+     congr!
+@@ -1575,2 +1580,3 @@
+     exact Or.inr rfl
++    exact hn1
+     exact h1.2.1
+@@ -1597,2 +1603,3 @@
+   rw [case_ABC_count_disj SC I k1 q h1.2,h2,h3]
++  exact hn1
+ }
+@@ -1610,2 +1617,3 @@
+   apply case_B_not_last SC I h2
++  exact hn1
+ }
+@@ -1623,2 +1631,3 @@
+   apply case_A_not_zero SC I h2
++  exact hn1
+ }
+@@ -1656,3 +1665,3 @@
+     Finset.card { J : Fin (SC.n + 1) → SC.G | is_face SC I J} ∈ {c | c = 1 ∨ c = 2} := by {
+-  simp only [Set.mem_setOf_eq]
++  simp only [Set.mem_ofPred_eq]
+   have h1 := one_of_ABCD SC I
+--- formal/ArithmeticTopology/WholePlaneGeometry.lean
++++ modern/ArithmeticTopology/WholePlaneGeometry.lean
+@@ -38,5 +38,6 @@
+   let A : Set ℂ := {w | ((h : ℝ)+1)⁻¹ < ‖w‖^2 ∧ ‖w‖^2 < (h : ℝ)+1}
+-  have hA : IsOpen A :=
+-    (isOpen_lt continuous_const (continuous_norm.pow 2)).inter
+-      (isOpen_lt (continuous_norm.pow 2) continuous_const)
++  have hsq : Continuous fun w : ℂ => ‖w‖ ^ 2 := by fun_prop
++  have hA1 : IsOpen {w : ℂ | ((h : ℝ)+1)⁻¹ < ‖w‖ ^ 2} := isOpen_lt continuous_const hsq
++  have hA2 : IsOpen {w : ℂ | ‖w‖ ^ 2 < (h : ℝ)+1} := isOpen_lt hsq continuous_const
++  have hA : IsOpen A := hA1.inter hA2
+   have hsub : A ⊆ rootClosure (h : ℤ) := fun w hw =>

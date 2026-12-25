@@ -1,21 +1,68 @@
-# Connectedness at pronic heights: Lean 4 statements and verification reports
+# Connectedness at pronic heights: formalization in Lean 4
 
-Bernat Espigulé · Universitat de Girona
+Bernat Espigulé · Universitat de Girona · version 2.0.0, December 2026
 
-Statement files and verification reports of the Lean 4 formalization of Theorem A of
+Lean 4 formalization accompanying
 
 > B. Espigulé, *The closure of the nonreal roots of bounded-height polynomials is
 > connected exactly at pronic heights*, [arXiv:2611.14517](https://arxiv.org/abs/2611.14517).
 
 For an integer h ≥ 1, let ℛ_h be the set of complex roots of the nonzero integer
 polynomials whose coefficients have absolute value at most h, let 𝒵_h be its
-closure, and let 𝒞_h be the closure of its nonreal points. Theorem A says that
-𝒞_h is connected if and only if h = q(q − 1) for an integer q ≥ 2.
+closure, and let 𝒞_h be the closure of its nonreal points. For h ≥ 5 the paper
+proves a dichotomy: 𝒞_h is connected if h = q(q − 1) for an integer q, and
+otherwise it has infinitely many connected components with nonempty interior.
 
-## The statement in Lean
+![The set 𝒞_h near 5 at the heights 18 to 22](docs/near_integer.png)
 
-From `formal/Review/ShortVersion.lean` (definitions at lines 69–81, statement at
-lines 195–200):
+*The set 𝒞_h near 5, on logarithmic scales (Figure 4 of the paper, a numerical illustration). At
+height 20 = 5 · 4 the colours meet along the real axis and 𝒞_h is connected. Just below, white
+channels cut the point 5 off; just above, infinitely many components accumulate at it.*
+
+## What is proved
+
+| arXiv:2611.14517, version 2 | Lean |
+|---|---|
+| **Theorem A** (connectedness), all clauses | proved |
+| **Corollary 1.1** (dichotomy) | proved |
+| **Theorem B** (infinitely many components on both sides of a pronic height) | proved |
+| **Theorem C** (the three heights next to a square) | proved |
+| **Theorem D(i)** (real double zeros, and the real points of 𝒞_h) for h ≥ 5 | proved |
+| **Theorem D(i)** for h = 1, 3, 4, and **Theorem D(ii)** | not formalized |
+| Proposition 2.3 (the real points of 𝒵_h, the annulus in the interior of 𝒞_h, connectedness of 𝒵_h ∖ {0}) and Proposition 2.4 (density of the interior) | proved |
+| Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights) | proved |
+
+The proofs start from the definitions below and use no hypotheses and no axioms beyond
+`propext`, `Classical.choice` and `Quot.sound`. In particular, they do not rely on the
+results that the paper quotes from the literature in Section 2.
+
+## The two parts
+
+| directory | contents | Lean | to compile |
+|---|---|---|---|
+| `modern/` | the disconnected heights; the main results for h ≥ 5, with Proposition 3.2 as the only input for the pronic ones | 4.37.1, Mathlib v4.37.1 | 85 files, a few minutes |
+| `formal/` | Theorem A with its certificates; Proposition 3.2; the main theorems without hypotheses | 4.19.0, Mathlib `c44e0c8` | 1,213 files, about eight hours of processor time |
+
+**To read the formalization, start in `modern/`.** The file `Pronic/Statements.lean` has the
+definitions and the statements, and `Pronic/MainResults.lean` proves the main results. What
+it says about the heights that are not pronic has no hypotheses. What it says about the
+pronic heights h ≥ 6 is derived from one statement, Proposition 3.2 of the paper: at height
+q(q − 1), q ≥ 3, every point of (1/q, 1) is a double zero of an admissible series.
+
+`formal/` proves this statement, by several hundred files of exact certificates, together
+with the rest of Theorem A. It contains the same 19 files `Pronic/*.lean` as `modern/`, and
+the file `formal/Review/PronicHeights.lean` joins the two parts and proves the main theorems:
+
+```lean
+theorem theorem_A : Spec.TheoremA
+theorem corollary_1_1 : Spec.CorollaryDichotomy
+theorem theorem_B : Spec.TheoremB
+theorem theorem_C : Spec.TheoremC
+theorem theorem_D_i {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec.RealTracesSplit h
+theorem theorem_D_i_active {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec.ActiveTracesSplit h
+```
+
+## The definitions
 
 ```lean
 def HeightAtMost (h : ℕ) (p : ℤ[X]) : Prop := ∀ k : ℕ, |p.coeff k| ≤ (h : ℤ)
@@ -27,84 +74,77 @@ def Z (h : ℕ) : Set ℂ := closure (R h)
 
 def C (h : ℕ) : Set ℂ := closure {z | z ∈ R h ∧ z.im ≠ 0}
 
-theorem main_theorem (h : ℕ) (hh : 1 ≤ h) :
-    (IsConnected (C h) ↔ ∃ q : ℕ, 2 ≤ q ∧ h = q * (q - 1)) ∧
-    ((¬ ∃ q : ℕ, 2 ≤ q ∧ h = q * (q - 1)) →
-      ∃ p : Fin 5 → ℂ, (∀ i, p i ∈ C h) ∧
-        Function.Injective fun i => connectedComponentIn (C h) (p i)) ∧
-    IsConnected (Z h \ {0}) ∧ LocallyConnectedSpace (Z h \ {0} : Set ℂ)
+def IsPronic (h : ℕ) : Prop := ∃ q : ℕ, 2 ≤ q ∧ h = q * (q - 1)
+
+def IsComponent (S K : Set ℂ) : Prop := ∃ z ∈ S, K = connectedComponentIn S z
 ```
 
-The definitions use Mathlib only. The lemmas `R_eq`, `Z_eq` and `C_eq` in the same
-file show by `rfl` that they are the definitions used throughout the development.
+For example, Corollary 1.1 is the statement
 
-## Theorem A, clause by clause
+```lean
+def CorollaryDichotomy : Prop := ∀ h : ℕ, 5 ≤ h →
+  (IsPronic h → IsConnected (C h)) ∧
+  (¬ IsPronic h → {K | IsComponent (C h) K ∧ (interior K).Nonempty}.Infinite)
+```
 
-| Theorem A of arXiv:2611.14517 | Lean statement |
-|---|---|
-| 𝒞_h is connected if and only if h = q(q − 1), q ≥ 2 | `ShortVersion.main_theorem`, first clause; also `Review.main_theorem` |
-| 𝒞_h is locally connected at those heights | `ShortVersion.connected_heights_retract` |
-| at every other height 𝒞_h has at least five connected components | `ShortVersion.main_theorem`, second clause |
-| 𝒵_h ∖ {0} is connected and locally connected at every height | `ShortVersion.main_theorem`, third and fourth clauses |
+## Build
+
+```
+cd modern && lake exe cache get && lake build && lake env lean scripts/Axioms.lean
+cd formal && lake exe cache get && lake build PronicHeights
+```
+
+The workflow `.github/workflows/modern.yml` does the first on every push. The second is the
+workflow `formal.yml`, which is started by hand.
+
+## Status of the checks
+
+| what | result | report |
+|---|---|---|
+| `modern/`: build from scratch | no errors and no warnings; no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `extern` | `modern/reports/build.txt` |
+| `modern/`: axiom audit | all 2,199 declarations (1,824 theorems): only the three standard axioms | `modern/reports/axioms.txt` |
+| `modern/`: kernel replay | `leanchecker` accepts every module | `modern/reports/leanchecker.txt` |
+| `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
+| `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit, kernel replay with lean4checker, Python certificate suites | `reports/` |
+| `formal/`: the main theorems without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
 
 ## Contents
 
 | path | contents |
 |---|---|
-| `formal/Review/MainTheorem.lean` | start here: the classification, the root–IFS dictionary and nonreal regularity, restated with self-contained definitions |
-| `formal/Review/ShortVersion.lean` | the headline statements (classification, counting, connected heights, thresholds, integer heights, double zeros) restated with self-contained definitions |
-| `formal/lean-toolchain`, `formal/lakefile.lean`, `formal/lake-manifest.json` | the pins: Lean 4.19.0 and Mathlib commit `c44e0c8` |
-| `reports/` | results of the checks on the reference machine, 21–22 October 2026 |
-
-**The full development.** The two statement files import the `ArithmeticTopology`
-library (1,193 modules, about 297,000 lines), so building them requires the full
-archive, which also holds the scripts that produced the reports and the Python
-certificate suites. The archive is available from the author on request.
-
-## How the development was checked
-
-| check | result | report |
-|---|---|---|
-| escape-hatch scan | 1,196 Lean files; no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `partial def`, `opaque`, `#eval` or custom syntax | `reports/source_scan.txt` |
-| build with warnings as errors | `lake build --wfail`: 0 errors, 0 warnings | `reports/build.md` |
-| axiom audit of the whole development | 81,262 declarations (55,324 theorems), dependency closure of 126,145 constants: only `propext`, `Classical.choice`, `Quot.sound` | `reports/axiom_union.txt` |
-| the same audit including the statement files | 81,324 declarations: the same three axioms | `reports/axiom_union_short.txt` |
-| independent kernel replay | lean4checker v4.19.0: every module passed, after a negative control (a deliberately unsound module) was rejected | `reports/lean4checker.md` |
-| second platform | the 1,191 frozen modules were first built on Linux (x86-64) on 1 October 2026; the reports here are from macOS (arm64) | `reports/build.md` |
-| independent Python certificate suites | 5 of 5 passed | `reports/python_checks.md` |
+| `modern/` | a Lake project with its own `README.md` |
+| `formal/` | a Lake project with its own `README.md`; the complete sources of Theorem A |
+| `formal/Review/PronicHeights.lean` | the main theorems without hypotheses |
+| `formal/Review/ShortVersion.lean`, `formal/Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
+| `reports/` | the checks of the development of Theorem A, 21–22 October 2026, and of the main theorems without hypotheses, 25 December 2026 |
+| `docs/` | the picture above |
+| `checks/` | three exact Python programs for Section 6 of the paper; Lean proves the same facts in `modern/` without them |
 
 ## Scope
 
-- **Claim.** Theorem A of arXiv:2611.14517, all four clauses, as listed in the
-  table above. Theorems B, C and D of the paper are outside the scope of this
-  repository.
-- **Versions.** The formalization was built in September and October 2026 against
-  an earlier version of the manuscript, then titled *Arithmetic topology of roots
-  of bounded-height integer polynomials*. "Short version", "expanded version",
-  candidate tags and commit hashes in these files refer to that manuscript and its
-  archive. The arXiv paper was posted before this repository was public and does
-  not refer to it yet.
 - **What Lean checks.** Lean verifies the formal statements, not the printed
-  arguments, and several formal proofs take a different route from the printed
-  ones. Whether a formal statement says what the paper says is settled by reading
-  it. That is why the headline statements are restated here with self-contained
-  definitions: they can be compared with the paper without opening the library.
-- **Coverage.** The archive's statement map has one entry for each of the 98
-  numbered statements of that manuscript version. It binds 85 of them to Lean
-  theorems (the map's categories: restated 7, identical 14, equivalent 64) and
-  records 13 as proved in print or only partly in Lean. One part of one
-  certificate record is checked by the Python certificate suites, not in Lean. A
-  script validates the map: 98 entries for 98 statements, fields consistent, no
-  text drift, and all 398 cited Lean names exported with the three standard axioms
-  (`reports/build.md`).
+  arguments. Whether a formal statement says what the paper says is settled by reading
+  it. The definitions use Mathlib only, so the statements can be compared with the paper
+  without opening the proofs.
+- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 of version 2 of the paper.
+  Sixty-six of its files are taken from `formal/` and adapted to the current Mathlib.
+- **`formal/ArithmeticTopology`** was written in September and October 2026. Several of its
+  proofs take a different route from the printed ones, and the comments in its files use the
+  title and the labels of an earlier manuscript.
 
 ## Use of AI systems
 
-The Lean development was written with the assistance of AI systems (OpenAI ChatGPT
-and Codex) at the author's direction, and Anthropic Claude assisted with assembling
-and checking the verification archive. The kernel checks, the axiom audit and the
-kernel replay reported here are deterministic and do not depend on those systems.
+The development of Theorem A was written with the assistance of AI systems (OpenAI
+ChatGPT and Codex) at the author's direction, and Anthropic Claude assisted with
+assembling and checking its verification archive. The files `Pronic/*.lean`, the adaptation
+of 66 files to the current Mathlib, and `Review/PronicHeights.lean` were written by
+Anthropic Claude (Claude Opus 5.5 and 5.6) at the author's direction. The builds, the axiom
+audits, the kernel replays and the external check are deterministic and do not depend on
+those systems.
 
 ## License and citation
 
-Apache-2.0; see `LICENSE`. Citation metadata: `CITATION.cff`.
+Apache-2.0; see `LICENSE`. The three files in `ArithmeticTopology/Vendor/Harfe` (the
+cubical Sperner lemma and Brouwer's fixed point theorem for the cube) are adapted from
+[harfe/fixed-point-theorems-lean4](https://github.com/harfe/fixed-point-theorems-lean4),
+under the MIT license in that directory. Citation metadata: `CITATION.cff`.

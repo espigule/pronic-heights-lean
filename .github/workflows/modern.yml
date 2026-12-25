@@ -1,0 +1,24 @@
+name: Lean (modern, Lean 4.37.1 + Mathlib v4.37.1)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: modern
+      - name: Axiom audit
+        working-directory: modern
+        run: lake env lean scripts/Axioms.lean
+      - name: No escape hatches
+        working-directory: modern
+        run: |
+          ! grep -rnE --include='*.lean' '\b(sorry|native_decide|implemented_by|unsafe)\b|^axiom|^ *admit\b' Pronic ArithmeticTopology Pronic.lean
+      - name: Same files Pronic/*.lean in both projects
+        run: diff -r modern/Pronic formal/Pronic

@@ -1,0 +1,21 @@
+nanoda_bin 0.4.31 on the export of the main results of Pronic/MainResults.lean (scripts/check_external.sh),
+with the permitted axioms propext, Classical.choice, Quot.sound. 25 December 2026.
+
+theorem Pronic.nonpronic_components :
+  forall {h : Nat},
+  LE.le (OfNat.ofNat 5) h → Not (Pronic.Spec.IsPronic h) → Set.Infinite
+    (Set.ofPred
+      (fun (K : Set Complex) => And (Pronic.Spec.IsComponent (Pronic.Spec.C h) K) (Set.Nonempty (interior K)))) :=
+  _
+
+theorem Pronic.theorem_C : Pronic.Spec.TheoremC := _
+
+theorem Pronic.corollary_1_1_of (hP : Pronic.PronicContinuation) : Pronic.Spec.CorollaryDichotomy := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 54426 declarations with no errors

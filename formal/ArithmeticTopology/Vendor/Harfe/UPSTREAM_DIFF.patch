@@ -1,0 +1,519 @@
+--- upstream/FixedPointTheorems/cubical_sperner_prep.lean
++++ ArithmeticTopology/Vendor/Harfe/cubical_sperner_prep.lean
+@@ -1,7 +1,16 @@
+-
+-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
++/-
++Adapted from harfe/fixed-point-theorems-lean4, commit
++11a9f041246d28374edae384241757f9a0cbd5e4 (MIT; see LICENSE).
++Modifications: namespace isolation, removal of unused graph imports, and
++compatibility repairs for Lean 4.19.0. See PORT_CHANGES.md.
++-/
++
+ import Mathlib.Combinatorics.Enumerative.DoubleCounting
+ import Mathlib.Algebra.BigOperators.Ring.Nat
++import Mathlib.SetTheory.Cardinal.Finite
++
++namespace ArithmeticTopology.Vendor.Harfe
++
+ 
+ open Classical
+ 
+@@ -34,7 +43,7 @@
+ 
+ 
+ def simplex (m:ℕ ) (I : Fin (m+1)→ SC.G) := Function.Injective I
+-    ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat _ i) j).1 ≤ (I (Fin.ofNat _ (i+1)) j).1
++    ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat' _ i) j).1 ≤ (I (Fin.ofNat' _ (i+1)) j).1
+     ∧ (I (Fin.last m) j).1 ≤ (I 0 j).1 + 1
+ 
+ def complete_simplex (m:ℕ ) (I : Fin (m+1) → SC.G ) := simplex SC m I
+@@ -100,12 +109,12 @@
+   simp only [Fin.coe_eq_castSucc, Fin.coeSucc_eq_succ, Fin.val_fin_le] at h3
+   convert h3
+   {
+-    simp only [Fin.ofNat_eq_cast, Fin.coe_eq_castSucc]
++    simp only [Fin.ofNat'_eq_cast, Fin.coe_eq_castSucc]
+   }
+   {
+     have h4 : i1.succ.1 = i1 + 1 := by { rfl }
+     ext
+-    rw [h4, Fin.ofNat_eq_cast]
++    rw [h4, Fin.ofNat'_eq_cast]
+     symm
+     apply Fin.val_cast_of_lt $ Nat.add_lt_add_right i1.2 1
+   }
+@@ -207,9 +216,9 @@
+   unfold insert_index
+   by_cases hlt : a.1 < j.1
+   {
+-    use (Fin.ofNat _ a.1)
+-    have h2 : a.1 = (Fin.ofNat (n1 + 1) a.1) := by {
+-      rw [Fin.ofNat_eq_cast, Fin.val_cast_of_lt]
++    use (Fin.ofNat' _ a.1)
++    have h2 : a.1 = (Fin.ofNat' (n1 + 1) a.1) := by {
++      rw [Fin.ofNat'_eq_cast, Fin.val_cast_of_lt]
+       rw [hn1]
+       apply lt_of_lt_of_le hlt
+       exact Fin.is_le j
+@@ -228,7 +237,7 @@
+       apply Nat.sub_add_cancel
+       exact Nat.one_le_of_lt h2
+     }
+-    let a1f := Fin.ofNat (n1 + 1) a1
++    let a1f := Fin.ofNat' (n1 + 1) a1
+     use a1f
+     ext
+     have h4 : a1 < n1 +1 := by {
+@@ -239,12 +248,12 @@
+     }
+     have h6 : a1f.1 = a1 := by {
+       unfold a1f
+-      simp only [Fin.ofNat_eq_cast, Fin.val_natCast, Nat.mod_succ_eq_iff_lt, Nat.succ_eq_add_one]
++      simp only [Fin.ofNat'_eq_cast, Fin.val_natCast, Nat.mod_succ_eq_iff_lt, Nat.succ_eq_add_one]
+       exact h4
+     }
+-    have h5 : ¬ (a1f < j.1) := by {
++    have h5 : ¬ (a1f.1 < j.1) := by {
+       simp only [not_lt]
+-      simp only [h6, Fin.ofNat_eq_cast]
++      simp only [h6, Fin.ofNat'_eq_cast]
+       apply Nat.le_of_lt_add_one
+       rw [h3]
+       exact h2
+@@ -314,7 +323,7 @@
+       apply monotone_1_of_simplex SC J hs
+       rw [StrictMono.le_iff_le]
+       {
+-        simp only [Fin.ofNat_eq_cast]
++        simp only [Fin.ofNat'_eq_cast]
+         apply Fin.natCast_mono hi2
+         exact Nat.le_add_right i2 1
+       }
+@@ -574,11 +583,11 @@
+     apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le i1)
+   }
+   apply And.intro ( parent_injective SC I hs J 0 h1 h4)
+-  have h5 j2 : j2 < n1 + 1 →  J (Fin.ofNat _ (j2+1)) = I (Fin.ofNat _ j2) := by {
++  have h5 j2 : j2 < n1 + 1 →  J (Fin.ofNat' _ (j2+1)) = I (Fin.ofNat' _ j2) := by {
+     rw [h1]
+     unfold delete_vertex insert_index
+     congr! with h7
+-    simp only [Fin.ofNat_eq_cast, Fin.val_zero, not_lt_zero', ↓reduceIte]
++    simp only [Fin.ofNat'_eq_cast, Fin.val_zero, not_lt_zero', ↓reduceIte]
+     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt h7]
+     rw [hn1] at h7
+     exact Nat.add_lt_add_right h7 1
+@@ -590,13 +599,13 @@
+     rw [h5 j1 hj1]
+     cases j1
+     {
+-      simp only [Fin.ofNat_eq_cast, Fin.val_fin_le]
++      simp only [Fin.ofNat'_eq_cast, Fin.val_fin_le]
+       exact (h3 k1).1
+     }
+     rename_i j2
+     rw [h5 j2]
+     apply monotone_1_of_simplex SC I hs
+-    simp only [Fin.ofNat_eq_cast]
++    simp only [Fin.ofNat'_eq_cast]
+     apply Fin.natCast_mono
+     exact Nat.le_of_lt_succ hj1
+     exact Nat.le_add_right j2 1
+@@ -607,8 +616,8 @@
+     convert (h3 k1).2
+     convert h6
+     rw [hn1]
+-    simp only [Fin.ofNat_eq_cast, Fin.natCast_eq_last]
+-    simp only [Fin.ofNat_eq_cast, Fin.natCast_eq_last]
++    simp only [Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
++    simp only [Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
+   }
+ }
+ 
+@@ -630,19 +639,19 @@
+     rw [←hi1]
+     apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i1)
+   }
+-  have h5 j2 : j2 < SC.n → J (Fin.ofNat _ j2) = I (Fin.ofNat _ j2) := by {
++  have h5 j2 : j2 < SC.n → J (Fin.ofNat' _ j2) = I (Fin.ofNat' _ j2) := by {
+     intro h6
+     rw [h1,hj]
+     unfold delete_vertex insert_index
+     congr!
+-    have h7 : (Fin.ofNat (n1+1) j2).1 < (Fin.last SC.n).1 := by {
+-      simp only [Fin.ofNat_eq_cast, Fin.val_last]
++    have h7 : (Fin.ofNat' (n1+1) j2).1 < (Fin.last SC.n).1 := by {
++      simp only [Fin.ofNat'_eq_cast, Fin.val_last]
+       rw [Fin.val_cast_of_lt]
+       exact h6
+       rwa [←hn1] at h6
+     }
+     simp only [h7,↓reduceIte]
+-    simp only [Fin.ofNat_eq_cast]
++    simp only [Fin.ofNat'_eq_cast]
+     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt]
+     rwa [←hn1] at h6
+     exact Nat.lt_add_right 1 h6
+@@ -656,7 +665,7 @@
+     {
+       rw [h5 _ h12]
+       apply monotone_1_of_simplex SC I hs
+-      simp only [Fin.ofNat_eq_cast]
++      simp only [Fin.ofNat'_eq_cast]
+       apply Fin.natCast_mono
+       apply Nat.le_of_lt_add_one
+       rwa [hn1]
+@@ -666,16 +675,16 @@
+       apply le_antisymm hj1
+       exact Nat.le_of_not_lt h12
+     }
+-    have h13 : Fin.ofNat _ j1 = Fin.last n1 := by {
++    have h13 : Fin.ofNat' _ j1 = Fin.last n1 := by {
+       suffices h15 : j1 = n1 by {
+-        simp only [h15, Fin.ofNat_eq_cast, Fin.natCast_eq_last]
++        simp only [h15, Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
+       }
+       rw [←hn1] at h16
+       exact Nat.succ_inj.mp h16
+     }
+-    have h14 : Fin.ofNat _ (j1+1) = j := by {
++    have h14 : Fin.ofNat' _ (j1+1) = j := by {
+       rw [hj]
+-      simp only [h16, Fin.ofNat_eq_cast, Fin.natCast_eq_last]
++      simp only [h16, Fin.ofNat'_eq_cast, Fin.natCast_eq_last]
+     }
+     rw [h13,h14]
+     exact (h3 k1).1
+@@ -683,7 +692,7 @@
+   {
+     have h7 : J 0 = I 0 := by {
+       have h6 := h5 0 (Nat.zero_lt_of_lt hj1)
+-      simp only [Fin.ofNat_eq_cast] at h6
++      simp only [Fin.ofNat'_eq_cast] at h6
+       exact h6
+     }
+     rw [h7,←hj]
+@@ -714,7 +723,7 @@
+   have h5 := h3 k2
+   apply And.intro
+   {
+-    simp only [Fin.ofNat_eq_cast, Fin.val_fin_le]
++    simp only [Fin.ofNat'_eq_cast, Fin.val_fin_le]
+     rw [h1] at h5
+     unfold delete_vertex at h5
+     have h6 : (@insert_index SC n1 hn1 j i).1 + 1 = j := by {
+@@ -749,25 +758,25 @@
+       rw [h9]
+       simp only [Fin.cast_val_eq_self]
+     }
+-    have h11 : ∃ i3, (Fin.ofNat _ i2) = @insert_index SC n1 hn1 j i3 := by {
++    have h11 : ∃ i3, (Fin.ofNat' _ i2) = @insert_index SC n1 hn1 j i3 := by {
+       apply almost_surjective_of_insert_index
+       intro h12
+       apply h8
+       rw [← h12]
+-      simp only [Fin.ofNat_eq_cast]
++      simp only [Fin.ofNat'_eq_cast]
+       rw [Fin.val_cast_of_lt]
+       apply lt_trans h4 (lt_add_one SC.n)
+     }
+-    have h12 : ∃ i3, (Fin.ofNat _ (i2+1)) = @insert_index SC n1 hn1 j i3 := by {
++    have h12 : ∃ i3, (Fin.ofNat' _ (i2+1)) = @insert_index SC n1 hn1 j i3 := by {
+       apply almost_surjective_of_insert_index
+       intro h12
+       apply h9
+       rw [← h12]
+-      simp only [Fin.ofNat_eq_cast]
++      simp only [Fin.ofNat'_eq_cast]
+       rw [Fin.val_cast_of_lt]
+       exact Nat.add_lt_add_right h4 1
+     }
+-    simp only [Fin.ofNat_eq_cast] at h11 h12
++    simp only [Fin.ofNat'_eq_cast] at h11 h12
+     obtain ⟨i3, hi3⟩ := h11
+     obtain ⟨i4, hi4⟩ := h12
+     rw [hi3, hi4]
+@@ -1204,9 +1213,9 @@
+       apply hk4.2
+       rw [←h13, hi2]
+       unfold ins
+-      simp only [right_eq_ite_iff]
+-      intro h33
+-      exact False.elim $ hk4.1 h33.symm
++      split_ifs with h33
++      · exact False.elim $ hk4.1 h33.symm
++      · rfl
+     }
+     use J3
+     apply And.intro hJ3.1 (And.intro _ h22)
+@@ -1366,7 +1375,7 @@
+   have h7 := add_le_add h4 h6
+   simp only [Finset.card_add_card_compl, Fintype.card_fin] at h7
+   rw [←hn1,add_le_add_iff_left] at h7
+-  simp only [Nat.not_ofNat_le_one] at h7
++  omega
+ }
+ 
+ 
+@@ -1658,3 +1667,5 @@
+   exact @case_C_parent_count SC n1 hn1 I hs h2
+   exact @case_D_parent_count SC n1 hn1 I hs h2
+ }
++
++end ArithmeticTopology.Vendor.Harfe
+--- upstream/FixedPointTheorems/cubical_sperner.lean
++++ ArithmeticTopology/Vendor/Harfe/cubical_sperner.lean
+@@ -1,8 +1,16 @@
+-
+-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+-import Mathlib.Combinatorics.SimpleGraph.Clique
+-
+-import FixedPointTheorems.cubical_sperner_prep
++/-
++Adapted from harfe/fixed-point-theorems-lean4, commit
++11a9f041246d28374edae384241757f9a0cbd5e4 (MIT; see LICENSE).
++Modifications: namespace isolation, removal of unused graph imports, and
++compatibility repairs for Lean 4.19.0. See PORT_CHANGES.md.
++-/
++
++
++import ArithmeticTopology.Vendor.Harfe.cubical_sperner_prep
++import Mathlib.Data.Set.Finite.Range
++
++namespace ArithmeticTopology.Vendor.Harfe
++
+ 
+ 
+ open Classical
+@@ -21,6 +29,7 @@
+   {
+     intro c1
+     apply And.intro hs
++    letI := (Set.finite_range (fun i => SC.RL (I i))).fintype
+     refine Set.toFinset_inj.mp ?_
+     refine (Finset.eq_iff_card_ge_of_superset ?_).mp ?_
+     {
+@@ -29,7 +38,7 @@
+       intro c hc
+       simp only [Set.mem_range, c1 c hc]
+     }
+-    let f1 := fun (j : ℕ ) ↦ SC.RL (I (Fin.ofNat _ j))
++    let f1 := fun (j : ℕ ) ↦ SC.RL (I (Fin.ofNat' _ j))
+     apply Finset.card_le_card_of_surjOn f1
+     intro j h1
+     simp only [Set.toFinset_range, Finset.coe_image, Finset.coe_univ, Set.image_univ,
+@@ -40,14 +49,14 @@
+     apply And.intro (Fin.is_le i)
+     unfold f1
+     rw [← hi]
+-    simp only [Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
++    simp only [Fin.ofNat'_eq_cast, Fin.cast_val_eq_self]
+   }
+ }
+ 
+ 
+ lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
+     ∀ i1 i2, SC.RL (I i1) = SC.RL (I i2) → i1 = i2 := by {
+-  let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat _ (SC.RL (I j))
++  let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat' _ (SC.RL (I j))
+   suffices h1 : Function.Injective f1 by {
+     intro i1 i2 h2
+     apply h1
+@@ -333,7 +342,9 @@
+     }
+     have h3 := SC.rl_proper
+     obtain ⟨i, hi⟩ := h4 n1 (Nat.le_refl n1)
+-    have h5 := ((SC.rl_proper (I i)).2 j2).2 (hj3 i)
++    have h5 := ((SC.rl_proper (I i)).2 j2).2 (by
++      apply Fin.ext
++      simpa using hj3 i)
+     rw [hi] at h5
+     ext
+     rw [h1]
+@@ -481,10 +492,10 @@
+ def child_map (v : Fin n1 → Fin (SC.p+1) ) : SC.G := fun i ↦
+   match n1 with
+   | 0 => Fin.last SC.p
+-  | Nat.succ _ => if i.1 + 1 = SC.n then Fin.last SC.p else v (Fin.ofNat _ i.1)
++  | Nat.succ _ => if i.1 + 1 = SC.n then Fin.last SC.p else v (Fin.ofNat' _ i.1)
+ 
+ lemma child_map_last (v : Fin n1 → Fin (SC.p +1 ))
+-    : ∀ j, j.1 + 1 = SC.n → child_map SC v j = SC.p := by {
++    : ∀ j, j.1 + 1 = SC.n → child_map SC v j = Fin.last SC.p := by {
+   intro j hj
+   unfold child_map
+   cases n1
+@@ -493,7 +504,7 @@
+ }
+ 
+ lemma child_map_applied [NeZero SC.n] {hn1 : n1 + 1 = SC.n} (v : Fin n1 → Fin (SC.p + 1))
+-    : ∀ (i : Fin n1), child_map SC v (Fin.ofNat _ i.1) = v i := by {
++    : ∀ (i : Fin n1), child_map SC v (Fin.ofNat' _ i.1) = v i := by {
+   intro i
+   dsimp only [child_map]
+   cases n1
+@@ -507,9 +518,9 @@
+   }
+   have h2 : i.1 < SC.n := Nat.lt_of_succ_lt h5
+   have h3 := Fin.val_cast_of_lt h2
+-  rw [Fin.ofNat_eq_cast, h3]
++  rw [Fin.ofNat'_eq_cast, h3]
+   have h6 : i.1 + 1 ≠ SC.n := Nat.ne_of_lt h5
+-  simp only [h6, ↓reduceIte, Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
++  simp only [h6, ↓reduceIte, Fin.ofNat'_eq_cast, Fin.cast_val_eq_self]
+ }
+ 
+ lemma child_map_inj {hn1 : n1 + 1 = SC.n }: Function.Injective (@child_map SC n1) := by {
+@@ -532,7 +543,7 @@
+     rw [← hn1]
+     exact instNeZeroNatHAdd_1
+   }
+-  let v2 : Fin n1 → Fin (SC.p +1) := fun i ↦ w (Fin.ofNat _ i.1)
++  let v2 : Fin n1 → Fin (SC.p +1) := fun i ↦ w (Fin.ofNat' _ i.1)
+   use v2
+   apply funext
+   intro i
+@@ -563,7 +574,7 @@
+     simp only [h3, ↓reduceIte, Nat.succ_eq_add_one]
+     unfold v2
+     congr
+-    simp only [Fin.ofNat_eq_cast]
++    simp only [Fin.ofNat'_eq_cast]
+     rw [Fin.val_cast_of_lt]
+     exact Fin.cast_val_eq_self i
+     have h4 := i.2
+@@ -588,22 +599,24 @@
+     have h2 := SC.rl_proper (child_map SC v)
+     apply And.intro
+     {
+-      have h3 := (h2.2 (Fin.ofNat _ n1)).2
++      have h3 := (h2.2 (Fin.ofNat' _ n1)).2
+       have h4 : n1 < SC.n := by {
+         rw [← hn1]
+         exact lt_add_one n1
+       }
+-      simp only [Fin.ofNat_eq_cast] at h3
++      simp only [Fin.ofNat'_eq_cast] at h3
+       rw [Fin.val_cast_of_lt h4] at h3
+       apply h3
+-      apply child_map_last
+-      rw [Fin.val_cast_of_lt h4]
+-      exact hn1
++      have he := child_map_last SC v (n1 : Fin SC.n) (by
++        rw [Fin.val_cast_of_lt h4]
++        exact hn1)
++      apply Fin.ext
++      simpa using congrArg Fin.val he
+     }
+     intro i
+-    have h3 := h2.2 (Fin.ofNat _ i.1)
++    have h3 := h2.2 (Fin.ofNat' _ i.1)
+     rw [child_map_applied] at h3
+-    have h4 : (Fin.ofNat SC.n i.1).1 = i.1 := by {
++    have h4 : (Fin.ofNat' SC.n i.1).1 = i.1 := by {
+       apply Fin.val_cast_of_lt
+       rw [← hn1]
+       exact Nat.lt_add_right 1 i.2
+@@ -709,7 +722,7 @@
+     symm
+     have hcomp I : complete_boundary_face SC1 (f2 I) ↔ complete_simplex SC2 SC2.n I := by {
+       unfold complete_boundary_face complete_simplex
+-      have h_last j k: j.1 + 1 = SC1.n → f2 I k j = SC1.p := by {
++      have h_last j k: j.1 + 1 = SC1.n → f2 I k j = Fin.last SC1.p := by {
+         apply child_map_last
+       }
+       have h_bf : simplex SC1 k (f2 I) ↔ is_boundary_face SC1 (f2 I) ∧ simplex SC1 k (f2 I):= by {
+@@ -717,9 +730,8 @@
+         intro hs
+         apply @case_B_boundary SC1 k hk1
+         exact hs
+-        use (Fin.ofNat _ k)
++        use (Fin.ofNat' _ k)
+         intro i
+-        ext
+         apply h_last
+         simp [← hk1]
+       }
+@@ -746,14 +758,14 @@
+         apply Iff.intro
+         {
+           intro h4 j
+-          have h6 k : (f2 I k (Fin.ofNat _ j.1)) = (I k j) := by {
++          have h6 k : (f2 I k (Fin.ofNat' _ j.1)) = (I k j) := by {
+             unfold f2
+             apply child_map_applied
+             rw [← hk1]
+             rfl
+           }
+           rw [← h6, ← h6, ←h6, ← h6]
+-          exact h4 (Fin.ofNat _ j.1)
++          exact h4 (Fin.ofNat' _ j.1)
+         }
+         {
+           intro h4 j
+@@ -776,10 +788,10 @@
+             have hn02 : NeZero SC2.n := by {
+               exact NeZero.of_gt hi1
+             }
+-            let j2 : Fin SC2.n := (Fin.ofNat _ j.1)
+-            have h8 : j = (Fin.ofNat _ j2.1) := by {
++            let j2 : Fin SC2.n := (Fin.ofNat' _ j.1)
++            have h8 : j = (Fin.ofNat' _ j2.1) := by {
+               unfold j2
+-              simp only [Fin.ofNat_eq_cast,]
++              simp only [Fin.ofNat'_eq_cast,]
+               rw [Fin.val_cast_of_lt]
+               exact Eq.symm (Fin.cast_val_eq_self j)
+               exact h7
+@@ -845,3 +857,5 @@
+   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hI1
+   exact hI1
+ }
++
++end ArithmeticTopology.Vendor.Harfe
+--- upstream/FixedPointTheorems/apply_cubical_sperner.lean
++++ ArithmeticTopology/Vendor/Harfe/apply_cubical_sperner.lean
+@@ -1,8 +1,17 @@
++/-
++Adapted from harfe/fixed-point-theorems-lean4, commit
++11a9f041246d28374edae384241757f9a0cbd5e4 (MIT; see LICENSE).
++Modifications: namespace isolation, removal of unused graph imports, and
++compatibility repairs for Lean 4.19.0. See PORT_CHANGES.md.
++-/
+ 
+ 
+ import Mathlib.Analysis.Convex.Intrinsic
+ import Mathlib.Topology.Defs.Basic
+-import FixedPointTheorems.cubical_sperner
++import ArithmeticTopology.Vendor.Harfe.cubical_sperner
++
++namespace ArithmeticTopology.Vendor.Harfe
++
+ 
+ open Classical
+ 
+@@ -50,7 +59,7 @@
+       exact h3
+     }
+     rw [he] at h4
+-    simp only [Finset.notMem_empty] at h4
++    simp only [Finset.not_mem_empty] at h4
+   }
+   have hne : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr he
+   obtain ⟨m, hm⟩ := Finset.min_of_nonempty hne
+@@ -166,7 +175,7 @@
+       apply (h1.2 k).2
+       unfold x discrete_map
+       simp only [h2]
+-      refine (div_eq_one_iff_eq ?_).mpr rfl
++      refine (div_eq_one_iff_eq ?_).mpr (by simp)
+       simp only [ne_eq, Nat.cast_eq_zero]
+       exact Nat.ne_zero_of_lt ppos
+     }
+@@ -280,3 +289,5 @@
+   ext k
+   apply le_antisymm (h4 k) (h3 k)
+ }
++
++end ArithmeticTopology.Vendor.Harfe

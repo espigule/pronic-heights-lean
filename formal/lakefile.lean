@@ -14,6 +14,10 @@ Lake project for the Lean 4 development accompanying
 * `Review`: the human-readable statement file (`Review/MainTheorem.lean`).
 * `ShortVersion`: the headline statements of the short journal version, restated
   in its notation (`Review/ShortVersion.lean`; added 22 Oct 2026).
+* `Pronic`: the 19 modules on the nonpronic heights, the same files as in
+  `../modern/Pronic` (added 25 Dec 2026).
+* `PronicHeights`: the theorems of the published version, from both halves
+  (`Review/PronicHeights.lean`; added 25 Dec 2026).
 -/
 
 package arithmetic_topology
@@ -34,3 +38,9 @@ lean_lib Review where
 
 lean_lib ShortVersion where
   roots := #[`Review.ShortVersion]
+
+lean_lib Pronic where
+  roots := #[`Pronic]
+
+lean_lib PronicHeights where
+  roots := #[`Review.PronicHeights]

@@ -1,0 +1,176 @@
+import ArithmeticTopology.HeightTwoReturnBand025
+import ArithmeticTopology.HeightTwoBufferedReflection
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+namespace ArithmeticTopology.HeightTwoBufferedBand025
+open HeightTwoReturnBand025 HeightTwoDiamond CentralWords HeightTwoBufferedReflection
+
+private theorem region0_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region0.cuts u v) :
+    gauge (run r⁻¹ (state u v) region0.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region0.word region0.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region1_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region1.cuts u v) :
+    gauge (run r⁻¹ (state u v) region1.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region1.word region1.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region2_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region2.cuts u v) :
+    gauge (run r⁻¹ (state u v) region2.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region2.word region2.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region3_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region3.cuts u v) :
+    gauge (run r⁻¹ (state u v) region3.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region3.word region3.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region4_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region4.cuts u v) :
+    gauge (run r⁻¹ (state u v) region4.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region4.word region4.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region5_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region5.cuts u v) :
+    gauge (run r⁻¹ (state u v) region5.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region5.word region5.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region14_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region14.cuts u v) :
+    gauge (run r⁻¹ (state u v) region14.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region14.word region14.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region15_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region15.cuts u v) :
+    gauge (run r⁻¹ (state u v) region15.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region15.word region15.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region19_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region19.cuts u v) :
+    gauge (run r⁻¹ (state u v) region19.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region19.word region19.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region27_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region27.cuts u v) :
+    gauge (run r⁻¹ (state u v) region27.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region27.word region27.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region35_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region35.cuts u v) :
+    gauge (run r⁻¹ (state u v) region35.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region35.word region35.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region38_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region38.cuts u v) :
+    gauge (run r⁻¹ (state u v) region38.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region38.word region38.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region39_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region39.cuts u v) :
+    gauge (run r⁻¹ (state u v) region39.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region39.word region39.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region40_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region40.cuts u v) :
+    gauge (run r⁻¹ (state u v) region40.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region40.word region40.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region41_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region41.cuts u v) :
+    gauge (run r⁻¹ (state u v) region41.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region41.word region41.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region46_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region46.cuts u v) :
+    gauge (run r⁻¹ (state u v) region46.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region46.word region46.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region57_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region57.cuts u v) :
+    gauge (run r⁻¹ (state u v) region57.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region57.word region57.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region63_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region63.cuts u v) :
+    gauge (run r⁻¹ (state u v) region63.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region63.word region63.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region84_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region84.cuts u v) :
+    gauge (run r⁻¹ (state u v) region84.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region84.word region84.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region86_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region86.cuts u v) :
+    gauge (run r⁻¹ (state u v) region86.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region86.word region86.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region91_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region91.cuts u v) :
+    gauge (run r⁻¹ (state u v) region91.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region91.word region91.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region112_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region112.cuts u v) :
+    gauge (run r⁻¹ (state u v) region112.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region112.word region112.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region116_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region116.cuts u v) :
+    gauge (run r⁻¹ (state u v) region116.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region116.word region116.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region120_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region120.cuts u v) :
+    gauge (run r⁻¹ (state u v) region120.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region120.word region120.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region139_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region139.cuts u v) :
+    gauge (run r⁻¹ (state u v) region139.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region139.word region139.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+private theorem region140_buffer {r u v:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ))
+    (hp:HeightTwoRegionChecker.Satisfies region140.cuts u v) :
+    gauge (run r⁻¹ (state u v) region140.word)≤1-(1:ℝ)/1000000000000000 := by
+  simpa only [gauge,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using (HeightTwoBufferedRegionChecker.regionCheck_sound (1/1000000000000000) (80000000/145801859:ℚ) (320000000/582939219:ℚ)
+    (by norm_num) region140.word region140.cuts (by decide +kernel) hl hr hp (by norm_num at hr ⊢; linarith)).2.2.2
+
+theorem returns {r:ℝ} (hl:((80000000/145801859:ℚ):ℝ)≤r) (hr:r≤((320000000/582939219:ℚ):ℝ)) :
+    ∀s:ℝ×ℝ, diamond s → ∃ds:List ℤ, HeightTwoDiamond.Admissible ds ∧
+      0<ds.length ∧ ds.length≤10 ∧ gauge (run r⁻¹ s ds)≤1-(1:ℝ)/1000000000000000 := by
+  apply HeightTwoBufferedReflection.return_of_half
+  intro u v hu0 hu1 hv0 hv1
+  apply HeightTwoBufferedStripChecker.stripsCheck_buffered 0 strips checked
+    (List.length_pos_iff.mp (by decide +kernel)) ?_ hl hr (by simpa using hu0) hu1 hv0 hv1
+  simp (config := {maxSteps := 1000000}) only [strips,List.forall_mem_cons,List.forall_mem_nil,List.not_mem_nil,false_implies,implies_true,and_true]
+  exact ⟨⟨region5_buffer,⟨region0_buffer,⟨region1_buffer,⟨region2_buffer,⟨region3_buffer,⟨region4_buffer,region27_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region5_buffer,⟨region0_buffer,⟨region1_buffer,⟨region2_buffer,⟨region3_buffer,region4_buffer⟩⟩⟩⟩⟩,⟨⟨region0_buffer,⟨region1_buffer,⟨region2_buffer,⟨region3_buffer,region4_buffer⟩⟩⟩⟩,⟨⟨region0_buffer,⟨region1_buffer,⟨region2_buffer,region3_buffer⟩⟩⟩,⟨⟨region1_buffer,⟨region2_buffer,region3_buffer⟩⟩,⟨⟨region1_buffer,⟨region2_buffer,region3_buffer⟩⟩,⟨⟨region1_buffer,⟨region2_buffer,region3_buffer⟩⟩,⟨⟨region1_buffer,⟨region14_buffer,⟨region2_buffer,region3_buffer⟩⟩⟩,⟨⟨region1_buffer,⟨region38_buffer,⟨region2_buffer,⟨region46_buffer,region3_buffer⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,⟨region46_buffer,region19_buffer⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,region46_buffer⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,region46_buffer⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,⟨region41_buffer,region46_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,region41_buffer⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region2_buffer,region41_buffer⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,⟨region2_buffer,region41_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,region2_buffer⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region57_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,region2_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region86_buffer,⟨region57_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,region2_buffer⟩⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region35_buffer,⟨region86_buffer,⟨region57_buffer,⟨region63_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,region2_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region35_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region15_buffer,region2_buffer⟩⟩⟩⟩⟩⟩⟩,⟨⟨region1_buffer,⟨region35_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region15_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region15_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region15_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,region15_buffer⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,⟨region40_buffer,region15_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region112_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,⟨region40_buffer,region15_buffer⟩⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region112_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,region40_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region140_buffer,⟨region112_buffer,⟨region116_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,region40_buffer⟩⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region139_buffer,⟨region140_buffer,⟨region112_buffer,⟨region86_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,⟨region39_buffer,region40_buffer⟩⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region84_buffer,⟨region139_buffer,⟨region120_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region39_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region84_buffer,⟨region139_buffer,⟨region120_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region39_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region35_buffer,⟨region84_buffer,⟨region139_buffer,⟨region120_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region39_buffer⟩⟩⟩⟩⟩⟩⟩⟩,⟨⟨region84_buffer,⟨region139_buffer,⟨region120_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,⟨region14_buffer,region39_buffer⟩⟩⟩⟩⟩⟩⟩,⟨⟨region84_buffer,⟨region139_buffer,⟨region120_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,region14_buffer⟩⟩⟩⟩⟩⟩,⟨⟨region84_buffer,⟨region139_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,region14_buffer⟩⟩⟩⟩⟩,⟨⟨region84_buffer,⟨region91_buffer,⟨region57_buffer,⟨region38_buffer,region14_buffer⟩⟩⟩⟩,⟨⟨region84_buffer,⟨region91_buffer,⟨region57_buffer,region14_buffer⟩⟩⟩,⟨⟨region84_buffer,⟨region91_buffer,⟨region57_buffer,region14_buffer⟩⟩⟩,⟨⟨region91_buffer,⟨region57_buffer,region14_buffer⟩⟩,⟨⟨region86_buffer,⟨region57_buffer,region14_buffer⟩⟩,⟨⟨region57_buffer,region14_buffer⟩,⟨⟨region63_buffer,region14_buffer⟩,⟨⟨region38_buffer,region14_buffer⟩,region14_buffer⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+end ArithmeticTopology.HeightTwoBufferedBand025
+#print axioms ArithmeticTopology.HeightTwoBufferedBand025.returns

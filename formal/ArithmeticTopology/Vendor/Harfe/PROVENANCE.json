@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/harfe/fixed-point-theorems-lean4",
+  "source_commit": "11a9f041246d28374edae384241757f9a0cbd5e4",
+  "license_commit": "770940ddf9878cf61952ed53d910b92bca841838",
+  "license_git_blob_sha1": "5c0d13a10ee9d860d8fd71c02880d986df549b95",
+  "target_lean": "4.19.0",
+  "target_mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "modules": [
+    {
+      "module": "ArithmeticTopology.Vendor.Harfe.cubical_sperner_prep",
+      "upstream_path": "FixedPointTheorems/cubical_sperner_prep.lean",
+      "upstream_git_blob_sha1": "425ea529fdc5ebb42582d0514efeb789217ad552",
+      "upstream_sha256": "ae56d87c0c8e1883a5de37b0b7bd1fcf8b54a0408ca9867f4443eab1b64d2f7b",
+      "port_sha256": "29d588364edc2deb7f215300e7962bd600b05d888885bed47ab52d37520d705e"
+    },
+    {
+      "module": "ArithmeticTopology.Vendor.Harfe.cubical_sperner",
+      "upstream_path": "FixedPointTheorems/cubical_sperner.lean",
+      "upstream_git_blob_sha1": "bf02eb7beae0f6ba7b84e2ba730ac8db26db1635",
+      "upstream_sha256": "387cc947a413d74aeecff1038ebba67d939d890d305cc987c29619251552a102",
+      "port_sha256": "933f36b79fcc54073763d233e941171cae07be8c937e164d4db5ee6f31eb0e5d"
+    },
+    {
+      "module": "ArithmeticTopology.Vendor.Harfe.apply_cubical_sperner",
+      "upstream_path": "FixedPointTheorems/apply_cubical_sperner.lean",
+      "upstream_git_blob_sha1": "12b047609e10e1b55852f1dbe8ede1f8b819acce",
+      "upstream_sha256": "5b99bd9ff5a60c6fc72de36ca37858f0fa045e51f1f8c11e5cc8325864ba2270",
+      "port_sha256": "319cfc2b412f8007c6d95b53189a4d64799d0b638541945de74fe7ff240f51b0"
+    }
+  ]
+}

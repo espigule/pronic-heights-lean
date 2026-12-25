@@ -1,0 +1,24 @@
+name: Theorem A and all main theorems (formal, Lean 4.19.0)
+
+# Started by hand: Actions, this workflow, "Run workflow". It compiles the 829 modules behind Theorem A
+# and the file that states the main theorems without hypotheses, and prints their axioms. This takes
+# several hours of the machine's time.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build-args: PronicHeights
+      - name: Axioms of the main theorems
+        working-directory: formal
+        run: |
+          lake env lean Review/PronicHeights.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 9
+          ! grep -q sorryAx axioms.txt
