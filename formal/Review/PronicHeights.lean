@@ -21,10 +21,10 @@ joins the two halves of the formalization:
 | Corollary 1.1 (dichotomy) | `corollary_1_1` |
 | Theorem B (infinitely many components) | `theorem_B` |
 | Theorem C (square-adjacent heights) | `theorem_C` |
-| Theorem D(i) for `h ≥ 5` (real double zeros; the active ones) | `theorem_D_i`, `theorem_D_i_active` |
-| `h ≥ 5`: `𝒟_h` and `𝒜_h` are an interval or have infinitely many components | `realPoints` |
+| Theorem D for `h ≥ 5`, nonpronic heights: `𝒟_h`, `𝒜_h`, their complements, `Δ_h` | `theorem_D_i`, `theorem_D_i_active` |
+| Theorem D for `h ≥ 5`: `𝒟_h` and `𝒜_h` are an interval or have infinitely many components | `realPoints` |
 
-Theorem D(i) at the heights `1`, `3`, `4` and Theorem D(ii) are not formalized.
+The real double zeros at the heights `1`, `3` and `4` are not formalized.
 -/
 
 namespace PronicHeights
@@ -87,9 +87,9 @@ of the core in `(0,1)` and its complement in `(0,1)` have infinitely many compon
 theorem theorem_D_i_active {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec.ActiveTracesSplit h :=
   Pronic.theorem_D_i_active h5 hp
 
-/-- **The dichotomy on the real line.** Let `h ≥ 5`. If `h = q(q-1)`, then the set `𝒟_h` of real double
-zeros and the set `𝒜_h` of real points of the core in `(0,1)` are both the interval `[1/q, 1)`. Otherwise
-both have infinitely many components. -/
+/-- **Theorem D**, the dichotomy on the real line. Let `h ≥ 5`. If `h = q(q-1)`, then the set `𝒟_h` of
+real double zeros and the set `𝒜_h` of real points of the core in `(0,1)` are both the interval
+`[1/q, 1)`. Otherwise both have infinitely many components. -/
 theorem realPoints {h : ℕ} (h5 : 5 ≤ h) :
     (∀ q : ℕ, 2 ≤ q → h = q * (q - 1) → Spec.D h = Ico (q : ℝ)⁻¹ 1 ∧ Spec.A h = Ico (q : ℝ)⁻¹ 1) ∧
       (¬ Spec.IsPronic h → Spec.InfinitelyManyComponentsR (Spec.D h) ∧

@@ -35,7 +35,7 @@ we derive
 | Theorem A for `h ≥ 5` | `theorem_A_large` |
 | Corollary 1.1 | `corollary_1_1_of` |
 | Theorem B | `theorem_B_of` |
-| `h ≥ 5`: `𝒟_h` and `𝒜_h` are an interval if `h` is pronic, and otherwise have infinitely many components | `realPoints_of` |
+| Theorem D for `h ≥ 5`: `𝒟_h` and `𝒜_h` are an interval if `h` is pronic, and otherwise have infinitely many components | `realPoints_of` |
 
 The Lean 4.19 development of Theorem A proves `PronicContinuation`, by exact certificates in several
 hundred files (`ArithmeticTopology.PronicDoubleZeroClassification.double_zero_set`). There, the file

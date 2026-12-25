@@ -9,6 +9,10 @@ as well, and fails if it meets an axiom other than `propext`, `Classical.choice`
 or an unsafe or partial constant. The unsafe constants that Lean's code generator adds to a module
 are not starting points; the audit shows that no declaration depends on them.
 
+Lean generates equation lemmas such as `f.eq_1` when a proof first needs them, so two modules that do
+not import each other can both store the same lemma. The audit reads every stored copy, and it prints
+the number of different declarations and the number of stored ones.
+
 Run in `formal/`, after `lake build Pronic PronicHeights`:
 
     lake env lean scripts/AxiomAudit.lean
@@ -22,18 +26,27 @@ elab "#audit" : command => do
   let ofProject (m : Name) : Bool :=
     (`ArithmeticTopology).isPrefixOf m || (`Pronic).isPrefixOf m || (`Review).isPrefixOf m
   let mut todo : Array Name := #[]
+  let mut names : NameSet := {}
   let mut theorems := 0
+  let mut stored := 0
+  let mut storedTheorems := 0
   let mut generated := 0
-  for (name, info) in env.constants.map₁ do
-    if let some idx := env.getModuleIdxFor? name then
-      if ofProject env.header.moduleNames[idx.toNat]! then
+  let mut modules := 0
+  for module in env.header.moduleNames, data in env.header.moduleData do
+    if ofProject module then
+      modules := modules + 1
+      for name in data.constNames, info in data.constants do
         if info.isUnsafe || info.isPartial then
           generated := generated + 1
         else
+          let isTheorem := info matches .thmInfo _
+          stored := stored + 1
+          if isTheorem then storedTheorems := storedTheorems + 1
+          unless names.contains name do
+            names := names.insert name
+            if isTheorem then theorems := theorems + 1
           todo := todo.push name
-          if info matches .thmInfo _ then theorems := theorems + 1
-  let modules := (env.header.moduleNames.filter ofProject).size
-  let declarations := todo.size
+          for used in info.getUsedConstantsAsSet do todo := todo.push used
   let mut seen : NameSet := {}
   let mut axioms : NameSet := {}
   while todo.size > 0 do
@@ -48,8 +61,9 @@ elab "#audit" : command => do
       unless seen.contains used do todo := todo.push used
   let bad := axioms.toList.filter (!allowed.contains ·)
   unless bad.isEmpty do throwError "audit: unexpected axioms {bad}"
-  logInfo m!"audit passed: {modules} modules, {declarations} declarations ({theorems} theorems), \
-    {seen.size} constants with everything on which they depend; axioms: {axioms.toList}; \
-    left out: {generated} constants of the code generator"
+  logInfo m!"audit passed: {modules} modules, {names.size} declarations ({theorems} theorems), \
+    counted with every stored copy {stored} ({storedTheorems} theorems); {seen.size} constants with \
+    everything on which they depend; axioms: {axioms.toList}; left out: {generated} constants of the \
+    code generator"
 
 #audit

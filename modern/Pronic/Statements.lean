@@ -10,17 +10,17 @@ Definitions use Mathlib only. The sets are `ℛ_h` (`R h`), `𝒵_h` (`Z h`), `�
 line `𝒟_h` (`D h`), `𝒜_h` (`A h`) and `Δ_h` (`Delta h`). `R h`, `Z h`, `C h` are verbatim the definitions
 of `Review/ShortVersion.lean` in the Lean 4.19 development of Theorem A.
 
-The statements are `TheoremA`, `TheoremB`, `TheoremC`, `CorollaryDichotomy` (Corollary 1.1) and
-`TheoremD`, which is part (i) of Theorem D. Where they are proved:
+The statements are `TheoremA`, `TheoremB`, `TheoremC`, `CorollaryDichotomy` (Corollary 1.1), and for
+Theorem D at the nonpronic heights `RealTracesSplit` and `ActiveTracesSplit`. Where they are proved:
 
-* `Pronic/MainResults.lean` proves `TheoremC`, part (i) of Theorem D for `h ≥ 5` (`RealTracesSplit` and
-  `ActiveTracesSplit`), and what the other statements say about the nonpronic heights `h ≥ 5`. It
-  derives `TheoremB`, `CorollaryDichotomy` and `TheoremA` for `h ≥ 5` from Proposition 3.2 of the paper
-  (`PronicContinuation`);
+* `Pronic/MainResults.lean` proves `TheoremC`, `RealTracesSplit` and `ActiveTracesSplit` for `h ≥ 5`, and
+  what the other statements say about the nonpronic heights `h ≥ 5`. It derives `TheoremB`,
+  `CorollaryDichotomy`, `TheoremA` for `h ≥ 5` and the pronic heights of Theorem D from Proposition 3.2
+  of the paper (`PronicContinuation`);
 * the Lean 4.19 development proves `TheoremA` and Proposition 3.2. There, `Review/PronicHeights.lean`
-  proves `TheoremA`, `TheoremB`, `TheoremC` and `CorollaryDichotomy` without hypotheses.
+  proves all these theorems without hypotheses.
 
-Theorem D at the heights `h = 1, 3, 4` and its part (ii) are not formalized.
+`TheoremD` includes the heights `1`, `3` and `4`, where `RealTracesSplit` is not formalized.
 -/
 
 open Polynomial Set Topology
@@ -154,19 +154,19 @@ def Delta (h : ℕ) : Set ℝ :=
 def InfinitelyManyComponentsR (S : Set ℝ) : Prop :=
   {K | ∃ x ∈ S, K = connectedComponentIn S x}.Infinite
 
-/-- The three clauses of Theorem D(i) at the height `h`: `𝒟_h`, its complement in `(0,1)` and `Δ_h`
+/-- Theorem D at a nonpronic height `h`, for the double zeros: `𝒟_h`, its complement in `(0,1)` and `Δ_h`
 have infinitely many connected components. -/
 def RealTracesSplit (h : ℕ) : Prop :=
   InfinitelyManyComponentsR (D h) ∧ InfinitelyManyComponentsR (Ioo 0 1 \ D h) ∧
     InfinitelyManyComponentsR (Delta h)
 
-/-- The clause of Theorem D(i) on the active set, for `h ≥ 5`: `𝒜_h` and its complement in `(0,1)` have
+/-- Theorem D at a nonpronic height `h`, for the active set: `𝒜_h` and its complement in `(0,1)` have
 infinitely many connected components. -/
 def ActiveTracesSplit (h : ℕ) : Prop :=
   InfinitelyManyComponentsR (A h) ∧ InfinitelyManyComponentsR (Ioo 0 1 \ A h)
 
-/-- **Theorem D(i)** (specification). It is proved for `h ≥ 5` (`Pronic.theorem_D_i`); the heights
-`1`, `3` and `4`, and part (ii) on the gaps next to `min 𝒟_h`, are not formalized. -/
+/-- `RealTracesSplit` at all nonpronic heights (specification). It is proved for `h ≥ 5`
+(`Pronic.theorem_D_i`); the heights `1`, `3` and `4` are not formalized. -/
 def TheoremD : Prop := ∀ h : ℕ, 1 ≤ h → ¬ IsPronic h → RealTracesSplit h
 
 end

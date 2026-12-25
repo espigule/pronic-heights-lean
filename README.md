@@ -31,8 +31,8 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 | **Corollary 1.1** (dichotomy) | proved |
 | **Theorem B** (infinitely many components on both sides of a pronic height) | proved |
 | **Theorem C** (the three heights next to a square) | proved |
-| **Theorem D(i)** (real double zeros, and the real points of 𝒞_h) for h ≥ 5 | proved |
-| **Theorem D(i)** for h = 1, 3, 4, and **Theorem D(ii)** | not formalized |
+| **Theorem D** for h ≥ 5 (the real double zeros, and the real points of 𝒞_h) | proved |
+| The real double zeros at the heights 1, 3 and 4 | not formalized |
 | Proposition 2.3 (the real points of 𝒵_h, the annulus in the interior of 𝒞_h, connectedness of 𝒵_h ∖ {0}) and Proposition 2.4 (density of the interior) | proved |
 | Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights) | proved |
 
@@ -64,6 +64,10 @@ theorem theorem_B : Spec.TheoremB
 theorem theorem_C : Spec.TheoremC
 theorem theorem_D_i {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec.RealTracesSplit h
 theorem theorem_D_i_active {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec.ActiveTracesSplit h
+theorem realPoints {h : ℕ} (h5 : 5 ≤ h) :
+    (∀ q : ℕ, 2 ≤ q → h = q * (q - 1) → Spec.D h = Ico (q : ℝ)⁻¹ 1 ∧ Spec.A h = Ico (q : ℝ)⁻¹ 1) ∧
+      (¬ Spec.IsPronic h → Spec.InfinitelyManyComponentsR (Spec.D h) ∧
+        Spec.InfinitelyManyComponentsR (Spec.A h))
 ```
 
 ## The definitions
@@ -99,7 +103,7 @@ cd formal && lake exe cache get && lake build Pronic PronicHeights && lake env l
 ```
 
 The workflow `.github/workflows/modern.yml` does the first on every push. The second is the
-workflow `formal.yml`, which is started by hand.
+workflow `formal.yml`, which is started by hand and takes about three hours.
 
 ## Status of the checks
 
@@ -111,6 +115,7 @@ workflow `formal.yml`, which is started by hand.
 | `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
 | `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
 | `formal/`: the main theorems without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
+| `formal/`: the same, from the sources alone | [complete build on GitHub's machines](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326), 25 December 2026: no errors and no warnings; the axiom audit passes | `reports/pronic_heights_2026-12-25.md` |
 
 ## Contents
 

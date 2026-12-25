@@ -50,11 +50,11 @@ point of `(1/q, 1)` is a double zero):
 | `theorem_A_large` | **Theorem A** for `h ≥ 5` |
 | `corollary_1_1_of` | **Corollary 1.1** |
 | `theorem_B_of` | **Theorem B** |
-| `realPoints_of` | for `h ≥ 5`, `𝒟_h` and `𝒜_h` are the interval `[1/q, 1)` if `h = q(q-1)`, and otherwise both have infinitely many components |
+| `realPoints_of` | **Theorem D** for `𝒟_h` and `𝒜_h`: for `h ≥ 5` both are the interval `[1/q, 1)` if `h = q(q-1)`, and otherwise both have infinitely many components |
 
 `PronicContinuation` is proved in `../formal`, with Lean 4.19 and several hundred files of exact
-certificates. There, `Review/PronicHeights.lean` proves the main theorems without hypotheses. Theorem D
-at the heights 1, 3 and 4, and its part (ii), are not formalized.
+certificates. There, `Review/PronicHeights.lean` proves the main theorems without hypotheses. The real
+double zeros at the heights 1, 3 and 4 are not formalized.
 
 ## Verification
 
@@ -86,7 +86,7 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `Components.lean` | Lemma 4.3, Proposition 4.4 | small clopen parts of the core; infinitely many components, singleton components, failure of local connectedness |
 | `RationalAnchors.lean` | Corollary 4.5, Theorem 4.6 | the series `(1 - pz)²/(1 - z)` |
 | `LiveWitness.lean` | Lemmas 6.2, 6.5, 6.6, Proposition 6.7 | a live witness for every `q ≥ 8`, by following the tree of initial blocks |
-| `SquareAnchors.lean` | Theorem 6.4 | the heights `q² - 2`, `q² - 1`, `q²` for `q ≥ 8` |
+| `SquareAnchors.lean` | Lemma 6.4 | the heights `q² - 2`, `q² - 1`, `q²` for `q ≥ 8` |
 | `ExplicitAnchors.lean` | Proposition 6.8, Table 1 | thirteen heights with `3 ≤ q ≤ 7`, by explicit series |
 | `Branching.lean`, `SquareHeights.lean` | Propositions 6.9 and S4.10 | the heights 9 and 25, by two tables of rational numbers that the kernel evaluates |
 | `Dichotomy.lean` | Theorems B and C, Corollary 1.1 | the nonpronic heights, from the separation of components |

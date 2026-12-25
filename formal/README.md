@@ -7,7 +7,7 @@ A Lake project for **Lean 4.19.0 and Mathlib commit `c44e0c8`**.
 | `ArithmeticTopology/` | the 1,191 modules of the development of Theorem A, unchanged since the complete builds of October 2026 (`SOURCES.sha256`) |
 | `Pronic/`, `Pronic.lean` | the 19 files on the nonpronic heights, the same text as in `../modern/Pronic` |
 | `Review/ShortVersion.lean`, `Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
-| `Review/PronicHeights.lean` | Theorems A, B and C, Corollary 1.1 and Theorem D(i) for `h ≥ 5` of the paper, without hypotheses |
+| `Review/PronicHeights.lean` | Theorems A–C, Corollary 1.1 and Theorem D for `h ≥ 5` of the paper, without hypotheses |
 | `AllRoots.lean` | imports the 52 modules that no other module imports, and so the whole development |
 | `scripts/` | `AxiomAudit.lean`, the axioms of the main theorems and of everything behind them; `scan_sources.py`, a search for `sorry` and its relatives |
 
@@ -39,6 +39,9 @@ compiles only the new files and four small modules of Mathlib, in about five min
   `Review/PronicHeights.lean`: `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - Before that build, Lake confirmed that the compiled files of October belong to the sources in this directory
   (`lake build --no-build AllRoots` and `lake build --no-build ShortVersion`).
+- **From the sources alone:** on 25 December 2026 the workflow `../.github/workflows/formal.yml` compiled
+  everything on GitHub's machines (Linux, x86-64), in about three hours
+  ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326)).
 
 The details are in `../reports/theorem_A_2026-10.md` and, for the main theorems, in
 `../reports/pronic_heights_2026-12-25.md`.

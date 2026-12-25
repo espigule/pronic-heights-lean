@@ -68,3 +68,12 @@ the negative control `Lean4CheckerTests.AddFalse`, and it accepts `Review.Pronic
 `lake build --wfail Pronic` on Linux x86-64 (two cores), with Mathlib from its cache: `Build completed
 successfully.` 2,647 jobs. It compiles the 20 modules of `Pronic`; the 66 modules of `ArithmeticTopology` that
 they use had been compiled there before from the same sources. 0 errors, 0 warnings.
+
+## 5. The complete build from the sources
+
+The workflow `.github/workflows/formal.yml` compiled everything on GitHub's machines (Linux, x86-64), starting
+from the sources and the compiled Mathlib alone:
+[run 51775337326](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326), 25 December 2026,
+commit `bbd4049`, 2 h 56 min. `lake build --wfail Pronic PronicHeights`: `Build completed successfully.` The axiom
+audit, the source scan and the check of the nine main theorems passed. The later commits of that day change
+comments, documentation and the audit script, and no definition, statement or proof.

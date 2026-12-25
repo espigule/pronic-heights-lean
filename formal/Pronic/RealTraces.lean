@@ -15,8 +15,8 @@ with infinitely many digits less than `h`. The relatively clopen pieces of `Pron
 separate these double zeros from the rest of `𝒟_h`. `Pronic/ActiveTraces.lean` shows that they are
 limits of nonreal roots.
 
-Theorem D at the heights `1`, `3` and `4` is not proved here; `theoremD_of` derives the full statement
-from these three cases.
+The heights `1`, `3` and `4` are not treated here; `theoremD_of` derives the statement at all nonpronic
+heights from these three cases.
 -/
 
 open Filter Topology Set
@@ -848,7 +848,7 @@ theorem theoremD_large {h : ℕ} (h5 : 5 ≤ h) (hp : ¬ Spec.IsPronic h) : Spec
   obtain ⟨h1, h2, h3⟩ := ht.accumulateR (by omega)
   exact ⟨h1.infinite, h2.infinite, h3.infinite⟩
 
-/-- Theorem D(i) at all nonpronic heights follows from its cases `h = 1`, `3` and `4`. -/
+/-- The statement at all nonpronic heights follows from its cases `h = 1`, `3` and `4`. -/
 theorem theoremD_of (h1 : Spec.RealTracesSplit 1) (h3 : Spec.RealTracesSplit 3)
     (h4 : Spec.RealTracesSplit 4) : Spec.TheoremD := by
   intro h h0 hp

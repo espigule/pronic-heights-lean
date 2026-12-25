@@ -11,7 +11,7 @@ import Pronic.Clopen
 `Ref.smallParts`: if infinitely many digits of a reference series can be lowered by one while raising
 the later ones compensates with a margin (`Desc`), or can be raised by one while lowering the later
 ones to `m` compensates (`Asc`), then the core `𝒞_h` has arbitrarily small nonempty clopen parts next
-to the double zero `t` of the reference (Proposition 4.4 and Theorem 6.4). Hence every neighbourhood
+to the double zero `t` of the reference (Proposition 4.4 and Lemma 6.4). Hence every neighbourhood
 of `t` contains infinitely many components of `𝒞_h`, and `𝒞_h` is not locally connected at `t`
 (`SmallParts.accumulate`); in the second case `{t}` is a component (`singleton_of_small`). The
 components can be taken with planar interior if the interior of `𝒞_h` is dense in it
