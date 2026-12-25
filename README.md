@@ -9,6 +9,8 @@ Lean 4 formalization accompanying
 > B. Espigulé, *The closure of the nonreal roots of bounded-height polynomials is
 > connected exactly at pronic heights*, [arXiv:2611.14517](https://arxiv.org/abs/2611.14517).
 
+The numbers of theorems, sections and figures below are those of the paper as of December 2026.
+
 For an integer h ≥ 1, let ℛ_h be the set of complex roots of the nonzero integer
 polynomials whose coefficients have absolute value at most h, let 𝒵_h be its
 closure, and let 𝒞_h be the closure of its nonreal points. For h ≥ 5 the paper
@@ -23,7 +25,7 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 
 ## What is proved
 
-| arXiv:2611.14517, version 2 | Lean |
+| Paper | Lean |
 |---|---|
 | **Theorem A** (connectedness), all clauses | proved |
 | **Corollary 1.1** (dichotomy) | proved |
@@ -128,7 +130,7 @@ workflow `formal.yml`, which is started by hand.
   arguments. Whether a formal statement says what the paper says is settled by reading
   it. The definitions use Mathlib only, so the statements can be compared with the paper
   without opening the proofs.
-- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 of version 2 of the paper.
+- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 of the paper.
   Sixty-six of its files are taken from `formal/` and adapted to the current Mathlib.
 - **`formal/ArithmeticTopology`** was written in September and October 2026. Several of its
   proofs take a different route from the printed ones, and the comments in its files use the
