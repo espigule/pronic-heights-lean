@@ -15,7 +15,13 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formal
-          build-args: PronicHeights
+          build-args: Pronic PronicHeights
+      - name: Axiom audit
+        working-directory: formal
+        run: lake env lean scripts/AxiomAudit.lean
+      - name: Source scan
+        working-directory: formal
+        run: python3 scripts/scan_sources.py
       - name: Axioms of the main theorems
         working-directory: formal
         run: |

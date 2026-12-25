@@ -9,15 +9,18 @@ A Lake project for **Lean 4.19.0 and Mathlib commit `c44e0c8`**.
 | `Review/ShortVersion.lean`, `Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
 | `Review/PronicHeights.lean` | Theorems A, B and C, Corollary 1.1 and Theorem D(i) for `h ≥ 5` of the paper, without hypotheses |
 | `AllRoots.lean` | imports the 52 modules that no other module imports, and so the whole development |
+| `scripts/` | `AxiomAudit.lean`, the axioms of the main theorems and of everything behind them; `scan_sources.py`, a search for `sorry` and its relatives |
 
 ## Build
 
 ```
 lake exe cache get
-lake build PronicHeights
+lake build Pronic PronicHeights
+lake env lean scripts/AxiomAudit.lean
+python3 scripts/scan_sources.py
 ```
 
-This compiles 829 modules of `ArithmeticTopology`, 18 files of `Pronic` and the two files
+This compiles 829 modules of `ArithmeticTopology`, the files of `Pronic` and the two files
 `Review/ShortVersion.lean` and `Review/PronicHeights.lean`. `lake build AllRoots` compiles all 1,191
 modules of `ArithmeticTopology`. In October 2026 they took 62 minutes on a laptop with 16 cores (7 h 47 min
 of processor time), with a compiled Mathlib. `lake build PronicHeights` ends with the axioms of the main
@@ -37,4 +40,5 @@ compiles only the new files and four small modules of Mathlib, in about five min
 - Before that build, Lake confirmed that the compiled files of October belong to the sources in this directory
   (`lake build --no-build AllRoots` and `lake build --no-build ShortVersion`).
 
-The details are in `../reports`, for the main theorems in `../reports/pronic_heights_2026-12-25.md`.
+The details are in `../reports/theorem_A_2026-10.md` and, for the main theorems, in
+`../reports/pronic_heights_2026-12-25.md`.

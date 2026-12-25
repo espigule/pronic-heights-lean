@@ -2,7 +2,7 @@
 
 This report covers the files that were added to `formal/` in December 2026: `Pronic/*.lean` (19 files),
 `Pronic.lean` and `Review/PronicHeights.lean`. The development of Theorem A, on which the last file rests, was
-compiled and audited in October (`build.md`, `axiom_union_short.txt`, `lean4checker.md`).
+compiled and audited in October (`theorem_A_2026-10.md`).
 
 Machine: MacBook Pro with Apple M4 Max; the commands ran in a Linux virtual machine on it (Ubuntu 22.04, arm64,
 4 cores, 8 GB). Lean 4.19.0 (`aarch64-unknown-linux-gnu`, commit `6caaee842e94`), Mathlib commit `c44e0c8`.
@@ -45,7 +45,7 @@ Build completed successfully.
 
 ## 3. Audits
 
-**Axioms.** Starting from every declaration of the modules on which `Review/PronicHeights.lean` and `Pronic.lean`
+**Axioms** (`formal/scripts/AxiomAudit.lean` repeats this audit). Starting from every declaration of the modules on which `Review/PronicHeights.lean` and `Pronic.lean`
 rest, and going through everything that they use:
 
 | modules | declarations | theorems |

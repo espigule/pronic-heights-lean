@@ -93,7 +93,7 @@ def CorollaryDichotomy : Prop := ∀ h : ℕ, 5 ≤ h →
 
 ```
 cd modern && lake exe cache get && lake build && lake env lean scripts/Axioms.lean
-cd formal && lake exe cache get && lake build PronicHeights
+cd formal && lake exe cache get && lake build Pronic PronicHeights && lake env lean scripts/AxiomAudit.lean
 ```
 
 The workflow `.github/workflows/modern.yml` does the first on every push. The second is the
@@ -107,7 +107,7 @@ workflow `formal.yml`, which is started by hand.
 | `modern/`: axiom audit | all 2,199 declarations (1,824 theorems): only the three standard axioms | `modern/reports/axioms.txt` |
 | `modern/`: kernel replay | `leanchecker` accepts every module | `modern/reports/leanchecker.txt` |
 | `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
-| `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit, kernel replay with lean4checker, Python certificate suites | `reports/` |
+| `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
 | `formal/`: the main theorems without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
 
 ## Contents
@@ -118,7 +118,7 @@ workflow `formal.yml`, which is started by hand.
 | `formal/` | a Lake project with its own `README.md`; the complete sources of Theorem A |
 | `formal/Review/PronicHeights.lean` | the main theorems without hypotheses |
 | `formal/Review/ShortVersion.lean`, `formal/Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
-| `reports/` | the checks of the development of Theorem A, 21–22 October 2026, and of the main theorems without hypotheses, 25 December 2026 |
+| `reports/` | the checks of the development of Theorem A, October 2026, and of the main theorems without hypotheses, 25 December 2026 |
 | `docs/` | the picture above |
 | `checks/` | three exact Python programs for Section 6 of the paper; Lean proves the same facts in `modern/` without them |
 

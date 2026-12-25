@@ -2,22 +2,20 @@ import Lake
 open Lake DSL
 
 /-!
-Lake project for the Lean 4 development accompanying
-"Arithmetic topology of roots of bounded-height integer polynomials".
+Lake project for Theorem A of the paper and for its main theorems without hypotheses.
 
-* `ArithmeticTopology`: exactly the 1,191 modules of the accepted 1 Oct 2026
-  fresh build (source hashes: `../SOURCES.sha256`). As in that build, no Lean
+* `ArithmeticTopology`: the 1,191 modules of the development of Theorem A, as they were
+  compiled on 1 October 2026 (source hashes: `SOURCES.sha256`). As in that build, no Lean
   options beyond core defaults are set, and each module is compiled with
   `--threads=1`.
 * `AllRoots`: one module importing the 52 root modules of the import graph,
   used for whole-development checks (axioms, kernel replay).
-* `Review`: the human-readable statement file (`Review/MainTheorem.lean`).
-* `ShortVersion`: the headline statements of the short journal version, restated
-  in its notation (`Review/ShortVersion.lean`; added 22 Oct 2026).
+* `Review`, `ShortVersion`: the headline statements of this development, with
+  self-contained definitions (`Review/MainTheorem.lean`, `Review/ShortVersion.lean`).
 * `Pronic`: the 19 modules on the nonpronic heights, the same files as in
-  `../modern/Pronic` (added 25 Dec 2026).
-* `PronicHeights`: the theorems of the published version, from both halves
-  (`Review/PronicHeights.lean`; added 25 Dec 2026).
+  `../modern/Pronic`.
+* `PronicHeights`: the main theorems of the paper without hypotheses
+  (`Review/PronicHeights.lean`).
 -/
 
 package arithmetic_topology
