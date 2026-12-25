@@ -2,6 +2,8 @@
 
 Bernat Espigulé · Universitat de Girona · version 2.0.0, December 2026
 
+[![build of modern/](https://github.com/espigule/pronic-heights-lean/actions/workflows/modern.yml/badge.svg)](https://github.com/espigule/pronic-heights-lean/actions/workflows/modern.yml)
+
 Lean 4 formalization accompanying
 
 > B. Espigulé, *The closure of the nonreal roots of bounded-height polynomials is
