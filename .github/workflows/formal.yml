@@ -1,13 +1,18 @@
 name: Theorem A and all main theorems (formal, Lean 4.19.0)
 
 # Started by hand: Actions, this workflow, "Run workflow". It compiles the 829 modules behind Theorem A
-# and the file that states the main theorems without hypotheses, and prints their axioms. This takes
-# several hours of the machine's time.
+# and the files that state the main theorems without hypotheses, audits their axioms, and scans the
+# sources. The compilation takes many hours on GitHub's machines, and a job may last six hours at most.
+# So the first two jobs compile what they can in five hours and hand the compiled files to the next one;
+# the last job must finish the build.
 on:
   workflow_dispatch:
 
+env:
+  LEAN_NUM_THREADS: 3
+
 jobs:
-  build:
+  first:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -15,7 +20,65 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formal
-          build-args: Pronic PronicHeights
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Compile for at most five hours
+        working-directory: formal
+        run: timeout 300m lake build Pronic PronicHeights || echo "not finished, to be continued"
+      - uses: actions/cache/save@v5
+        with:
+          path: formal/.lake/build
+          key: formal-${{ github.run_id }}-1
+
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/cache/restore@v5
+        with:
+          path: formal/.lake/build
+          key: formal-${{ github.run_id }}-1
+          fail-on-cache-miss: true
+      - name: Compile for at most five hours
+        working-directory: formal
+        run: timeout 300m lake build Pronic PronicHeights || echo "not finished, to be continued"
+      - uses: actions/cache/save@v5
+        with:
+          path: formal/.lake/build
+          key: formal-${{ github.run_id }}-2
+
+  last:
+    needs: second
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/cache/restore@v5
+        with:
+          path: formal/.lake/build
+          key: formal-${{ github.run_id }}-2
+          fail-on-cache-miss: true
+      - name: Finish the build
+        working-directory: formal
+        run: lake build --wfail Pronic PronicHeights
       - name: Axiom audit
         working-directory: formal
         run: lake env lean scripts/AxiomAudit.lean
