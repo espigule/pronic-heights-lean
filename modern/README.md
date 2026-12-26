@@ -8,7 +8,7 @@ Lean 4 files accompanying
 > exactly at pronic heights*, [arXiv:2611.14517](https://arxiv.org/abs/2611.14517).
 
 This directory is a Lake project for **Lean 4.37.1 and Mathlib v4.37.1**. With the Mathlib cache,
-only its 118 files are compiled, which takes about ten minutes on two cores and up to 8 GB of memory. They
+only its 123 files are compiled, which takes about ten minutes on two cores and up to 8 GB of memory. They
 import only the parts of Mathlib that they use.
 
 ```
@@ -45,6 +45,21 @@ Without hypotheses:
 | `pronic_double_zero_bound`, `pronic_lower_bound` | at height `q(q-1)` every real double zero has modulus at least `1/q` (Lemma 3.1) |
 | `one_line` | the one-line computation `f_{p,N}(1/p) = (h - p(p-1))/((p-1)p^N)` of the introduction |
 
+The other numbered statements of Sections 2, 4, 6 and 7, also without hypotheses:
+
+| theorem | content |
+|---|---|
+| `proposition_2_1`, `lemma_2_2`, `proposition_2_3` | polynomials and power series; the bound for a pair of conjugate zeros; monic polynomials, symmetries, the real slice and the annulus |
+| `proposition_2_5` | **Proposition 2.5**: `𝒞_h` is a Peano compactum, and it is not locally connected exactly at the points at which distinct components accumulate, all of them real |
+| `lemma_2_6`, `lemma_2_7` | the bound `t⁻¹ ≤ 1 + √h` for double zeros, with the case of equality; inactive double zeros are isolated |
+| `proposition_4_4` | **Proposition 4.4**, the separation criterion, with components that are nested as the height increases |
+| `corollary_4_5_live`, `theorem_4_6` | the heights at which `f_p = (1 - pz)²/(1 - z)` is live; the singleton components `±p`, `±1/p` below a pronic height |
+| `corollary_4_7` | **Corollary 4.7**: components that persist when the coefficients are restricted to three or four values |
+| `exists_live_square_adjacent` | **Propositions 6.7 to 6.9** together |
+| `proposition_7_2` | **Proposition 7.2**: real double zeros next to a live series |
+
+The table [`../STATEMENTS.md`](../STATEMENTS.md) has all numbered statements of the paper.
+
 From `PronicContinuation`, that is, Proposition 3.2 of the paper for `q ≥ 3` (at height `q(q-1)` every
 point of `(1/q, 1)` is a double zero):
 
@@ -63,25 +78,25 @@ certificates. There, `Review/PronicHeights.lean` proves all the theorems without
 ## Verification
 
 - The kernel of Lean accepts all files. There is no `sorry`, `native_decide` or `admit`, and no new
-  axiom: `scripts/Axioms.lean` goes through all 4,212 declarations of the project (3,315 theorems) and fails
+  axiom: `scripts/Axioms.lean` goes through all 4,446 declarations of the project (3,523 theorems) and fails
   if one of them depends on anything but `propext`, `Classical.choice` and `Quot.sound`
   (`reports/axioms.txt`).
 - `leanchecker` replays every module in the kernel (`scripts/check_kernel.sh`, `reports/leanchecker.txt`).
 - `nanoda`, an external type checker written in Rust, accepts the main results, including Theorem E with
   its finite checks, together with every definition and theorem of Mathlib on which they depend,
-  NANODA declarations in all (`scripts/check_external.sh`, `reports/nanoda.txt`).
+  56,554 declarations in all (`scripts/check_external.sh`, `reports/nanoda.txt`).
 
 What remains for a reader is to compare `Pronic/Statements.lean` and the statements of
 `Pronic/MainResults.lean` and `Gaps/Results.lean` with the paper.
 
 ## The files
 
-**`Pronic/`** (19 files, about 7,200 lines) follows the printed proof. The same text compiles with Lean
+**`Pronic/`** (24 files, about 9,300 lines) follows the printed proof. The same text compiles with Lean
 4.19, in `../formal/Pronic`.
 
 | file | paper | content |
 |---|---|---|
-| `Statements.lean` | Theorems A–E, Corollaries 1.1–1.3 | definitions and statements; Corollary 1.1 from Theorems A, B and C |
+| `Statements.lean` | Theorems A–E, Corollaries 1.1–1.3, Propositions 2.5 and 4.4, Corollary 4.7 | definitions and statements; Corollary 1.1 from Theorems A, B and C |
 | `MainResults.lean` | | the main results for `h ≥ 5` |
 | `PairZeros.lean` | Section 4 | qualifying zeros of integer power series (nonreal, or real and multiple), as a closed relation |
 | `Separation.lean` | (4.1), (4.2), Lemma 4.2(i) | the three comparison inequalities; a reference series (`Ref`) is the only admissible series with a multiple zero at its double zero |
@@ -98,6 +113,11 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `ActiveTraces.lean` | Lemma 2.7, Section 7.1 | the real points `𝒜_h` of the core for `h ≥ 5` |
 | `OrbitBound.lean`, `PronicBound.lean` | Lemma 3.1 | the pronic double-zero bound |
 | `OneLine.lean` | Section 1.1 | the one-line computation |
+| `SectionTwo.lean` | Propositions 2.1 and 2.3, Lemma 2.2 | these statements in the notation of the paper |
+| `Peano.lean` | Proposition 2.5 | the Peano structure of the core |
+| `DoubleZeros.lean` | Lemmas 2.6 and 2.7 | the universal bound; inactive double zeros are isolated |
+| `Criterion.lean` | Propositions 4.4 and 7.2, Corollary 4.5, Theorem 4.6 | the separation criterion as printed, for a range of heights |
+| `Alphabets.lean` | Corollary 4.7 | small alphabets |
 
 **`Gaps/`** (33 files, about 7,700 lines) proves Theorem E and its corollaries. The proof follows Section 8 of
 the paper. A digit sequence `g` has at `t` a weight `∑ gⱼ t^(j+1)` and a moment `∑ (j+1) gⱼ t^(j+1)`, and the

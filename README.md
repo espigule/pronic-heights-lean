@@ -35,8 +35,14 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 | **Theorem E** (the heights 1, 3, 4 and 7: gaps between the real double zeros, next to the smallest one) | proved |
 | **Corollary 1.2** (𝒟_h has finitely many components if and only if h is pronic, for every h ≥ 1) | proved |
 | **Corollary 1.3** (Solomyak's diagonal trace has infinitely many components) | proved |
-| Proposition 2.3 (the real points of 𝒵_h, the annulus in the interior of 𝒞_h, connectedness of 𝒵_h ∖ {0}) and Proposition 2.4 (density of the interior) | proved |
-| Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights), Proposition 3.4 (when q + 1 enters the core) | proved |
+| **Section 2** (from polynomials to power series), all numbered statements | proved |
+| **Section 3** (the pronic heights), all numbered statements | proved |
+| **Section 4**: the separation criterion (Proposition 4.4) and what it gives on both sides of a pronic height and for small alphabets | proved |
+| **Sections 5 to 7**: the heights 1, 3 and 4, the heights next to squares, the real double zeros | proved |
+
+The table [`STATEMENTS.md`](STATEMENTS.md) names the Lean theorem for every numbered statement of the paper. One theorem
+has no counterpart, Theorem 8.1, a step of the printed proof of Theorem E; Lean proves Theorem E by a simpler argument at
+that place.
 
 The proofs start from the definitions below and use no hypotheses and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`. In particular, they do not rely on the
@@ -46,8 +52,8 @@ results that the paper quotes from the literature in Section 2.
 
 | directory | contents | Lean | to compile |
 |---|---|---|---|
-| `modern/` | the disconnected heights; Theorem E; the main results for h ≥ 5, with Proposition 3.2 as the only input for the pronic ones | 4.37.1, Mathlib v4.37.1 | 118 files, about ten minutes |
-| `formal/` | Theorem A with its certificates; Proposition 3.2; all theorems without hypotheses | 4.19.0, Mathlib `c44e0c8` | 1,246 files, about eight hours of processor time |
+| `modern/` | the disconnected heights; Theorem E; Sections 2, 4, 6 and 7; the main results for h ≥ 5, with Proposition 3.2 as the only input for the pronic ones | 4.37.1, Mathlib v4.37.1 | 123 files, about ten minutes |
+| `formal/` | Theorem A with its certificates; Proposition 3.2; all theorems without hypotheses | 4.19.0, Mathlib `c44e0c8` | 1,251 files, about eight hours of processor time |
 
 **To read the formalization, start in `modern/`.** The file `Pronic/Statements.lean` has the
 definitions and the statements, `Pronic/MainResults.lean` proves the main results for h ≥ 5, and
@@ -77,6 +83,8 @@ theorem theorem_D_all : Spec.TheoremD
 theorem corollary_1_2 : Spec.CorollaryRealDichotomy
 theorem corollary_1_3 : Spec.CorollarySolomyak
 ```
+
+The results of Sections 2 to 5 follow in the same file.
 
 ## The definitions
 
@@ -128,12 +136,12 @@ workflow `formal.yml`, which is started by hand and takes three to four and a ha
 | what | result | report |
 |---|---|---|
 | `modern/`: build from scratch | no errors and no warnings; no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `extern` | `modern/reports/build.txt` |
-| `modern/`: axiom audit | all 4,212 declarations (3,315 theorems): only the three standard axioms | `modern/reports/axioms.txt` |
+| `modern/`: axiom audit | all 4,446 declarations (3,523 theorems): only the three standard axioms | `modern/reports/axioms.txt` |
 | `modern/`: kernel replay | `leanchecker` accepts every module | `modern/reports/leanchecker.txt` |
-| `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
+| `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 56,554 declarations | `modern/reports/nanoda.txt` |
 | `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
 | `formal/`: Theorems A to D without hypotheses | two complete builds on GitHub's machines from the sources alone, on [25 December](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326) and [26 December 2026](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043), and one on top of the compiled files of October: no errors and no warnings; axiom audit; source scan; kernel replay with lean4checker | `reports/pronic_heights_2026-12-25.md` |
-| `formal/`: all theorems, with Theorem E | the files `Gaps/*.lean` compile with Lean 4.19 without errors and warnings. A complete build of the present files on GitHub's machines was started on 26 December 2026; see the [runs of `formal.yml`](https://github.com/espigule/pronic-heights-lean/actions/workflows/formal.yml) | |
+| `formal/`: all theorems, with Theorem E and the results of Sections 2 to 5 | `Pronic` and `Gaps` compile without errors and warnings; the complete build from the sources alone was started on GitHub's machines on 26 December 2026 ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517)) and takes three to four and a half hours | `reports/pronic_heights_2026-12-26.md` |
 
 ## Contents
 
@@ -143,7 +151,8 @@ workflow `formal.yml`, which is started by hand and takes three to four and a ha
 | `formal/` | a Lake project with its own `README.md`; the complete sources of Theorem A |
 | `formal/Review/PronicHeights.lean` | all theorems without hypotheses |
 | `formal/Review/ShortVersion.lean`, `formal/Review/MainTheorem.lean` | the headline statements of the development of Theorem A, with self-contained definitions |
-| `reports/` | the checks of the development of Theorem A, October 2026, and of Theorems A to D without hypotheses, 25 December 2026 |
+| `STATEMENTS.md` | the Lean theorem for every numbered statement of the paper |
+| `reports/` | the checks of the development of Theorem A, October 2026, of Theorems A to D without hypotheses, 25 December 2026, and of the present files, 26 December 2026 |
 | `docs/` | the picture above |
 | `checks/` | three exact Python programs for Section 6 of the paper; Lean proves the same facts in `modern/` without them |
 
@@ -153,7 +162,7 @@ workflow `formal.yml`, which is started by hand and takes three to four and a ha
   arguments. Whether a formal statement says what the paper says is settled by reading
   it. The definitions use Mathlib only, so the statements can be compared with the paper
   without opening the proofs.
-- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 of the paper, and for
+- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 and of Proposition 2.5, and for
   Theorem E those of Section 8, with a simpler analysis of the digits at a tip.
   Sixty-six of its files are taken from `formal/` and adapted to the current Mathlib.
 - **The finite checks for Theorem E.** The digits, constants and case distinctions in

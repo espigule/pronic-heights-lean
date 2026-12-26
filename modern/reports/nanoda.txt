@@ -1,5 +1,5 @@
-nanoda_bin 0.4.31 on the export of the main results of Pronic/MainResults.lean (scripts/check_external.sh),
-with the permitted axioms propext, Classical.choice, Quot.sound. 25 December 2026.
+nanoda_bin 0.4.31 on the export of the main results of Pronic and Gaps (the list is in scripts/check_external.sh),
+with the permitted axioms propext, Classical.choice, Quot.sound. 26 December 2026. It prints six of the statements.
 
 theorem Pronic.nonpronic_components :
   forall {h : Nat},
@@ -12,10 +12,16 @@ theorem Pronic.theorem_C : Pronic.Spec.TheoremC := _
 
 theorem Pronic.corollary_1_1_of (hP : Pronic.PronicContinuation) : Pronic.Spec.CorollaryDichotomy := _
 
+theorem Pronic.Gaps.theorem_E : Pronic.Spec.TheoremE := _
+
+theorem Pronic.Gaps.theorem_D_all : Pronic.Spec.TheoremD := _
+
+theorem Pronic.Gaps.corollary_1_3 : Pronic.Spec.CorollarySolomyak := _
+
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 54426 declarations with no errors
+Checked 56554 declarations with no errors
