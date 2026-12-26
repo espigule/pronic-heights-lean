@@ -1,4 +1,4 @@
-Lean files of formal/ scanned: 1215
+Lean files of formal/ scanned: 1249
 
 Forbidden (occurrences, files):
   sorry                              0      0
@@ -16,9 +16,9 @@ Forbidden (occurrences, files):
   debug.skipKernelTC                 0      0
 
 Worth knowing (occurrences, files):
-  decide +kernel                 11246    505
-  decide, in any form            22941    606
+  decide +kernel                 11379    512
+  decide, in any form            23075    614
   maxHeartbeats 0                  652    652
-  own elab, macro or syntax          1      1
+  own elab, macro or syntax          2      2
 
 SCAN PASSED

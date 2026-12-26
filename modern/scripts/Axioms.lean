@@ -1,7 +1,8 @@
 import Pronic
+import Gaps
 
 /-!
-Axiom audit. `#audit` goes through every declaration of the modules `Pronic.*` and
+Axiom audit. `#audit` goes through every declaration of the modules `Pronic.*`, `Gaps.*` and
 `ArithmeticTopology.*`, collects the axioms on which it depends, and fails if one of them is not
 `propext`, `Classical.choice` or `Quot.sound`. The main results are listed afterwards.
 -/
@@ -15,7 +16,7 @@ elab "#audit" : command => do
     match env.getModuleIdxFor? name with
     | some idx =>
       let mod := env.header.moduleNames[idx.toNat]!
-      if (`Pronic).isPrefixOf mod || (`ArithmeticTopology).isPrefixOf mod then
+      if [`Pronic, `Gaps, `ArithmeticTopology].any (·.isPrefixOf mod) then
         acc.push (name, match info with | ConstantInfo.thmInfo _ => true | _ => false)
       else acc
     | none => acc
@@ -25,7 +26,7 @@ elab "#audit" : command => do
     let axs ← liftCoreM (collectAxioms name)
     unless axs.all (allowed.contains ·) do bad := bad.push name
   if bad.isEmpty then
-    logInfo m!"audit: {names.size} declarations ({theorems} theorems) in the modules Pronic.* and ArithmeticTopology.*; no axioms other than {allowed}"
+    logInfo m!"audit: {names.size} declarations ({theorems} theorems) in the modules Pronic.*, Gaps.* and ArithmeticTopology.*; no axioms other than {allowed}"
   else
     throwError "unexpected axioms in: {bad}"
 
@@ -47,6 +48,9 @@ elab "#audit" : command => do
 #print axioms Pronic.pronic_double_zero_bound
 #print axioms Pronic.pronic_lower_bound
 #print axioms Pronic.one_line
+#print axioms Pronic.Gaps.theorem_E
+#print axioms Pronic.Gaps.theorem_D_all
+#print axioms Pronic.Gaps.corollary_1_3
 -- from the statement `Pronic.PronicContinuation`
 #print axioms Pronic.D_pronic
 #print axioms Pronic.pronic_core
@@ -54,6 +58,7 @@ elab "#audit" : command => do
 #print axioms Pronic.theorem_B_of
 #print axioms Pronic.corollary_1_1_of
 #print axioms Pronic.realPoints_of
+#print axioms Pronic.Gaps.corollary_1_2_of
 -- the separation of components
 #print axioms Pronic.Cascade.Radius.separation
 #print axioms Pronic.Cascade.Ref.smallParts

@@ -14,6 +14,7 @@ Lake project for Theorem A of the paper and for its main theorems without hypoth
   self-contained definitions (`Review/MainTheorem.lean`, `Review/ShortVersion.lean`).
 * `Pronic`: the 19 modules on the nonpronic heights, the same files as in
   `../modern/Pronic`.
+* `Gaps`: the 33 modules on Theorem E, the same files as in `../modern/Gaps`.
 * `PronicHeights`: the main theorems of the paper without hypotheses
   (`Review/PronicHeights.lean`).
 -/
@@ -39,6 +40,9 @@ lean_lib ShortVersion where
 
 lean_lib Pronic where
   roots := #[`Pronic]
+
+lean_lib Gaps where
+  roots := #[`Gaps]
 
 lean_lib PronicHeights where
   roots := #[`Review.PronicHeights]

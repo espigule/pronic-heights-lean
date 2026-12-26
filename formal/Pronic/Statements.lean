@@ -10,17 +10,18 @@ Definitions use Mathlib only. The sets are `ℛ_h` (`R h`), `𝒵_h` (`Z h`), `�
 line `𝒟_h` (`D h`), `𝒜_h` (`A h`) and `Δ_h` (`Delta h`). `R h`, `Z h`, `C h` are verbatim the definitions
 of `Review/ShortVersion.lean` in the Lean 4.19 development of Theorem A.
 
-The statements are `TheoremA`, `TheoremB`, `TheoremC`, `CorollaryDichotomy` (Corollary 1.1), and for
-Theorem D at the nonpronic heights `RealTracesSplit` and `ActiveTracesSplit`. Where they are proved:
+The statements are `TheoremA`, `TheoremB`, `TheoremC`, `CorollaryDichotomy` (Corollary 1.1), for Theorem D at
+the nonpronic heights `RealTracesSplit` and `ActiveTracesSplit`, `TheoremE`, `CorollaryRealDichotomy`
+(Corollary 1.2) and `CorollarySolomyak` (Corollary 1.3). Where they are proved:
 
 * `Pronic/MainResults.lean` proves `TheoremC`, `RealTracesSplit` and `ActiveTracesSplit` for `h ≥ 5`, and
   what the other statements say about the nonpronic heights `h ≥ 5`. It derives `TheoremB`,
   `CorollaryDichotomy`, `TheoremA` for `h ≥ 5` and the pronic heights of Theorem D from Proposition 3.2
   of the paper (`PronicContinuation`);
+* `Gaps/Results.lean` proves `TheoremE`, `CorollarySolomyak` and `TheoremD`, that is, `RealTracesSplit` at all
+  nonpronic heights `h ≥ 1`, and derives `CorollaryRealDichotomy` from Proposition 3.2;
 * the Lean 4.19 development proves `TheoremA` and Proposition 3.2. There, `Review/PronicHeights.lean`
   proves all these theorems without hypotheses.
-
-`TheoremD` includes the heights `1`, `3` and `4`, where `RealTracesSplit` is not formalized.
 -/
 
 open Polynomial Set Topology
@@ -165,9 +166,39 @@ infinitely many connected components. -/
 def ActiveTracesSplit (h : ℕ) : Prop :=
   InfinitelyManyComponentsR (A h) ∧ InfinitelyManyComponentsR (Ioo 0 1 \ A h)
 
-/-- `RealTracesSplit` at all nonpronic heights (specification). It is proved for `h ≥ 5`
-(`Pronic.theorem_D_i`); the heights `1`, `3` and `4` are not formalized. -/
+/-- `RealTracesSplit` at all nonpronic heights: Theorem D for `h ≥ 5` and Theorem E for `h = 1, 3, 4`. -/
 def TheoremD : Prop := ∀ h : ℕ, 1 ≤ h → ¬ IsPronic h → RealTracesSplit h
+
+/-- The gaps next to the least double zero. The set `𝒟_h` has a least element `v`, and infinitely many open
+intervals without points of `𝒟_h`, separated from one another by points of `𝒟_h ∩ Δ_h`, accumulate at a point
+`w ∈ 𝒜_h` with `|w - v| < ε`. The intervals are given by their right ends `x`: every neighbourhood of `w`
+contains infinitely many `x ∈ 𝒟_h ∩ Δ_h` such that some interval `(y, x)` contains no point of `𝒟_h`. -/
+def GapsNearMin (h : ℕ) (ε : ℝ) : Prop :=
+  ∃ v w : ℝ, IsLeast (D h) v ∧ w ∈ A h ∧ |w - v| < ε ∧ ∀ δ > 0,
+    {x | x ∈ D h ∧ x ∈ Delta h ∧ |x - w| < δ ∧ ∃ y, 0 < y ∧ y < x ∧ Disjoint (Ioo y x) (D h)}.Infinite
+
+/-- Theorem E (the heights `1`, `3`, `4` and `7`). -/
+def TheoremE : Prop := ∀ h : ℕ, h = 1 ∨ h = 3 ∨ h = 4 ∨ h = 7 →
+  RealTracesSplit h ∧ GapsNearMin h (1 / 10 ^ 87)
+
+/-- Corollary 1.2: the set `𝒟_h` has finitely many connected components exactly at the pronic heights. -/
+def CorollaryRealDichotomy : Prop := ∀ h : ℕ, 1 ≤ h →
+  (IsPronic h → {K | ∃ x ∈ D h, K = connectedComponentIn (D h) x}.Finite) ∧
+  (¬ IsPronic h → InfinitelyManyComponentsR (D h))
+
+/-- The pairs of real zeros in `(-1,1)` of a common admissible series. For `h = 1` this is the connectedness
+locus `𝒩` of Solomyak for pairs of affine maps. -/
+def PairLocus (h : ℕ) : Set (ℝ × ℝ) := {pr | pr.1 ∈ Ioo (-1) 1 ∧ pr.2 ∈ Ioo (-1) 1 ∧
+  ∃ a, Admissible h a ∧ series a (pr.1 : ℂ) = 0 ∧ series a (pr.2 : ℂ) = 0}
+
+/-- The diagonal trace: the points of the diagonal in the closure of the pairs of different zeros. -/
+def DiagonalTrace (h : ℕ) : Set (ℝ × ℝ) :=
+  closure (PairLocus h \ {pr | pr.1 = pr.2}) ∩ {pr | pr.1 = pr.2}
+
+/-- Corollary 1.3, a conjecture of Solomyak: the diagonal trace at height one has infinitely many
+connected components. -/
+def CorollarySolomyak : Prop :=
+  {K | ∃ x ∈ DiagonalTrace 1, K = connectedComponentIn (DiagonalTrace 1) x}.Infinite
 
 end
 

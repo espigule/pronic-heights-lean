@@ -15,7 +15,10 @@
   "pp_declars": [
     "Pronic.nonpronic_components",
     "Pronic.theorem_C",
-    "Pronic.corollary_1_1_of"
+    "Pronic.corollary_1_1_of",
+    "Pronic.Gaps.theorem_E",
+    "Pronic.Gaps.theorem_D_all",
+    "Pronic.Gaps.corollary_1_3"
   ],
   "pp_to_stdout": true
 }

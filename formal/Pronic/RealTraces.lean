@@ -15,8 +15,8 @@ with infinitely many digits less than `h`. The relatively clopen pieces of `Pron
 separate these double zeros from the rest of `𝒟_h`. `Pronic/ActiveTraces.lean` shows that they are
 limits of nonreal roots.
 
-The heights `1`, `3` and `4` are not treated here; `theoremD_of` derives the statement at all nonpronic
-heights from these three cases.
+The heights `1`, `3` and `4` need another method (`Gaps/`); `theoremD_of` derives the statement at all
+nonpronic heights from these three cases.
 -/
 
 open Filter Topology Set

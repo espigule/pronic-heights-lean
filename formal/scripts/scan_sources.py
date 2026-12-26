@@ -29,7 +29,8 @@ NOTABLE = {
     'decide +kernel': r'\bdecide\s*\+kernel\b',
     'decide, in any form': r'\bdecide\b',
     'maxHeartbeats 0': r'\bmaxHeartbeats\s+0\b',
-    # check_row in Pronic/ExplicitAnchors.lean, an abbreviation for a list of standard tactics
+    # check_row in Pronic/ExplicitAnchors.lean and field_ring in Gaps/Tails.lean, abbreviations for lists of
+    # standard tactics
     'own elab, macro or syntax': r'^\s*(?:elab|macro|syntax|macro_rules|elab_rules)\b',
 }
 
@@ -56,8 +57,8 @@ def without_comments(text):
 
 
 def main():
-    files = sorted(p for d in ('ArithmeticTopology', 'Pronic', 'Review') for p in (FORMAL / d).rglob('*.lean'))
-    files += [FORMAL / 'AllRoots.lean', FORMAL / 'Pronic.lean']
+    files = sorted(p for d in ('ArithmeticTopology', 'Pronic', 'Gaps', 'Review') for p in (FORMAL / d).rglob('*.lean'))
+    files += [FORMAL / 'AllRoots.lean', FORMAL / 'Pronic.lean', FORMAL / 'Gaps.lean']
     texts = [without_comments(p.read_text(encoding='utf-8')) for p in files]
 
     def table(patterns):

@@ -1,6 +1,6 @@
 name = "pronic"
 version = "2.0.0"
-defaultTargets = ["Pronic"]
+defaultTargets = ["Pronic", "Gaps"]
 allowNonModules = true
 
 [[require]]
@@ -11,6 +11,11 @@ rev = "v4.37.1"
 [[lean_lib]]
 name = "Pronic"
 roots = ["Pronic"]
+
+# Theorem E and its corollaries
+[[lean_lib]]
+name = "Gaps"
+roots = ["Gaps"]
 
 # Ported from the Lean 4.19 development with as few changes as possible; style linters are off here.
 [[lean_lib]]

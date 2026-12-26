@@ -19,6 +19,6 @@ jobs:
       - name: No escape hatches
         working-directory: modern
         run: |
-          ! grep -rnE --include='*.lean' '\b(sorry|native_decide|implemented_by|unsafe)\b|^axiom|^ *admit\b' Pronic ArithmeticTopology Pronic.lean
-      - name: Same files Pronic/*.lean in both projects
-        run: diff -r modern/Pronic formal/Pronic
+          ! grep -rnE --include='*.lean' '\b(sorry|native_decide|implemented_by|unsafe)\b|^axiom|^ *admit\b' Pronic Gaps ArithmeticTopology Pronic.lean Gaps.lean
+      - name: Same files Pronic/*.lean and Gaps/*.lean in both projects
+        run: diff -r modern/Pronic formal/Pronic && diff -r modern/Gaps formal/Gaps

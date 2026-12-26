@@ -8,8 +8,8 @@ Lean 4 files accompanying
 > exactly at pronic heights*, [arXiv:2611.14517](https://arxiv.org/abs/2611.14517).
 
 This directory is a Lake project for **Lean 4.37.1 and Mathlib v4.37.1**. With the Mathlib cache,
-only its 85 files are compiled, which takes a few minutes. They import only the parts of Mathlib that they
-use.
+only its 118 files are compiled, which takes about ten minutes on two cores and up to 8 GB of memory. They
+import only the parts of Mathlib that they use.
 
 ```
 lake exe cache get
@@ -17,13 +17,14 @@ lake build
 lake env lean scripts/Axioms.lean
 ```
 
-**Two files are enough to see what is proved:** `Pronic/Statements.lean` (definitions and statements,
-Mathlib only) and `Pronic/MainResults.lean`.
+**Three files are enough to see what is proved:** `Pronic/Statements.lean` (definitions and statements,
+Mathlib only), `Pronic/MainResults.lean` and `Gaps/Results.lean`.
 
 ## Main results
 
 For `h ≥ 1` let `𝒞_h` be the closure of the nonreal roots of nonzero integer polynomials with
-coefficients of modulus at most `h` (`Pronic.Spec.C`). The names below are in `Pronic`.
+coefficients of modulus at most `h` (`Pronic.Spec.C`). The names below are in `Pronic`, those of
+`Gaps/Results.lean` in `Pronic.Gaps`.
 
 Without hypotheses:
 
@@ -36,6 +37,9 @@ Without hypotheses:
 | `theorem_C` | **Theorem C** |
 | `theorem_D_i` | **Theorem D(i)** for `h ≥ 5`: the set `𝒟_h` of real double zeros, its complement and `Δ_h` |
 | `theorem_D_i_active` | **Theorem D(i)** for `h ≥ 5`: the set `𝒜_h` of real points of `𝒞_h` in `(0,1)`, and its complement |
+| `Gaps.theorem_E` | **Theorem E**, the heights 1, 3, 4 and 7: `𝒟_h`, its complement and `Δ_h` have infinitely many components, and infinitely many gaps of `𝒟_h` accumulate at a point of `𝒜_h` within `10⁻⁸⁷` of the least double zero |
+| `Gaps.theorem_D_all` | `𝒟_h`, its complement and `Δ_h` have infinitely many components at every nonpronic height `h ≥ 1` |
+| `Gaps.corollary_1_3` | **Corollary 1.3**: Solomyak's diagonal trace has infinitely many components |
 | `real_slice`, `core_annulus`, `proposition_2_4` | the real points of `𝒵_h`; an annulus in the interior of `𝒞_h`; `𝒞_h` is the closure of its interior (Propositions 2.3 and 2.4) |
 | `A_subset_D`, `interval_subset_A` | real points of `𝒞_h` are double zeros; intervals of double zeros are active (Lemmas 2.6 and 2.7) |
 | `pronic_double_zero_bound`, `pronic_lower_bound` | at height `q(q-1)` every real double zero has modulus at least `1/q` (Lemma 3.1) |
@@ -51,24 +55,24 @@ point of `(1/q, 1)` is a double zero):
 | `corollary_1_1_of` | **Corollary 1.1** |
 | `theorem_B_of` | **Theorem B** |
 | `realPoints_of` | **Theorem D** for `𝒟_h` and `𝒜_h`: for `h ≥ 5` both are the interval `[1/q, 1)` if `h = q(q-1)`, and otherwise both have infinitely many components |
+| `Gaps.corollary_1_2_of` | **Corollary 1.2**: for `h ≥ 1`, `𝒟_h` has finitely many components if and only if `h` is pronic (this also needs `𝒟_2 = {1/2} ∪ [1/ρ, 1)`) |
 
 `PronicContinuation` is proved in `../formal`, with Lean 4.19 and several hundred files of exact
-certificates. There, `Review/PronicHeights.lean` proves Theorems A to D without hypotheses. Theorem E, on
-the real double zeros at the heights 1, 3, 4 and 7, is not formalized.
+certificates. There, `Review/PronicHeights.lean` proves all the theorems without hypotheses.
 
 ## Verification
 
 - The kernel of Lean accepts all files. There is no `sorry`, `native_decide` or `admit`, and no new
-  axiom: `scripts/Axioms.lean` goes through all 2,199 declarations of the project (1,824 theorems) and fails
+  axiom: `scripts/Axioms.lean` goes through all 4,212 declarations of the project (3,315 theorems) and fails
   if one of them depends on anything but `propext`, `Classical.choice` and `Quot.sound`
   (`reports/axioms.txt`).
 - `leanchecker` replays every module in the kernel (`scripts/check_kernel.sh`, `reports/leanchecker.txt`).
-- `nanoda`, an external type checker written in Rust, accepts the main results together with every
-  definition and theorem of Mathlib on which they depend, 54,426 declarations in all
-  (`scripts/check_external.sh`, `reports/nanoda.txt`).
+- `nanoda`, an external type checker written in Rust, accepts the main results, including Theorem E with
+  its finite checks, together with every definition and theorem of Mathlib on which they depend,
+  NANODA declarations in all (`scripts/check_external.sh`, `reports/nanoda.txt`).
 
 What remains for a reader is to compare `Pronic/Statements.lean` and the statements of
-`Pronic/MainResults.lean` with the paper.
+`Pronic/MainResults.lean` and `Gaps/Results.lean` with the paper.
 
 ## The files
 
@@ -77,8 +81,8 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 
 | file | paper | content |
 |---|---|---|
-| `Statements.lean` | Theorems A–D, Corollary 1.1 | definitions and statements; Corollary 1.1 from Theorems A, B and C |
-| `MainResults.lean` | | the main results |
+| `Statements.lean` | Theorems A–E, Corollaries 1.1–1.3 | definitions and statements; Corollary 1.1 from Theorems A, B and C |
+| `MainResults.lean` | | the main results for `h ≥ 5` |
 | `PairZeros.lean` | Section 4 | qualifying zeros of integer power series (nonreal, or real and multiple), as a closed relation |
 | `Separation.lean` | (4.1), (4.2), Lemma 4.2(i) | the three comparison inequalities; a reference series (`Ref`) is the only admissible series with a multiple zero at its double zero |
 | `Blocks.lean` | (4.3), Lemma 4.2(ii) | the separation theorem (`Radius.separation`) |
@@ -95,6 +99,27 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `OrbitBound.lean`, `PronicBound.lean` | Lemma 3.1 | the pronic double-zero bound |
 | `OneLine.lean` | Section 1.1 | the one-line computation |
 
+**`Gaps/`** (33 files, about 7,700 lines) proves Theorem E and its corollaries. The proof follows Section 8 of
+the paper. A digit sequence `g` has at `t` a weight `∑ gⱼ t^(j+1)` and a moment `∑ (j+1) gⱼ t^(j+1)`, and the
+double zeros next to a given one are governed by the moments of the later digits. The analysis at a tip is
+simpler than the printed one: it only uses that all remainders of the digits after a tip are at most `1 + δ`
+for a very small `δ`, and not that these digits are greedy expansions with exceptions. The same text compiles
+with Lean 4.19, in `../formal/Gaps`.
+
+| files | content |
+|---|---|
+| `Tails.lean`, `Greedy.lean` | digit sequences, their weights and moments; greedy expansions |
+| `Local.lean`, `Exist.lean`, `Frame.lean`, `Realize.lean` | double zeros next to a given one: comparison and existence |
+| `Tip.lean`, `Move.lean` | tips; a usable pattern gives a gap and a new tip |
+| `Iterate.lean`, `Accumulate.lean` | infinitely many gaps; the point at which they accumulate |
+| `Check.lean`, `Valid.lean` | fixed-point arithmetic with natural numbers |
+| `SepCheck.lean`, `SepSound.lean`, `LandCheck.lean`, `LandSound.lean` | the finite checks at a pattern, and their soundness |
+| `Start.lean`, `StartTip.lean`, `FirstTip.lean`, `KCheck.lean`, `Run.lean` | the first tip |
+| `Build.lean`, `Split.lean` | infinitely many components, from the data of a height |
+| `Below.lean`, `LeastZero.lean` | the first tip is the least double zero of all; the position of the gaps |
+| `Height1Data.lean`, `Height1Sep.lean`, `Height1Land.lean`, `Height1.lean`, `Height3.lean`, `Height4.lean`, `Height7.lean` | the data of the four heights, produced by programs outside of Lean; the kernel evaluates the finite checks |
+| `Results.lean` | Theorem E, Corollaries 1.2 and 1.3 |
+
 **`ArithmeticTopology/`** (66 files, about 12,000 lines) is taken from `../formal/ArithmeticTopology` and
 adapted to the current Mathlib. It contains Section 2 of the paper: the passage from polynomials to
 power series, the connectedness and local connectedness of the full root closure, and the density of the
@@ -105,7 +130,7 @@ end of the original files are left out, because `scripts/Axioms.lean` audits eve
 
 ## Use of AI systems
 
-The files in `Pronic/` were written in December 2026 by Anthropic Claude (Claude Opus 5.5 and 5.6) at the
+The files in `Pronic/` and `Gaps/` were written in December 2026 by Anthropic Claude (Claude Opus 5.5 and 5.6) at the
 author's direction, in sessions that also revised the paper; Claude also adapted the files in
 `ArithmeticTopology/`, which were written with the assistance of OpenAI ChatGPT and Codex at the author's
 direction. The builds, the axiom audit, the kernel replay and the external check are deterministic and do

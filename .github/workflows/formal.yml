@@ -26,7 +26,7 @@ jobs:
           use-github-cache: false
       - name: Compile for at most five hours
         working-directory: formal
-        run: timeout 300m lake build Pronic PronicHeights || echo "not finished, to be continued"
+        run: timeout 300m lake build Pronic Gaps PronicHeights || echo "not finished, to be continued"
       - uses: actions/cache/save@v5
         with:
           path: formal/.lake/build
@@ -52,7 +52,7 @@ jobs:
           fail-on-cache-miss: true
       - name: Compile for at most five hours
         working-directory: formal
-        run: timeout 300m lake build Pronic PronicHeights || echo "not finished, to be continued"
+        run: timeout 300m lake build Pronic Gaps PronicHeights || echo "not finished, to be continued"
       - uses: actions/cache/save@v5
         with:
           path: formal/.lake/build
@@ -78,7 +78,7 @@ jobs:
           fail-on-cache-miss: true
       - name: Finish the build
         working-directory: formal
-        run: lake build --wfail Pronic PronicHeights
+        run: lake build --wfail Pronic Gaps PronicHeights
       - name: Axiom audit
         working-directory: formal
         run: lake env lean scripts/AxiomAudit.lean
@@ -89,5 +89,5 @@ jobs:
         working-directory: formal
         run: |
           lake env lean Review/PronicHeights.lean | tee axioms.txt
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 9
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 14
           ! grep -q sorryAx axioms.txt

@@ -1,10 +1,11 @@
 import Pronic
+import Gaps
 import Review.PronicHeights
 
 /-!
 Axiom audit of the main theorems and of everything behind them. `#audit` starts from every
-declaration of the project modules that this file imports (`ArithmeticTopology.*`, `Pronic.*` and
-`Review.*`), goes through all constants on which they depend, in Mathlib and in Lean's core library
+declaration of the project modules that this file imports (`ArithmeticTopology.*`, `Pronic.*`, `Gaps.*`
+and `Review.*`), goes through all constants on which they depend, in Mathlib and in Lean's core library
 as well, and fails if it meets an axiom other than `propext`, `Classical.choice` and `Quot.sound`,
 or an unsafe or partial constant. The unsafe constants that Lean's code generator adds to a module
 are not starting points; the audit shows that no declaration depends on them.
@@ -13,7 +14,7 @@ Lean generates equation lemmas such as `f.eq_1` when a proof first needs them, s
 not import each other can both store the same lemma. The audit reads every stored copy, and it prints
 the number of different declarations and the number of stored ones.
 
-Run in `formal/`, after `lake build Pronic PronicHeights`:
+Run in `formal/`, after `lake build Pronic Gaps PronicHeights`:
 
     lake env lean scripts/AxiomAudit.lean
 -/
@@ -24,7 +25,7 @@ elab "#audit" : command => do
   let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let ofProject (m : Name) : Bool :=
-    (`ArithmeticTopology).isPrefixOf m || (`Pronic).isPrefixOf m || (`Review).isPrefixOf m
+    [`ArithmeticTopology, `Pronic, `Gaps, `Review].any (·.isPrefixOf m)
   let mut todo : Array Name := #[]
   let mut names : NameSet := {}
   let mut theorems := 0
