@@ -103,7 +103,7 @@ cd formal && lake exe cache get && lake build Pronic PronicHeights && lake env l
 ```
 
 The workflow `.github/workflows/modern.yml` does the first on every push. The second is the
-workflow `formal.yml`, which is started by hand and takes about three hours.
+workflow `formal.yml`, which is started by hand and takes three to four and a half hours.
 
 ## Status of the checks
 
@@ -114,8 +114,8 @@ workflow `formal.yml`, which is started by hand and takes about three hours.
 | `modern/`: kernel replay | `leanchecker` accepts every module | `modern/reports/leanchecker.txt` |
 | `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 54,426 declarations | `modern/reports/nanoda.txt` |
 | `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
-| `formal/`: Theorems A to D without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 50,224 declarations (39,936 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
-| `formal/`: the same, from the sources alone | [complete build on GitHub's machines](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326), 25 December 2026: no errors and no warnings; the axiom audit passes | `reports/pronic_heights_2026-12-25.md` |
+| `formal/`: Theorems A to D without hypotheses | `lake build PronicHeights`, on top of the compiled files of October: no errors and no warnings. The nine theorems of `Review/PronicHeights.lean` depend only on the three standard axioms, and so do all 49,492 declarations (39,204 theorems) of the 851 modules behind them. lean4checker accepts the new modules | `reports/pronic_heights_2026-12-25.md` |
+| `formal/`: the same, from the sources alone | [complete build on GitHub's machines](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043) of the present Lean files, finished on 26 December 2026: no errors and no warnings; the axiom audit and the source scan pass. An [earlier one](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326) passed on 25 December | `reports/pronic_heights_2026-12-25.md` |
 
 ## Contents
 

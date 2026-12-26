@@ -39,9 +39,10 @@ compiles only the new files and four small modules of Mathlib, in about five min
   `Review/PronicHeights.lean`: `depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - Before that build, Lake confirmed that the compiled files of October belong to the sources in this directory
   (`lake build --no-build AllRoots` and `lake build --no-build ShortVersion`).
-- **From the sources alone:** on 25 December 2026 the workflow `../.github/workflows/formal.yml` compiled
-  everything on GitHub's machines (Linux, x86-64), in about three hours
-  ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326)).
+- **From the sources alone:** the workflow `../.github/workflows/formal.yml` compiled everything on GitHub's
+  machines (Linux, x86-64), twice: on 25 December 2026 in about three hours
+  ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326)), and in the night to
+  26 December in four hours and twenty minutes ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043)).
 
 The details are in `../reports/theorem_A_2026-10.md` and, for the main theorems, in
 `../reports/pronic_heights_2026-12-25.md`.

@@ -77,3 +77,11 @@ from the sources and the compiled Mathlib alone:
 commit `bbd4049`, 2 h 56 min. `lake build --wfail Pronic PronicHeights`: `Build completed successfully.` The axiom
 audit, the source scan and the check of the nine main theorems passed. The later commits of that day change
 comments, documentation and the audit script, and no definition, statement or proof.
+
+A second complete run, [run 51840941043](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043),
+from the evening of 25 December to 26 December 2026, commit `a7958ed`, 4 h 20 min, used the present Lean files and the
+present audit script. `Build completed successfully.`, and the same checks passed. The script now prints both ways
+of counting. The 851 modules have 49,492 different declarations, 39,204 of them theorems. Lean generates equation
+lemmas such as `f.eq_1` where a proof first needs them, so modules that do not import each other can store the same
+lemma; counted with every stored copy there are 50,224 declarations, 39,936 of them theorems, as in section 3. The
+dependency closure has 94,629 constants; the earlier script of section 3 counted 94,639.
