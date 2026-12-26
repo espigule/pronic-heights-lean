@@ -642,7 +642,7 @@ theorem LiveAt.real_pieces (hH : 1 ≤ H) (hL : LiveAt H t) (hε : 0 < ε) :
         (fun c hc hb _ z hz hQ => by
           obtain ⟨l, h1, -, h3, -⟩ := hc
           exact hn₀ c (fun i hi => h3 i (by omega)) hb z hz hQ)
-      obtain ⟨c, c1, c2, hcB, hpos⟩ := R.desc_series P hδ' hN2 hNm hNs
+      obtain ⟨c, c1, c2, -, hcB, hpos⟩ := R.desc_series P hδ' hN2 hNm hNs
       obtain ⟨f, hfB, hfc, hfree, hloose, x, hx, hxt, hQ⟩ := hn₁ N hN1 c hcB c1 (by omega) (by omega)
         (fun s hs => hpos s (hs.trans (hf1.trans he2)) (hs.trans hf2))
       have hfa : ∀ i < N, f i = a i := fun i hi => by rw [hfc i hi.le, c1 i hi]

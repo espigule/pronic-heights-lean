@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Complex.Basic
@@ -22,6 +23,10 @@ the nonpronic heights `RealTracesSplit` and `ActiveTracesSplit`, `TheoremE`, `Co
   nonpronic heights `h ≥ 1`, and derives `CorollaryRealDichotomy` from Proposition 3.2;
 * the Lean 4.19 development proves `TheoremA` and Proposition 3.2. There, `Review/PronicHeights.lean`
   proves all these theorems without hypotheses.
+
+The last part has the statements of Proposition 2.5 (`PeanoStructure`), Proposition 4.4 (`SeparationCriterion`) and
+Corollary 4.7 (`SparseAlphabets`), which are proved in `Pronic/Peano.lean`, `Pronic/Criterion.lean` and
+`Pronic/Alphabets.lean`.
 -/
 
 open Polynomial Set Topology
@@ -199,6 +204,103 @@ def DiagonalTrace (h : ℕ) : Set (ℝ × ℝ) :=
 connected components. -/
 def CorollarySolomyak : Prop :=
   {K | ∃ x ∈ DiagonalTrace 1, K = connectedComponentIn (DiagonalTrace 1) x}.Infinite
+
+/-! ### The separation criterion (Section 4.3)
+
+The coefficient of `z^(k+1)` in the series is `a k`, so a degree `N ≥ 2` of the paper is an index `k = N - 1 ≥ 1`
+here. -/
+
+/-- Condition (a) of the paper: infinitely many coefficients larger than `m` can be lowered by one, and raising the
+later coefficients to `h₀` regains the loss with a margin `η > 0`. -/
+def CondA (a : ℕ → ℤ) (t : ℝ) (m : ℤ) (h₀ : ℕ) : Prop := ∃ η : ℝ, 0 < η ∧
+  {k : ℕ | 1 ≤ k ∧ m < a k ∧ 1 + η ≤ ∑' j : ℕ, ((h₀ : ℝ) - a (k + 1 + j)) * t ^ (j + 1)}.Infinite
+
+/-- Condition (b) of the paper: infinitely many coefficients less than `h₀` can be raised by one, and lowering the
+later coefficients to `m` undoes the gain. -/
+def CondB (a : ℕ → ℤ) (t : ℝ) (m : ℤ) (h₀ : ℕ) : Prop :=
+  {k : ℕ | 1 ≤ k ∧ a k < h₀ ∧ 1 ≤ ∑' j : ℕ, ((a (k + 1 + j) : ℝ) - m) * t ^ (j + 1)}.Infinite
+
+/-- The series with the coefficients `a` is *live* at `t = 1/β` for the heights `h₀, …, H`, with lowest digit `m`. It
+is admissible at the height `h₀` and has a double zero at `t`; its coefficients of degree at least two are at least
+`m`; the three inequalities (4.1) hold with `ℓ = H - m`; and condition (a) or (b) holds. (The paper also asks for
+`t < (H² + 4)^(-1/4)`, which is not needed here.) -/
+structure Live (a : ℕ → ℤ) (t : ℝ) (m : ℤ) (h₀ H : ℕ) : Prop where
+  m_nonneg : 0 ≤ m
+  m_lt : m < h₀
+  le : h₀ ≤ H
+  admissible : Admissible h₀ a
+  low : ∀ k, 1 ≤ k → m ≤ a k
+  pos : 0 < t
+  lt_one : t < 1
+  value : series a t = 0
+  deriv : HasDerivAt (series a) 0 (t : ℂ)
+  ineq₁ : ((H : ℝ) - m) / (t⁻¹ - 1) < 2
+  ineq₂ : 0 < 1 - ((H : ℝ) - m) / (t⁻¹ - 1) ^ 2
+  ineq₃ : 0 < 2 * t⁻¹ - ((H : ℝ) - m) - 2 * H / (t⁻¹ - 1) ^ 2
+  cond : CondA a t m h₀ ∨ CondB a t m h₀
+
+/-- Infinitely many components with nonempty planar interior accumulate at `w` in each of the cores
+`𝒞_{h₀}, …, 𝒞_H`; they are nested as the height increases, and they shrink to `w` uniformly in the height. -/
+def NestedComponents (h₀ H : ℕ) (w : ℂ) : Prop :=
+  ∃ (K : ℕ → ℕ → Set ℂ) (ε : ℕ → ℝ), Filter.Tendsto ε Filter.atTop (𝓝 0) ∧
+    (∀ n h, h₀ ≤ h → h ≤ H →
+      IsComponent (C h) (K n h) ∧ (interior (K n h)).Nonempty ∧ K n h ⊆ Metric.ball w (ε n)) ∧
+    (∀ h, h₀ ≤ h → h ≤ H → Function.Injective fun n => K n h) ∧
+    ∀ n h h', h₀ ≤ h → h ≤ h' → h' ≤ H → K n h ⊆ K n h'
+
+/-- **Proposition 4.4** (separation criterion); see `Pronic.proposition_4_4`. -/
+def SeparationCriterion : Prop := ∀ (a : ℕ → ℤ) (t : ℝ) (m : ℤ) (h₀ H : ℕ), Live a t m h₀ H →
+  t ∈ A h₀ ∧ (∀ w ∈ fourPoints (t : ℂ), NestedComponents h₀ H w) ∧
+  (∀ h, h₀ ≤ h → h ≤ H → ∀ w ∈ fourPoints (t : ℂ), ¬ LocallyConnectedAt (C h) w) ∧
+  (CondB a t m h₀ → ∀ h, h₀ ≤ h → h ≤ H → ∀ w ∈ fourPoints (t : ℂ), connectedComponentIn (C h) w = {w})
+
+/-! ### Two other results of Sections 2 and 4 -/
+
+/-- Components of `S` accumulate at `x`: every neighbourhood of `x` meets infinitely many components. -/
+def ComponentsAccumulateAt (S : Set ℂ) (x : ℂ) : Prop :=
+  ∀ U ∈ 𝓝 x, {K | IsComponent S K ∧ (K ∩ U).Nonempty}.Infinite
+
+/-- A *Peano compactum*: a compact set with locally connected components, of which only finitely many have
+diameter at least `ε`, for every `ε > 0`. -/
+def PeanoCompactum (S : Set ℂ) : Prop :=
+  IsCompact S ∧ (∀ K, IsComponent S K → LocallyConnectedSpace K) ∧
+    ∀ ε > 0, {K | IsComponent S K ∧ ε ≤ Metric.diam K}.Finite
+
+/-- **Proposition 2.5** (Peano structure of the core); see `Pronic.proposition_2_5`. -/
+def PeanoStructure : Prop := ∀ h : ℕ, 1 ≤ h → PeanoCompactum (C h) ∧
+  ∀ x ∈ C h, (¬ LocallyConnectedAt (C h) x ↔ ComponentsAccumulateAt (C h) x) ∧
+    (¬ LocallyConnectedAt (C h) x → x.im = 0)
+
+/-- The nonreal zeros of the polynomials `1 + a₁ z + ⋯ + a_d z^d` with `d ≥ 1`, `a_d ≠ 0` and all `a_j` in
+the alphabet `S`. -/
+def nonrealZeros (S : Set ℤ) : Set ℂ :=
+  {z | z.im ≠ 0 ∧ ∃ (d : ℕ) (a : ℕ → ℤ), 1 ≤ d ∧ a d ≠ 0 ∧ (∀ j, 1 ≤ j → j ≤ d → a j ∈ S) ∧
+    1 + ∑ j ∈ Finset.Icc 1 d, (a j : ℂ) * z ^ j = 0}
+
+/-- `𝒞(S)`, the core of an alphabet `S`. -/
+def CS (S : Set ℤ) : Set ℂ := closure (nonrealZeros S)
+
+/-- What both parts of Corollary 4.7 say about the alphabets `S` with `S₀ ⊆ S ⊆ [-H, H]`. There are nonreal
+points `z₀, z₁, …` and radii `εₙ → 0`, the same for all these alphabets, such that the components of `𝒞(S)` that
+contain the points `zₙ` are different from one another, and the one of `zₙ` lies within `εₙ` of `t`. The set
+`𝒞(S)` contains `t` and is not locally connected there. If `S ⊆ T`, then the component of `zₙ` in `𝒞(S)` lies in
+the component of `zₙ` in `𝒞(T)`. -/
+def PersistentComponents (S₀ : Set ℤ) (H : ℤ) (t : ℂ) : Prop :=
+  ∃ (z : ℕ → ℂ) (ε : ℕ → ℝ), (∀ n, (z n).im ≠ 0) ∧ Filter.Tendsto ε Filter.atTop (𝓝 0) ∧
+    (∀ S, S₀ ⊆ S → S ⊆ Icc (-H) H →
+      (∀ n, z n ∈ CS S ∧ connectedComponentIn (CS S) (z n) ⊆ Metric.ball t (ε n)) ∧
+      Function.Injective (fun n => connectedComponentIn (CS S) (z n)) ∧
+      t ∈ CS S ∧ ¬ LocallyConnectedAt (CS S) t) ∧
+    ∀ S T, S ⊆ T → ∀ n, connectedComponentIn (CS S) (z n) ⊆ connectedComponentIn (CS T) (z n)
+
+/-- **Corollary 4.7** (persistence under changes of alphabet); see `Pronic.corollary_4_7`. -/
+def SparseAlphabets : Prop := ∀ p : ℤ,
+  (3 ≤ p → PersistentComponents {-(2 * p - 1), (p - 1) ^ 2, (p - 1) ^ 2 + 1} (p * (p - 1) - 1) (1 / p) ∧
+    ∀ S : Set ℤ, {-(2 * p - 1), (p - 1) ^ 2, (p - 1) ^ 2 + 1} ⊆ S →
+      S ⊆ Icc (-(p * (p - 1) - 1)) (p * (p - 1) - 1) →
+      connectedComponentIn (CS S) (1 / p) = {(1 / p : ℂ)}) ∧
+  (4 ≤ p → PersistentComponents {-(2 * p - 1), (p - 1) ^ 2 - 1, (p - 1) ^ 2, p * (p - 1) + 1} (p ^ 2 - 3)
+    (1 / p))
 
 end
 

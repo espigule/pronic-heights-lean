@@ -1,4 +1,4 @@
-Lean files of formal/ scanned: 1249
+Lean files of formal/ scanned: 1254
 
 Forbidden (occurrences, files):
   sorry                              0      0

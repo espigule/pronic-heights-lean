@@ -25,6 +25,10 @@ under other names; the equalities at the beginning of this file and of `Pronic/A
 | Lemma 2.6: `𝒜_h ⊆ 𝒟_h` | `A_subset_D` |
 | Lemma 2.7, last sentence: intervals of double zeros are active | `interval_subset_A` |
 
+The other numbered statements of Sections 2, 4 and 7 are in `Pronic/SectionTwo.lean` (2.1 to 2.3), `Pronic/Peano.lean`
+(2.5), `Pronic/DoubleZeros.lean` (2.6 and 2.7), `Pronic/Criterion.lean` (4.4 to 4.6 and 7.2) and
+`Pronic/Alphabets.lean` (4.7).
+
 **The pronic heights `h ≥ 6`.** One statement remains: `PronicContinuation`, which is Proposition 3.2 of
 the paper for `q ≥ 3`. It says that at height `q(q-1)` every point of `(1/q, 1)` is a double zero. From it
 we derive

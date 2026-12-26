@@ -285,46 +285,62 @@ theorem Ref.exists_zero {h : ℤ} (R : Ref h m a t) (P : Radius h m t ρ) {ε : 
   have h5 := (inv_le_inv₀ h4 (by linarith)).1 h3
   linarith [h2 hb]
 
-/-- A series close to the reference that is positive on the real line near `t` has, after truncation
-at a high degree, a nonreal zero near `t`, which belongs to the core. -/
-theorem Ref.exists_nonreal {R : Ref H m a t} (P : Radius H m t ρ) {ε : ℝ} (hε : 0 < ε) (hερ : ε ≤ ρ) :
-    ∃ n₁, ∀ c, (∀ i < n₁, c i = a i) → Bdd H c → 1 ≤ c 0 → (∀ s : ℝ, |s - t| ≤ ε → 0 < rval c s) →
-      ∀ n, ∃ (c' : ℕ → ℤ) (z : ℂ), Bdd H c' ∧ 1 ≤ c' 0 ∧ (∀ i < n, c' i = c i) ∧ z.im ≠ 0 ∧
-        ‖z - t‖ ≤ ε ∧ z ∈ Spec.R H ∧ Q c' z := by
+/-- The sequence `c`, cut off after the index `M`. -/
+def cut (c : ℕ → ℤ) (M : ℕ) : ℕ → ℤ := fun i => if i ≤ M then c i else 0
+
+theorem cut_of_le (c : ℕ → ℤ) {M i : ℕ} (hi : i ≤ M) : cut c M i = c i := by simp [cut, hi]
+
+theorem cut_of_lt (c : ℕ → ℤ) {M i : ℕ} (hi : M < i) : cut c M i = 0 := by simp [cut, not_le.2 hi]
+
+theorem Bdd.cut {B : ℤ} {c : ℕ → ℤ} (hc : Bdd B c) (M : ℕ) : Bdd B (cut c M) := fun i => by
+  rcases le_or_gt i M with hi | hi
+  · rw [cut_of_le c hi]; exact hc i
+  · rw [cut_of_lt c hi, abs_zero]; exact (abs_nonneg _).trans (hc 0)
+
+/-- A series close to the reference that is positive on the real line near `t` has, after truncation at any
+sufficiently high degree, a nonreal zero near `t`. -/
+theorem Ref.exists_nonreal_cut {h : ℤ} (R : Ref h m a t) (P : Radius h m t ρ) {ε : ℝ} (hε : 0 < ε)
+    (hερ : ε ≤ ρ) : ∃ n₁, ∀ c, (∀ i < n₁, c i = a i) → Bdd h c →
+      (∀ s : ℝ, |s - t| ≤ ε → 0 < rval c s) →
+      ∃ n₂, ∀ M, n₂ ≤ M → ∃ z : ℂ, z.im ≠ 0 ∧ ‖z - t‖ ≤ ε ∧ val (cut c M) z = 0 := by
   obtain ⟨n₁, hn₁⟩ := R.exists_zero P hε hερ
-  refine ⟨n₁, fun c hc hb hc0 hpos n => ?_⟩
+  refine ⟨n₁, fun c hc hb hpos => ?_⟩
   have hK1 : ∀ s ∈ Icc (t - ε) (t + ε), |s - t| ≤ ε := fun s hs => by
     rw [abs_le]; constructor <;> linarith [hs.1, hs.2]
   obtain ⟨n₂, hn₂⟩ := exists_cylinder (eventually_rval_pos hb (K := Icc (t - ε) (t + ε)) isCompact_Icc
     (fun s hs => P.real ((hK1 s hs).trans hερ)) fun s hs => hpos s (hK1 s hs))
-  set M := max (max n₁ n₂) n with hM
-  set c' : ℕ → ℤ := fun i => if i ≤ M then c i else 0 with hc'
-  have hagree : ∀ i ≤ M, c' i = c i := fun i hi => by simp [hc', hi]
-  have hb' : Bdd H c' := fun i => by
-    by_cases hi : i ≤ M
-    · rw [hagree i hi]; exact hb i
-    · simp [hc', hi]
-  have hM1 : n₁ ≤ M := (le_max_left _ _).trans (le_max_left _ _)
-  have hM2 : n₂ ≤ M := (le_max_right _ _).trans (le_max_left _ _)
-  have hM3 : n ≤ M := le_max_right _ _
-  obtain ⟨z, hz, hz0⟩ := hn₁ c' (fun i hi => by rw [hagree i (by omega)]; exact hc i hi) hb'
-  have hpos' := hn₂ c' (fun i hi => hagree i (by omega)) hb'
-  have hi : z.im ≠ 0 := by
-    intro hi
-    have hzr : ((z.re : ℝ) : ℂ) = z := by apply Complex.ext <;> simp [hi]
-    have h1 : |z.re - t| ≤ ε := by
-      have : ((z.re - t : ℝ) : ℂ) = z - t := by push_cast; rw [hzr]
-      rw [← this, Complex.norm_real, Real.norm_eq_abs] at hz
-      exact hz
-    obtain ⟨h2, h3⟩ := abs_le.1 h1
-    have h4 := hpos' z.re ⟨by linarith, by linarith⟩
-    rw [← hzr, val_ofReal] at hz0
-    have : rval c' z.re = 0 := by exact_mod_cast hz0
-    linarith
-  have hc0' : 1 ≤ c' 0 := by rw [hagree 0 (by omega)]; exact hc0
-  exact ⟨c', z, hb', hc0', fun i hi => hagree i (by omega), hi, hz,
-    root_of_seq (M := M) hb' hc0' (fun i hi => by simp [hc', not_le.2 hi]) hz0,
-    Q_of_nonreal hb' (P.norm_lt (hz.trans hερ)) hi hz0⟩
+  refine ⟨max n₁ n₂, fun M hM => ?_⟩
+  have hM1 : n₁ ≤ M := (le_max_left _ _).trans hM
+  have hM2 : n₂ ≤ M := (le_max_right _ _).trans hM
+  obtain ⟨z, hz, hz0⟩ := hn₁ (cut c M) (fun i hi => by rw [cut_of_le c (by omega)]; exact hc i hi)
+    (hb.cut M)
+  have hpos' := hn₂ (cut c M) (fun i hi => cut_of_le c (by omega)) (hb.cut M)
+  refine ⟨z, fun hi => ?_, hz, hz0⟩
+  have hzr : ((z.re : ℝ) : ℂ) = z := by apply Complex.ext <;> simp [hi]
+  have h1 : |z.re - t| ≤ ε := by
+    have : ((z.re - t : ℝ) : ℂ) = z - t := by push_cast; rw [hzr]
+    rw [← this, Complex.norm_real, Real.norm_eq_abs] at hz
+    exact hz
+  obtain ⟨h2, h3⟩ := abs_le.1 h1
+  have h4 := hpos' z.re ⟨by linarith, by linarith⟩
+  rw [← hzr, val_ofReal] at hz0
+  have : rval (cut c M) z.re = 0 := by exact_mod_cast hz0
+  linarith
+
+/-- The same zero belongs to the core. -/
+theorem Ref.exists_nonreal {R : Ref H m a t} (P : Radius H m t ρ) {ε : ℝ} (hε : 0 < ε) (hερ : ε ≤ ρ) :
+    ∃ n₁, ∀ c, (∀ i < n₁, c i = a i) → Bdd H c → 1 ≤ c 0 → (∀ s : ℝ, |s - t| ≤ ε → 0 < rval c s) →
+      ∀ n, ∃ (c' : ℕ → ℤ) (z : ℂ), Bdd H c' ∧ 1 ≤ c' 0 ∧ (∀ i < n, c' i = c i) ∧ z.im ≠ 0 ∧
+        ‖z - t‖ ≤ ε ∧ z ∈ Spec.R H ∧ Q c' z := by
+  obtain ⟨n₁, hn₁⟩ := R.exists_nonreal_cut P hε hερ
+  refine ⟨n₁, fun c hc hb hc0 hpos n => ?_⟩
+  obtain ⟨n₂, hn₂⟩ := hn₁ c hc hb hpos
+  obtain ⟨z, hi, hz, hz0⟩ := hn₂ (max n₂ n) (le_max_left _ _)
+  have hc0' : 1 ≤ cut c (max n₂ n) 0 := by rw [cut_of_le c (Nat.zero_le _)]; exact hc0
+  exact ⟨cut c (max n₂ n), z, hb.cut _, hc0',
+    fun i hi => cut_of_le c (hi.le.trans (le_max_right _ _)), hi, hz,
+    root_of_seq (M := max n₂ n) (hb.cut _) hc0' (fun i hi => cut_of_lt c hi) hz0,
+    Q_of_nonreal (hb.cut _) (P.norm_lt (hz.trans hερ)) hi hz0⟩
 
 end
 

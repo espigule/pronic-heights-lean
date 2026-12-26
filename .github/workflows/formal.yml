@@ -1,6 +1,6 @@
 name: Theorem A and all main theorems (formal, Lean 4.19.0)
 
-# Started by hand: Actions, this workflow, "Run workflow". It compiles the 829 modules behind Theorem A
+# Started by hand: Actions, this workflow, "Run workflow". It compiles the 833 modules behind Theorem A
 # and the files that state the main theorems without hypotheses, audits their axioms, and scans the
 # sources. The compilation takes many hours on GitHub's machines, and a job may last six hours at most.
 # So the first two jobs compile what they can in five hours and hand the compiled files to the next one;
@@ -89,5 +89,5 @@ jobs:
         working-directory: formal
         run: |
           lake env lean Review/PronicHeights.lean | tee axioms.txt
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 14
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 23
           ! grep -q sorryAx axioms.txt

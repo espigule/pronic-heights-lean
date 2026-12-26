@@ -12,7 +12,7 @@ Lake project for Theorem A of the paper and for its main theorems without hypoth
   used for whole-development checks (axioms, kernel replay).
 * `Review`, `ShortVersion`: the headline statements of this development, with
   self-contained definitions (`Review/MainTheorem.lean`, `Review/ShortVersion.lean`).
-* `Pronic`: the 19 modules on the nonpronic heights, the same files as in
+* `Pronic`: the 24 modules on the nonpronic heights, the same files as in
   `../modern/Pronic`.
 * `Gaps`: the 33 modules on Theorem E, the same files as in `../modern/Gaps`.
 * `PronicHeights`: the main theorems of the paper without hypotheses

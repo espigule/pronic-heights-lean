@@ -32,10 +32,24 @@ elab "#audit" : command => do
 
 #audit
 
--- without hypotheses
+-- the numbered statements of Sections 2 to 7, without hypotheses
+#print axioms Pronic.proposition_2_1
+#print axioms Pronic.lemma_2_2
+#print axioms Pronic.proposition_2_3
+#print axioms Pronic.proposition_2_4
+#print axioms Pronic.proposition_2_5
+#print axioms Pronic.lemma_2_6
+#print axioms Pronic.lemma_2_7
+#print axioms Pronic.pronic_double_zero_bound
+#print axioms Pronic.proposition_4_4
+#print axioms Pronic.corollary_4_5_live
+#print axioms Pronic.theorem_4_6
+#print axioms Pronic.corollary_4_7
+#print axioms Pronic.exists_live_square_adjacent
+#print axioms Pronic.proposition_7_2
+-- the main results, without hypotheses
 #print axioms Pronic.real_slice
 #print axioms Pronic.core_annulus
-#print axioms Pronic.proposition_2_4
 #print axioms Pronic.nonzero_root_closure
 #print axioms Pronic.isPronic_of_isConnected
 #print axioms Pronic.nonpronic_components
@@ -45,7 +59,6 @@ elab "#audit" : command => do
 #print axioms Pronic.theorem_D_i_active
 #print axioms Pronic.A_subset_D
 #print axioms Pronic.interval_subset_A
-#print axioms Pronic.pronic_double_zero_bound
 #print axioms Pronic.pronic_lower_bound
 #print axioms Pronic.one_line
 #print axioms Pronic.Gaps.theorem_E

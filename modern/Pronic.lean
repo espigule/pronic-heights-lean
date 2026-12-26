@@ -3,3 +3,8 @@ import Pronic.PronicBound
 import Pronic.Dichotomy
 import Pronic.RealTraces
 import Pronic.MainResults
+import Pronic.SectionTwo
+import Pronic.Peano
+import Pronic.DoubleZeros
+import Pronic.Criterion
+import Pronic.Alphabets

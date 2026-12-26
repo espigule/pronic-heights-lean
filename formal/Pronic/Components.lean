@@ -247,7 +247,7 @@ theorem Ref.desc_series (R : Ref H m a t) (P : Radius H m t ρ) {η δ : ℝ}
     (hδ' : ∀ E : ℕ → ℤ, Bdd (2 * H) E → η ≤ (val E t).re → ∀ s : ℝ, |s - t| ≤ δ → 0 < rval E s)
     {N : ℕ} (hN2 : 2 ≤ N) (hNm : m < a N)
     (hNs : 1 + η ≤ ∑' i : ℕ, (((H : ℤ) : ℝ) - a (N + 1 + i)) * t ^ (i + 1)) :
-    ∃ c : ℕ → ℤ, (∀ i < N, c i = a i) ∧ c N = a N - 1 ∧ Bdd H c ∧
+    ∃ c : ℕ → ℤ, (∀ i < N, c i = a i) ∧ c N = a N - 1 ∧ (∀ i, N < i → c i = H) ∧ Bdd H c ∧
       ∀ s : ℝ, |s - t| ≤ ρ → |s - t| ≤ δ → 0 < rval c s := by
   have hm1 := R.m1
   have hmH := R.mh
@@ -274,7 +274,7 @@ theorem Ref.desc_series (R : Ref H m a t) (P : Radius H m t ρ) {η δ : ℝ}
       ring
     rw [e1, e2]
     linarith
-  refine ⟨c, c1, c2, hcB, fun s hs hs' => ?_⟩
+  refine ⟨c, c1, c2, c3, hcB, fun s hs hs' => ?_⟩
   obtain ⟨h0, h1⟩ := P.real hs
   have h2 := rval_sub_shift hcB R.bdd c1 h0 h1
   have h3 := P.nonneg R.bdd R.a0_pos (z := (t : ℂ)) (by simpa using P.pos.le) R.qual hs
@@ -282,19 +282,23 @@ theorem Ref.desc_series (R : Ref H m a t) (P : Radius H m t ρ) {η δ : ℝ}
   have h5 : 0 < s ^ N * rval (fun i => c (i + N) - a (i + N)) s := mul_pos (by positivity) h4
   linarith
 
-/-- Descending levels give small clopen parts of the core. -/
-theorem Ref.small_clopen_desc (R : Ref H m a t) (hD : Desc H m a t) {ε : ℝ} (hε : 0 < ε) :
-    SmallClopen (Spec.C H) t ε := by
+/-- Descending levels at a height `h ≤ H` give small clopen parts of the core at height `H`, and in each of them
+a nonreal zero `z` of an explicit polynomial of height `h`: its coefficients agree with those of the reference
+below a degree `N`, the next one is lowered by one, and the later ones are equal to `h`, up to a degree `M`. -/
+theorem Ref.desc_point {h : ℕ} (hh : h ≤ H) (R : Ref H m a t) (R' : Ref h m a t) (hD : Desc h m a t)
+    {ε : ℝ} (hε : 0 < ε) : ∃ (K L : Set ℂ) (z : ℂ) (c : ℕ → ℤ) (N M : ℕ), IsClosed K ∧ IsClosed L ∧ Disjoint K L ∧
+      Spec.C H ⊆ K ∪ L ∧ K ⊆ Metric.ball (t : ℂ) ε ∧ z ∈ K ∧ z.im ≠ 0 ∧ 2 ≤ N ∧ N < M ∧
+      (∀ i < N, c i = a i) ∧ c N = a N - 1 ∧ (∀ i, N < i → c i = h) ∧ Bdd h c ∧ val (cut c M) z = 0 := by
   obtain ⟨ρ, P⟩ := R.exists_radius
+  obtain ⟨ρ', P'⟩ := R'.exists_radius
   obtain ⟨η, hη, hlev⟩ := hD
-  have hm1 := R.m1
-  have hmH := R.mh
-  obtain ⟨δ, hδ, hδ'⟩ := R.tails_pos hη
-  obtain ⟨ε₁, he0, he1, he2, he3⟩ : ∃ e : ℝ, 0 < e ∧ e ≤ ε ∧ e ≤ ρ ∧ e ≤ δ :=
-    ⟨min ε (min ρ δ), lt_min hε (lt_min P.pos hδ), min_le_left _ _,
+  obtain ⟨δ, hδ, hδ'⟩ := R'.tails_pos hη
+  obtain ⟨e, he0, he1, he2, he3, he4⟩ : ∃ e : ℝ, 0 < e ∧ e ≤ ε ∧ e ≤ ρ ∧ e ≤ ρ' ∧ e ≤ δ :=
+    ⟨min (min ε ρ) (min ρ' δ), lt_min (lt_min hε P.pos) (lt_min P'.pos hδ),
+      (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   obtain ⟨n₀, hn₀⟩ := R.localize P he0
-  obtain ⟨n₁, hn₁⟩ := Ref.exists_nonreal (R := R) P he0 he2
+  obtain ⟨n₁, hn₁⟩ := R'.exists_nonreal_cut P' he0 he3
   obtain ⟨N, hN, hNm, hNs⟩ := hlev (max (max n₀ n₁) 2)
   have hN0 : n₀ ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
   have hN1 : n₁ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
@@ -306,17 +310,28 @@ theorem Ref.small_clopen_desc (R : Ref H m a t) (hD : Desc H m a t) {ε : ℝ} (
     (fun c hc hb _ z hz hQ => by
       obtain ⟨l, h1, -, h3, -⟩ := hc
       exact hn₀ c (fun i hi => h3 i (by omega)) hb z hz hQ)
-  refine ⟨K, L, hK, hL, hdisj, hcov, hKb.trans (Metric.ball_subset_ball he1), ?_⟩
-  -- occupancy
-  obtain ⟨c, c1, c2, hcB, hpos'⟩ := R.desc_series P hδ' hN2 hNm hNs
-  have hc0 : 1 ≤ c 0 := by rw [c1 0 (by omega)]; exact R.a0_pos
-  have hpos : ∀ s : ℝ, |s - t| ≤ ε₁ → 0 < rval c s := fun s hs => hpos' s (hs.trans he2) (hs.trans he3)
-  obtain ⟨c', z, hb', hc0', hagree, hi, hz, hzR, hQ⟩ :=
-    hn₁ c (fun i hi => c1 i (by omega)) hcB hc0 hpos (N + 1)
-  refine ⟨z, hKmem c' ⟨N, le_rfl, by omega, fun i hi => ?_, ?_⟩ hb' hc0' z (hz.trans he2) hQ,
-    subset_closure ⟨hzR, hi⟩⟩
-  · rw [hagree i (by omega), c1 i hi]
-  · rw [hagree N (by omega), c2]; omega
+  obtain ⟨c, c1, c2, c3, hcB, hpos⟩ := R'.desc_series P' hδ' hN2 hNm hNs
+  obtain ⟨n₂, hn₂⟩ := hn₁ c (fun i hi => c1 i (by omega)) hcB fun s hs => hpos s (hs.trans he3) (hs.trans he4)
+  obtain ⟨M, hM1, hM2⟩ : ∃ M, n₂ ≤ M ∧ N + 1 ≤ M := ⟨max n₂ (N + 1), le_max_left _ _, le_max_right _ _⟩
+  obtain ⟨z, hi, hz, hz0⟩ := hn₂ M hM1
+  -- the polynomial is admissible at the height `H` as well
+  have hcB' : Bdd H (cut c M) := Bdd.cut (fun i => (hcB i).trans (by exact_mod_cast hh)) M
+  refine ⟨K, L, z, c, N, M, hK, hL, hdisj, hcov, hKb.trans (Metric.ball_subset_ball he1), ?_, hi, hN2, by omega,
+    c1, c2, c3, hcB, hz0⟩
+  refine hKmem (cut c M) ⟨N, le_rfl, by omega, fun i hi => ?_, ?_⟩ hcB' ?_ z (hz.trans he2)
+    (Q_of_nonreal hcB' (P.norm_lt (hz.trans he2)) hi hz0)
+  · rw [cut_of_le c (by omega), c1 i hi]
+  · rw [cut_of_le c (by omega), c2]; omega
+  · rw [cut_of_le c (Nat.zero_le _), c1 0 (by omega)]; exact R.a0_pos
+
+/-- Descending levels give small clopen parts of the core. -/
+theorem Ref.small_clopen_desc (R : Ref H m a t) (hD : Desc H m a t) {ε : ℝ} (hε : 0 < ε) :
+    SmallClopen (Spec.C H) t ε := by
+  obtain ⟨K, L, z, c, N, M, hK, hL, hd, hc, hb, hzK, hi, hN2, hNM, c1, -, -, hcB, hz0⟩ := R.desc_point le_rfl R hD hε
+  refine ⟨K, L, hK, hL, hd, hc, hb, z, hzK, subset_closure ⟨?_, hi⟩⟩
+  refine root_of_seq (hcB.cut M) ?_ (M := M) (fun i hi => cut_of_lt c hi) hz0
+  rw [cut_of_le c (Nat.zero_le _), c1 0 (by omega)]
+  exact R.a0_pos
 
 /-- Ascending levels give small clopen parts that contain `t`, for every set that contains the core
 and consists of qualifying zeros near `t`. -/
@@ -597,6 +612,40 @@ theorem not_locallyConnectedAt_of_small {T : Set ℂ} {w : ℂ} (hw : w ∉ T)
   have := hsmall (min δ (dist z w)) (lt_min hδ hne) (min_le_left _ _) hzV
   rw [Metric.mem_ball, lt_min_iff] at this
   exact lt_irrefl _ this.2
+
+/-- A component of `S` stays in the clopen part that contains one of its points. -/
+theorem component_subset {S K L : Set ℂ} {z : ℂ} (hK : IsClosed K) (hL : IsClosed L) (hd : Disjoint K L)
+    (hc : S ⊆ K ∪ L) (hzS : z ∈ S) (hzK : z ∈ K) : connectedComponentIn S z ⊆ K := by
+  rcases isPreconnected_iff_subset_of_disjoint_closed.1 isPreconnected_connectedComponentIn K L hK hL
+    ((connectedComponentIn_subset S z).trans hc) (by rw [hd.inter_eq, inter_empty]) with h | h
+  · exact h
+  · exact absurd (h (mem_connectedComponentIn hzS)) (Set.disjoint_left.1 hd hzK)
+
+/-- Successive choices of radii. If a positive number `d e` belongs to every radius `e > 0`, there are radii
+`e 0, e 1, …` that tend to `0` such that all radii after `e n` are at most `d (e n)`. -/
+theorem exists_radii (d : ℝ → ℝ) (hd : ∀ e, 0 < e → 0 < d e) :
+    ∃ e : ℕ → ℝ, (∀ n, 0 < e n) ∧ Tendsto e atTop (𝓝 0) ∧ ∀ n k, n < k → e k ≤ d (e n) := by
+  let e : ℕ → ℝ := fun n => Nat.rec 1 (fun _ x => min (x / 2) (d x)) n
+  have e0 : e 0 = 1 := rfl
+  have es : ∀ n, e (n + 1) = min (e n / 2) (d (e n)) := fun n => rfl
+  have epos : ∀ n, 0 < e n := fun n => by
+    induction n with
+    | zero => rw [e0]; exact one_pos
+    | succ n ih => rw [es]; exact lt_min (by linarith) (hd _ ih)
+  have ele : ∀ n, e n ≤ (1 / 2 : ℝ) ^ n := fun n => by
+    induction n with
+    | zero => rw [e0, pow_zero]
+    | succ n ih =>
+      rw [es, pow_succ]
+      exact (min_le_left _ _).trans (by linarith)
+  have eanti : Antitone e := antitone_nat_of_succ_le fun n => by
+    rw [es]
+    exact (min_le_left _ _).trans (by linarith [epos n])
+  refine ⟨e, epos, squeeze_zero (fun n => (epos n).le) ele
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)), fun n k hnk => ?_⟩
+  have h : e k ≤ e (n + 1) := eanti hnk
+  rw [es] at h
+  exact h.trans (min_le_right _ _)
 
 theorem ComponentsAccumulate.infinite {S : Set ℂ} {w : ℂ} (h : ComponentsAccumulate S w) :
     Spec.InfinitelyManyComponents S := by
