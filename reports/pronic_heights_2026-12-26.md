@@ -36,6 +36,15 @@ The workflow `.github/workflows/formal.yml` compiles Theorem A with its certific
 repeats the axiom audit and the source scan, and checks that each of the 23 theorems of `Review/PronicHeights.lean`
 depends on the three standard axioms only.
 
-[Run 51974118517](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517), commit `a9f92ac`, was started on 26 December 2026 at 16:17 UTC. Before it, the joined file
-`Review/PronicHeights.lean` was checked on the machine of Section 1 with stand-ins for the theorems of the first part,
-that is, with their statements and without their proofs.
+[Run 51974118517](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517), 26 December 2026,
+commit `a9f92ac`, 3 h 25 min:
+
+| step | result |
+|---|---|
+| `lake build --wfail Pronic Gaps PronicHeights` | `Build completed successfully.` No errors, no warnings |
+| `lake env lean scripts/AxiomAudit.lean` | `audit passed`: 894 modules, 51,553 declarations (40,768 theorems); 96,868 constants with everything on which they depend; axioms `propext`, `Classical.choice`, `Quot.sound` |
+| `python3 scripts/scan_sources.py` | `SCAN PASSED`, 1,254 files |
+| `lake env lean Review/PronicHeights.lean` | each of the 23 theorems: `depends on axioms: [propext, Classical.choice, Quot.sound]` |
+
+As in the earlier audits, the auxiliary constants of Lean's code generator are left out; they are marked `unsafe`, and no
+proof can use them. The later commits of that day change documentation and reports, and no Lean file.

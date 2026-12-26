@@ -45,9 +45,10 @@ a quarter of an hour.
   machines (Linux, x86-64), twice: on 25 December 2026 in about three hours
   ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326)), and in the night to
   26 December in four hours and twenty minutes ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043)).
-- **All theorems, with Theorem E and the results of Sections 2 to 5:** `lake build Pronic` and `lake build Gaps` finish
-  without errors and warnings (26 December 2026, Linux, x86-64). The complete build from the sources alone was started
-  on GitHub's machines on the same day ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517)).
+- **All theorems, with Theorem E and the results of Sections 2 to 5:** the same workflow compiled the present files
+  from the sources alone on 26 December 2026, in three hours and twenty-five minutes
+  ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517)). No errors, no warnings. Each of the
+  23 theorems of `Review/PronicHeights.lean` depends on the three standard axioms only.
 
 The details are in `../reports/theorem_A_2026-10.md` and, for the main theorems, in
 `../reports/pronic_heights_2026-12-25.md` and `../reports/pronic_heights_2026-12-26.md`.

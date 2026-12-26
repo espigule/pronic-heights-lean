@@ -141,7 +141,7 @@ workflow `formal.yml`, which is started by hand and takes three to four and a ha
 | `modern/`: external checker | nanoda 0.4.31 accepts the main results with everything on which they depend, 56,554 declarations | `modern/reports/nanoda.txt` |
 | `formal/`: Theorem A | two complete builds of the 1,191 modules, on Linux (1 October 2026) and on macOS (21 October 2026); axiom audit; kernel replay with lean4checker | `reports/theorem_A_2026-10.md` |
 | `formal/`: Theorems A to D without hypotheses | two complete builds on GitHub's machines from the sources alone, on [25 December](https://github.com/espigule/pronic-heights-lean/actions/runs/51775337326) and [26 December 2026](https://github.com/espigule/pronic-heights-lean/actions/runs/51840941043), and one on top of the compiled files of October: no errors and no warnings; axiom audit; source scan; kernel replay with lean4checker | `reports/pronic_heights_2026-12-25.md` |
-| `formal/`: all theorems, with Theorem E and the results of Sections 2 to 5 | `Pronic` and `Gaps` compile without errors and warnings; the complete build from the sources alone was started on GitHub's machines on 26 December 2026 ([run](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517)) and takes three to four and a half hours | `reports/pronic_heights_2026-12-26.md` |
+| `formal/`: all theorems, with Theorem E and the results of Sections 2 to 5 | complete build on GitHub's machines from the sources alone, on [26 December 2026](https://github.com/espigule/pronic-heights-lean/actions/runs/51974118517): no errors and no warnings; axiom audit of 51,553 declarations; source scan | `reports/pronic_heights_2026-12-26.md` |
 
 ## Contents
 
