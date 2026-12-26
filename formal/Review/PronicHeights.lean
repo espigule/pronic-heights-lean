@@ -19,6 +19,8 @@ joins the parts of the formalization:
 |---|---|
 | Proposition 2.4 (`𝒞_h` is the closure of the interior of `𝒵_h` and of its own) | `proposition_2_4` |
 | Proposition 3.2 (pronic continuation) | `pronicContinuation` for `q ≥ 3`, `height_two` |
+| Proposition 3.3 (connected pronic cores) | `ShortVersion.connected_heights_real_trace`, `ShortVersion.connected_heights_retract` |
+| Proposition 3.4 (endpoint activation) | `ShortVersion.thresholds` |
 | Theorem A (connectedness) | `theorem_A` |
 | Corollary 1.1 (dichotomy) | `corollary_1_1` |
 | Theorem B (infinitely many components) | `theorem_B` |

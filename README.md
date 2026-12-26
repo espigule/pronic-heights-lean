@@ -36,7 +36,7 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 | **Corollary 1.2** (𝒟_h has finitely many components if and only if h is pronic, for every h ≥ 1) | proved |
 | **Corollary 1.3** (Solomyak's diagonal trace has infinitely many components) | proved |
 | Proposition 2.3 (the real points of 𝒵_h, the annulus in the interior of 𝒞_h, connectedness of 𝒵_h ∖ {0}) and Proposition 2.4 (density of the interior) | proved |
-| Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights) | proved |
+| Lemma 3.1, Propositions 3.2 and 3.3 (the pronic heights), Proposition 3.4 (when q + 1 enters the core) | proved |
 
 The proofs start from the definitions below and use no hypotheses and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`. In particular, they do not rely on the
