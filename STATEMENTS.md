@@ -52,10 +52,10 @@ it. The numbers are those of the paper as of December 2026.
 |---|---|---|
 | Lemma 4.1 | `Pronic.Cascade.Radius.cover`, `Radius.isClosed_zeros`, `Ref.exists_nonreal_cut` | in the form that the proofs use; the constant coefficient of a series may be any positive integer |
 | Lemma 4.2 (comparison) | (i) `Pronic.Cascade.Ref.unique`, (ii) `Ref.exists_radius` and `Radius.separation` | for a positive lower bound `m`; this is no restriction, by Lemma 2.6 |
-| Lemma 4.3 (clopen root sets) | `Pronic.Cascade.Radius.clopen_pair`, `Pronic.SmallParts₂.nested`; real points: `LiveAt.real_pieces` | in the form that the proofs use |
+| Lemma 4.3 (open and closed root sets) | `Pronic.Cascade.Radius.clopen_pair`, `Pronic.SmallParts₂.nested`; real points: `LiveAt.real_pieces` | in the form that the proofs use |
 | Proposition 4.4 (separation criterion) | `Pronic.proposition_4_4` | in a more general form: for a range of heights, with components that are nested as the height increases |
-| Corollary 4.5 (above a pronic height) | `PronicHeights.corollary_4_5` | |
-| Theorem 4.6 (below a pronic height) | `Pronic.theorem_4_6` | |
+| Proposition 4.5 (above a pronic height) | `PronicHeights.corollary_4_5` | called Corollary 4.5 in the comments of the Lean files |
+| Proposition 4.6 (below a pronic height) | `Pronic.theorem_4_6` | called Theorem 4.6 in the comments of the Lean files |
 | Corollary 4.7 (smaller sets of coefficients) | `Pronic.corollary_4_7` | in a slightly stronger form: the components can be chosen so that they grow with the set of coefficients |
 
 ## Section 5: the heights 1, 3 and 4
@@ -71,8 +71,8 @@ it. The numbers are those of the paper as of December 2026.
 |---|---|---|
 | Lemma 6.2 (anchors) | `Pronic.Live.Hyp.phi_low`, `Hyp.phi_high` | for q ≥ 8 |
 | Lemma 6.3, Lemma 6.4 | inside `Pronic.Cascade.square_anchor_large`, `explicit` and `branch_anchor` | the three inequalities are checked there |
-| Lemma 6.5 (maxima along the tree), with its variant in Section S5 | `Pronic.Live.Reach.exists_maxAt`, `Reach.child_viable`, `child_max_bounds`, `child_diff`; `Pronic.Cascade.child_max`, `child_shift` | for q ≥ 8, and for the heights 9 and 25 |
-| Lemma 6.6 (from branching prefixes to a live witness), with its variant in Section S5 | `Pronic.Live.exists_anchor`, `level_live`; `Pronic.Cascade.branch_anchor` | for q ≥ 8, and for the heights 9 and 25 |
+| Lemma 6.5 (maxima along the tree), with its variant in Appendix E | `Pronic.Live.Reach.exists_maxAt`, `Reach.child_viable`, `child_max_bounds`, `child_diff`; `Pronic.Cascade.child_max`, `child_shift` | for q ≥ 8, and for the heights 9 and 25 |
+| Lemma 6.6 (from branching prefixes to a live witness), with its variant in Appendix E | `Pronic.Live.exists_anchor`, `level_live`; `Pronic.Cascade.branch_anchor` | for q ≥ 8, and for the heights 9 and 25 |
 | Proposition 6.7 (q ≥ 8) | `Pronic.Live.exists_live_witness` | |
 | Proposition 6.8 (explicit witnesses) | `Pronic.Cascade.height_7`, `height_8`, `height_14`, …, `height_49` | the series are the arguments of `explicit` |
 | Proposition 6.9 (heights 9 and 25) | `Pronic.Cascade.height_9`, `height_25` | |
@@ -101,9 +101,9 @@ The formal proof of Theorem E uses longer initial words than the paper (518, 289
 and 78) and, at the heights 3 and 7, more patterns. This is why it places the gaps within 10⁻⁸⁷ of the smallest double zero, and the
 paper within 10⁻⁴⁰.
 
-## The supplement
+## The appendices
 
-Lemma S6.1, the main step in the proof of Proposition 2.4, is `ArithmeticTopology.ActualRegularity.exterior_nonreal_regular`.
-Sections S1 to S4 contain steps of the proofs of Proposition 3.2 and Proposition 5.1, and finite checks. Lean proves these
-results by its own steps and checks, so there is no table for them. Section S5 proves Propositions 6.8 and 6.9, which are in the
+Lemma F.1, the main step in the proof of Proposition 2.4, is `ArithmeticTopology.ActualRegularity.exterior_nonreal_regular`.
+Appendices A to D contain steps of the proofs of Proposition 3.2 and Proposition 5.1, and finite checks. Lean proves these
+results by its own steps and checks, so there is no table for them. Appendix E proves Propositions 6.8 and 6.9, which are in the
 table of Section 6.

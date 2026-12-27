@@ -103,7 +103,7 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `Blocks.lean` | (4.3), Lemma 4.2(ii) | the separation theorem (`Radius.separation`) |
 | `Clopen.lean` | Lemma 4.1 | from polynomial roots to series and back |
 | `Components.lean` | Lemma 4.3, Proposition 4.4 | small clopen parts of the core; infinitely many components, singleton components, failure of local connectedness |
-| `RationalAnchors.lean` | Corollary 4.5, Theorem 4.6 | the series `(1 - pz)²/(1 - z)` |
+| `RationalAnchors.lean` | Propositions 4.5 and 4.6 | the series `(1 - pz)²/(1 - z)` |
 | `LiveWitness.lean` | Lemmas 6.2, 6.5, 6.6, Proposition 6.7 | a live witness for every `q ≥ 8`, by following the tree of initial blocks |
 | `SquareAnchors.lean` | Lemma 6.4 | the heights `q² - 2`, `q² - 1`, `q²` for `q ≥ 8` |
 | `ExplicitAnchors.lean` | Proposition 6.8, Table 1 | thirteen heights with `3 ≤ q ≤ 7`, by explicit series |
@@ -116,7 +116,7 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `SectionTwo.lean` | Propositions 2.1 and 2.3, Lemma 2.2 | these statements in the notation of the paper |
 | `Peano.lean` | Proposition 2.5 | the Peano structure of the core |
 | `DoubleZeros.lean` | Lemmas 2.6 and 2.7 | the universal bound; inactive double zeros are isolated |
-| `Criterion.lean` | Propositions 4.4 and 7.2, Corollary 4.5, Theorem 4.6 | the separation criterion, for a range of heights |
+| `Criterion.lean` | Propositions 4.4, 4.5, 4.6 and 7.2 | the separation criterion, for a range of heights |
 | `Alphabets.lean` | Corollary 4.7 | smaller sets of coefficients |
 
 **`Gaps/`** (33 files, about 7,700 lines) proves Theorem E and its corollaries. The proof follows Section 8 of
