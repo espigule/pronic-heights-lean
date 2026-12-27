@@ -19,7 +19,7 @@ otherwise it has infinitely many connected components with nonempty interior.
 
 ![The set 𝒞_h near 5 at the heights 18 to 22](docs/near_integer.png)
 
-*The set 𝒞_h near 5, on logarithmic scales (Figure 4 of the paper, a numerical illustration). At
+*The set 𝒞_h near 5, on logarithmic scales (Figure 3 of the paper, a numerical illustration). At
 height 20 = 5 · 4 the colours meet along the real axis and 𝒞_h is connected. Just below, white
 channels cut the point 5 off; just above, infinitely many components accumulate at it.*
 
@@ -38,11 +38,9 @@ channels cut the point 5 off; just above, infinitely many components accumulate 
 | **Section 2** (from polynomials to power series), all numbered statements | proved |
 | **Section 3** (the pronic heights), all numbered statements | proved |
 | **Section 4**: the separation criterion (Proposition 4.4) and what it gives on both sides of a pronic height and for small alphabets | proved |
-| **Sections 5 to 7**: the heights 1, 3 and 4, the heights next to squares, the real double zeros | proved |
+| **Sections 5 to 8**: the heights 1, 3 and 4, the heights next to squares, the real double zeros | proved |
 
-The table [`STATEMENTS.md`](STATEMENTS.md) names the Lean theorem for every numbered statement of the paper. One theorem
-has no counterpart, Theorem 8.1, a step of the printed proof of Theorem E; Lean proves Theorem E by a simpler argument at
-that place.
+The table [`STATEMENTS.md`](STATEMENTS.md) names the Lean theorem for every numbered statement of the paper.
 
 The proofs start from the definitions below and use no hypotheses and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`. In particular, they do not rely on the
@@ -112,7 +110,7 @@ def CorollaryDichotomy : Prop := ∀ h : ℕ, 5 ≤ h →
 ```
 
 Theorem E consists of `RealTracesSplit h` (each of the sets 𝒟_h, (0,1) ∖ 𝒟_h and Δ_h has infinitely
-many components) and of a statement on the position of the gaps, with ε = 10⁻⁸⁷:
+many components) and of a statement on the position of the gaps, with ε = 10⁻⁸⁷ (10⁻⁴⁰ in the paper):
 
 ```lean
 def GapsNearMin (h : ℕ) (ε : ℝ) : Prop :=
@@ -162,8 +160,8 @@ workflow `formal.yml`, which is started by hand and takes three to four and a ha
   arguments. Whether a formal statement says what the paper says is settled by reading
   it. The definitions use Mathlib only, so the statements can be compared with the paper
   without opening the proofs.
-- **`modern/`** follows the printed proofs of Sections 4, 6 and 7.1 and of Proposition 2.5, and for
-  Theorem E those of Section 8, with a simpler analysis of the digits at a tip.
+- **`modern/`** follows the printed proofs of Sections 4, 6, 7 and 8 and of Proposition 2.5. For Theorem E it uses
+  more initial digits and more patterns than the paper.
   Sixty-six of its files are taken from `formal/` and adapted to the current Mathlib.
 - **The finite checks for Theorem E.** The digits, constants and case distinctions in
   `Gaps/Height*.lean` were found by programs outside of Lean. Lean does not rely on those

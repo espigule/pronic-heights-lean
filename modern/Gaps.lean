@@ -4,9 +4,8 @@ import Gaps.Results
 # Theorem E and its corollaries
 
 This library proves Theorem E, on the real double zeros at the heights `1`, `3`, `4` and `7`, and Corollaries 1.2
-and 1.3; see `Gaps/Results.lean`. The proof follows Section 8 of the paper, with a simpler analysis at a tip: of the
-digits after a tip it only uses that all their remainders are at most `1 + δ` for a very small `δ`
-(`Data.tail_of_min`), and not that they are greedy expansions with exceptions.
+and 1.3; see `Gaps/Results.lean`. The proof follows Section 8 of the paper, with more initial digits and more
+patterns.
 
 | files | content |
 |---|---|

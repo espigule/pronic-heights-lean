@@ -109,36 +109,33 @@ What remains for a reader is to compare `Pronic/Statements.lean` and the stateme
 | `ExplicitAnchors.lean` | Proposition 6.8, Table 1 | thirteen heights with `3 ≤ q ≤ 7`, by explicit series |
 | `Branching.lean`, `SquareHeights.lean` | Propositions 6.9 and S4.10 | the heights 9 and 25, by two tables of rational numbers that the kernel evaluates |
 | `Dichotomy.lean` | Theorems B and C, Corollary 1.1 | the nonpronic heights, from the separation of components |
-| `RealTraces.lean` | Section 7.1 | the completion lemma; `𝒟_h`, its complement and `Δ_h` for `h ≥ 5` |
-| `ActiveTraces.lean` | Lemma 2.7, Section 7.1 | the real points `𝒜_h` of the core for `h ≥ 5` |
+| `RealTraces.lean` | Section 7 | the completion lemma; `𝒟_h`, its complement and `Δ_h` for `h ≥ 5` |
+| `ActiveTraces.lean` | Lemma 2.7, Section 7 | the real points `𝒜_h` of the core for `h ≥ 5` |
 | `OrbitBound.lean`, `PronicBound.lean` | Lemma 3.1 | the pronic double-zero bound |
 | `OneLine.lean` | Section 1.1 | the one-line computation |
 | `SectionTwo.lean` | Propositions 2.1 and 2.3, Lemma 2.2 | these statements in the notation of the paper |
 | `Peano.lean` | Proposition 2.5 | the Peano structure of the core |
 | `DoubleZeros.lean` | Lemmas 2.6 and 2.7 | the universal bound; inactive double zeros are isolated |
-| `Criterion.lean` | Propositions 4.4 and 7.2, Corollary 4.5, Theorem 4.6 | the separation criterion as printed, for a range of heights |
-| `Alphabets.lean` | Corollary 4.7 | small alphabets |
+| `Criterion.lean` | Propositions 4.4 and 7.2, Corollary 4.5, Theorem 4.6 | the separation criterion, for a range of heights |
+| `Alphabets.lean` | Corollary 4.7 | smaller sets of coefficients |
 
 **`Gaps/`** (33 files, about 7,700 lines) proves Theorem E and its corollaries. The proof follows Section 8 of
-the paper. A digit sequence `g` has at `t` a weight `∑ gⱼ t^(j+1)` and a moment `∑ (j+1) gⱼ t^(j+1)`, and the
-double zeros next to a given one are governed by the moments of the later digits. The analysis at a tip is
-simpler than the printed one: it only uses that all remainders of the digits after a tip are at most `1 + δ`
-for a very small `δ`, and not that these digits are greedy expansions with exceptions. The same text compiles
+the paper, with more initial digits and, at the heights 3 and 7, more patterns. The same text compiles
 with Lean 4.19, in `../formal/Gaps`.
 
-| files | content |
-|---|---|
-| `Tails.lean`, `Greedy.lean` | digit sequences, their weights and moments; greedy expansions |
-| `Local.lean`, `Exist.lean`, `Frame.lean`, `Realize.lean` | double zeros next to a given one: comparison and existence |
-| `Tip.lean`, `Move.lean` | tips; a usable pattern gives a gap and a new tip |
-| `Iterate.lean`, `Accumulate.lean` | infinitely many gaps; the point at which they accumulate |
-| `Check.lean`, `Valid.lean` | fixed-point arithmetic with natural numbers |
-| `SepCheck.lean`, `SepSound.lean`, `LandCheck.lean`, `LandSound.lean` | the finite checks at a pattern, and their soundness |
-| `Start.lean`, `StartTip.lean`, `FirstTip.lean`, `KCheck.lean`, `Run.lean` | the first tip |
-| `Build.lean`, `Split.lean` | infinitely many components, from the data of a height |
-| `Below.lean`, `LeastZero.lean` | the first tip is the least double zero of all; the position of the gaps |
-| `Height1Data.lean`, `Height1Sep.lean`, `Height1Land.lean`, `Height1.lean`, `Height3.lean`, `Height4.lean`, `Height7.lean` | the data of the four heights, produced by programs outside of Lean; the kernel evaluates the finite checks |
-| `Results.lean` | Theorem E, Corollaries 1.2 and 1.3 |
+| files | paper | content |
+|---|---|---|
+| `Tails.lean`, `Greedy.lean` | (8.1) to (8.3) | digit sequences, their weights and moments; greedy expansions |
+| `Local.lean`, `Exist.lean`, `Frame.lean`, `Realize.lean` | (8.4), Lemmas 8.1 and 8.2 | double zeros next to a given one: comparison and existence |
+| `Tip.lean`, `Move.lean` | Definition 8.3, Lemma 8.5, Proposition 8.6 | tips; a usable pattern gives a gap and a new tip |
+| `Iterate.lean`, `Accumulate.lean` | Section 8.4 | infinitely many gaps; the point at which they accumulate |
+| `Check.lean`, `Valid.lean` | Section S4.3 | fixed-point arithmetic with natural numbers |
+| `SepCheck.lean`, `SepSound.lean`, `LandCheck.lean`, `LandSound.lean` | Proposition 8.4(b), (c), (d) | the finite checks at a pattern, and their soundness |
+| `Start.lean`, `StartTip.lean`, `FirstTip.lean`, `KCheck.lean`, `Run.lean` | Proposition 8.4(a) | the first tip |
+| `Build.lean`, `Split.lean` | | infinitely many components, from the data of a height |
+| `Below.lean`, `LeastZero.lean` | Proposition 8.4(a) | the first tip is the least double zero of all; the position of the gaps |
+| `Height1Data.lean`, `Height1Sep.lean`, `Height1Land.lean`, `Height1.lean`, `Height3.lean`, `Height4.lean`, `Height7.lean` | Section S4.3 | the data of the four heights, produced by programs outside of Lean; the kernel evaluates the finite checks |
+| `Results.lean` | Theorem E, Corollaries 1.2 and 1.3 | the theorems |
 
 **`ArithmeticTopology/`** (66 files, about 12,000 lines) is taken from `../formal/ArithmeticTopology` and
 adapted to the current Mathlib. It contains Section 2 of the paper: the passage from polynomials to
